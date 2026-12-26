@@ -56,6 +56,7 @@ const caseStudies = defineCollection({
     draft: z.boolean().default(false),
     order: z.number().int().default(0),
     slideFolder: z.string().regex(/^[a-z0-9-]+$/),
+    liveSite: z.string().url().regex(/^https?:\/\//i, 'Live site must use HTTP or HTTPS').optional(),
     slideDescriptions: z.record(z.string(), z.string()).default({}),
   }),
 })

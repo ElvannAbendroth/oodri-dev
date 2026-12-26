@@ -13,11 +13,6 @@ import { cn } from '@/lib/utils'
 const caseStudies = (await getCollection('caseStudies', ({ data }) => !data.draft))
   .sort((a, b) => a.data.order - b.data.order || a.data.title.localeCompare(b.data.title))
 
-const projects = [
-  { title: 'Taylor Chip', background: 'bg-accent/40' },
-  { title: 'Nelio', background: 'bg-accent2/40' },
-  { title: 'Healthy Gamer', background: 'bg-accent3/40' },
-]
 ---
 
 <Layout title="Home" description="Audrey Downey is a Helsinki-based designer and full-stack developer.">
@@ -140,26 +135,6 @@ const projects = [
                   View case study
                   <Icon name="ArrowUpRight" size={16} />
                 </a>
-              </div>
-            </article>
-          ))}
-          {projects.map((project, index) => (
-            <article>
-              <div
-                class:list={[
-                  'relative flex aspect-video items-center justify-center overflow-hidden rounded-3xl',
-                  project.background,
-                ]}>
-                <span
-                  aria-hidden="true"
-                  class="absolute left-3 top-3 rounded-full bg-card/95 px-3 py-2 font-mono text-xs font-medium text-foreground shadow-sm sm:left-6 sm:top-6">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
-                <span class="text-sm font-medium text-foreground/60">Cover image placeholder</span>
-              </div>
-              <div class="mt-4 flex flex-wrap items-start justify-between gap-3">
-                <h3 class="typo-h3 font-mono tracking-tighter text-foreground/80">{project.title}</h3>
-                <span class="text-sm text-muted-foreground">Case study in progress</span>
               </div>
             </article>
           ))}

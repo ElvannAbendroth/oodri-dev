@@ -6,27 +6,27 @@ const slideImages = import.meta.glob<{ default: ImageMetadata }>(
   { eager: true },
 )
 
+const slideOrder = new Intl.Collator('en', { numeric: true, sensitivity: 'base' })
+
 export function getCaseStudySlides(caseStudy: CollectionEntry<'caseStudies'>) {
   const folder = `/src/assets/case-studies/${caseStudy.data.slideFolder}/`
   const slides = Object.entries(slideImages)
     .filter(([path]) => path.startsWith(folder))
     .flatMap(([path, image]) => {
       const filename = path.slice(folder.length)
-      const match = /^(\d{2,})\.(?:png|jpe?g|webp|avif)$/i.exec(filename)
-      return match ? [{ number: match[1], image: image.default }] : []
+      return filename.includes('/') ? [] : [{ filename, image: image.default }]
     })
-    .sort((a, b) => Number(a.number) - Number(b.number))
+    .sort((a, b) => slideOrder.compare(a.filename, b.filename) || (a.filename < b.filename ? -1 : a.filename > b.filename ? 1 : 0))
 
-  if (slides[0]?.number !== '00') {
-    throw new Error(`Case study "${caseStudy.data.title}" must have a 00 cover image in ${folder}`)
-  }
-
-  if (new Set(slides.map(slide => Number(slide.number))).size !== slides.length) {
-    throw new Error(`Case study "${caseStudy.data.title}" has duplicate slide numbers in ${folder}`)
+  if (slides.length === 0) {
+    throw new Error(`Case study "${caseStudy.data.title}" must have at least one slide image in ${folder}`)
   }
 
   return slides.map((slide, index) => ({
     ...slide,
-    alt: caseStudy.data.slideDescriptions[slide.number] ?? `${caseStudy.data.title} case study, slide ${index + 1}`,
+    alt:
+      caseStudy.data.slideDescriptions[slide.filename] ??
+      caseStudy.data.slideDescriptions[slide.filename.replace(/\.[^.]+$/, '')] ??
+      `${caseStudy.data.title} case study, slide ${index + 1}`,
   }))
 }

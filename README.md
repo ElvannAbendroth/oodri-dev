@@ -10,6 +10,10 @@ Live Site: https://www.oodri.dev/
 
 Each case study has a Markdown entry in `src/content/case-studies` and a matching slide folder in `src/assets/case-studies`. Set `title`, `slideFolder`, and optionally `draft` and `order` in the entry. Lower `order` values appear first; drafts are hidden.
 
-Name slide images with numbers such as `00.png`, `01.png`, and `02.png`. The `00` image is required and is always the cover. Slides are displayed in numeric order, and gaps in numbering are fine. Supported formats are PNG, JPEG, WebP, and AVIF.
+To show a link over the slides, add an optional HTTP(S) URL to the entry, for example `liveSite: "https://example.com"`.
 
-Add image descriptions in the optional `slideDescriptions` field, using quoted slide numbers as keys (for example, `"01": "Description of the slide"`). Slides without descriptions use a generic slide-number label. Provide descriptions of the slide's important text and visuals so the deck is accessible to screen reader users.
+Use the expand button to view a deck in a full-screen overlay. Close it with the close button or Escape.
+
+Slide images are displayed in natural alphanumeric filename order (for example, `1 - Cover.png`, `2 - Overview.png`, `10 - Details.png`). The first image is always the cover; it can have any name. Supported formats are PNG, JPEG, WebP, and AVIF.
+
+Add image descriptions in the optional `slideDescriptions` field, using quoted filenames as keys (for example, `"2 - Overview.png": "Description of the slide"`). Filenames without extensions also work, including existing numbered keys such as `"01"`. Slides without descriptions use a generic slide-number label. Provide descriptions of the slide's important text and visuals so the deck is accessible to screen reader users.

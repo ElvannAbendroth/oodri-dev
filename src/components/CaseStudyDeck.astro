@@ -13,40 +13,70 @@ const slides = getCaseStudySlides(caseStudy)
 ---
 
 <case-study-deck class="relative block" role="region" aria-label={`${caseStudy.data.title} case study slides`}>
-  <div class="grid gap-4">
-    {slides.map((slide, index) => (
-      <div data-slide class="aspect-video overflow-hidden rounded-3xl bg-card shadow-sm shadow-foreground/10">
-        <Image
-          src={slide.image}
-          alt={slide.alt}
-          class="h-full w-full object-contain"
-          loading={index === 0 ? 'eager' : 'lazy'}
-        />
+  <div data-original-slot>
+    <div data-viewer class="relative">
+      <div class="grid gap-4">
+        {slides.map((slide, index) => (
+          <div data-slide class="relative aspect-video overflow-hidden rounded-3xl bg-card shadow-sm shadow-foreground/10">
+            <Image
+              src={slide.image}
+              alt={slide.alt}
+              class="h-full w-full object-contain"
+              loading={index === 0 ? 'eager' : 'lazy'}
+            />
+            {caseStudy.data.liveSite && (
+              <a
+                href={caseStudy.data.liveSite}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Visit ${caseStudy.data.title} live site (opens in a new tab)`}
+                class="absolute bottom-3 right-3 inline-flex items-center gap-2 rounded-full bg-card/95 px-4 py-2 text-sm font-semibold text-foreground shadow-lg transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:bottom-6 sm:right-6">
+                Live site
+                <Icon name="ArrowUpRight" size={16} aria-hidden="true" />
+              </a>
+            )}
+          </div>
+        ))}
       </div>
-    ))}
-  </div>
-
-  {slides.length > 1 && (
-    <div data-controls hidden class="pointer-events-none absolute inset-0 flex items-center justify-between px-3 sm:px-6">
       <button
         type="button"
-        data-previous
-        aria-label="Previous slide"
-        class="pointer-events-auto flex size-11 shrink-0 items-center justify-center rounded-full bg-card/90 text-foreground shadow-lg transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:opacity-40">
-        <Icon name="ChevronLeft" size={24} aria-hidden="true" />
+        data-expand
+        hidden
+        aria-label="Expand slides"
+        title="Expand slides"
+        class="absolute right-3 top-3 flex size-11 items-center justify-center rounded-full bg-card/90 text-foreground shadow-lg transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:right-6 sm:top-6">
+        <span data-expand-icon><Icon name="Maximize2" size={20} aria-hidden="true" /></span>
+        <span data-close-icon hidden><Icon name="X" size={20} aria-hidden="true" /></span>
       </button>
-      <button
-        type="button"
-        data-next
-        aria-label="Next slide"
-        class="pointer-events-auto flex size-11 shrink-0 items-center justify-center rounded-full bg-card/90 text-foreground shadow-lg transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:opacity-40">
-        <Icon name="ChevronRight" size={24} aria-hidden="true" />
-      </button>
+      {slides.length > 1 && (
+        <div data-controls hidden class="pointer-events-none absolute inset-0 flex items-center justify-between px-3 sm:px-6">
+          <button
+            type="button"
+            data-previous
+            aria-label="Previous slide"
+            class="pointer-events-auto flex size-11 shrink-0 items-center justify-center rounded-full bg-card/90 text-foreground shadow-lg transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:opacity-40">
+            <Icon name="ChevronLeft" size={24} aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            data-next
+            aria-label="Next slide"
+            class="pointer-events-auto flex size-11 shrink-0 items-center justify-center rounded-full bg-card/90 text-foreground shadow-lg transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:opacity-40">
+            <Icon name="ChevronRight" size={24} aria-hidden="true" />
+          </button>
+        </div>
+      )}
       <p data-status aria-live="polite" class="sr-only">
         Slide 1 of {slides.length}
       </p>
     </div>
-  )}
+  </div>
+  <dialog
+    data-dialog
+    aria-label={`${caseStudy.data.title} expanded slides`}
+    class="fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none border-0 bg-background/95 p-4 text-foreground backdrop:bg-foreground/80 open:flex open:items-center open:justify-center">
+    <div data-dialog-slot class="w-full max-w-[calc(160dvh-3rem)]"></div>
+  </dialog>
 </case-study-deck>
 
 <script>
@@ -55,12 +85,21 @@ const slides = getCaseStudySlides(caseStudy)
       if (this.dataset.initialized) return
 
       const slides = Array.from(this.querySelectorAll<HTMLElement>('[data-slide]'))
+      const viewer = this.querySelector<HTMLElement>('[data-viewer]')
+      const originalSlot = this.querySelector<HTMLElement>('[data-original-slot]')
+      const dialog = this.querySelector<HTMLDialogElement>('[data-dialog]')
+      const dialogSlot = this.querySelector<HTMLElement>('[data-dialog-slot]')
+      const expand = this.querySelector<HTMLButtonElement>('[data-expand]')
+      const expandIcon = this.querySelector<HTMLElement>('[data-expand-icon]')
+      const closeIcon = this.querySelector<HTMLElement>('[data-close-icon]')
       const controls = this.querySelector<HTMLElement>('[data-controls]')
       const previous = this.querySelector<HTMLButtonElement>('[data-previous]')
       const next = this.querySelector<HTMLButtonElement>('[data-next]')
       const status = this.querySelector<HTMLElement>('[data-status]')
 
-      if (!controls || !previous || !next || !status) return
+      if (!viewer || !originalSlot || !dialog || !dialogSlot || !expand || !expandIcon || !closeIcon || !status) {
+        throw new Error('Case study viewer is missing required elements')
+      }
 
       this.dataset.initialized = 'true'
       let current = 0
@@ -70,17 +109,52 @@ const slides = getCaseStudySlides(caseStudy)
         slides.forEach((slide, slideIndex) => {
           slide.hidden = slideIndex !== current
         })
-        previous.disabled = current === 0
-        next.disabled = current === slides.length - 1
+        if (previous) previous.disabled = current === 0
+        if (next) next.disabled = current === slides.length - 1
         const description = slides[current].querySelector('img')?.alt
         status.textContent = `Slide ${current + 1} of ${slides.length}${description ? `: ${description}` : ''}`
       }
 
-      previous.addEventListener('click', () => showSlide(current - 1))
-      next.addEventListener('click', () => showSlide(current + 1))
+      if (slides.length > 1) {
+        if (!controls || !previous || !next) throw new Error('Case study viewer is missing slide controls')
+        previous.addEventListener('click', () => showSlide(current - 1))
+        next.addEventListener('click', () => showSlide(current + 1))
+        controls.hidden = false
+      }
 
       showSlide(0)
-      controls.hidden = false
+      expand.addEventListener('click', () => {
+        if (dialog.open) {
+          dialog.close()
+          return
+        }
+        dialog.showModal()
+        dialogSlot.append(viewer)
+        expand.setAttribute('aria-label', 'Close expanded slides')
+        expand.title = 'Close expanded slides'
+        expandIcon.hidden = true
+        closeIcon.hidden = false
+        expand.focus()
+      })
+      dialog.addEventListener('close', () => {
+        originalSlot.append(viewer)
+        expand.setAttribute('aria-label', 'Expand slides')
+        expand.title = 'Expand slides'
+        expandIcon.hidden = false
+        closeIcon.hidden = true
+        expand.focus()
+      })
+      dialog.addEventListener('keydown', event => {
+        if (event.target instanceof Element && event.target.closest('a')) return
+        if (event.key === 'ArrowLeft' && current > 0) {
+          event.preventDefault()
+          showSlide(current - 1)
+        } else if (event.key === 'ArrowRight' && current < slides.length - 1) {
+          event.preventDefault()
+          showSlide(current + 1)
+        }
+      })
+      expand.hidden = false
     }
   }
 
