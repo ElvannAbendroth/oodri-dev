@@ -103,6 +103,9 @@
   --font-script: Source Sans 3, cursive;
   --font-serif:
     Lora, ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-mono:
+    "Fira Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", "Courier New", monospace;
 
   --container-layout: 88rem;
   --container-content: 64rem;
