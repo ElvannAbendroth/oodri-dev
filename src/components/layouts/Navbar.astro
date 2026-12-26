@@ -9,7 +9,7 @@ const { pathname } = Astro.props
 ---
 
 <div class="fixed top-0 left-0 right-0 z-40 flex flex-col">
-  <nav class="theme-1 w-full overflow-visible border-b border-border/20 bg-background/40 px-4 py-3 text-foreground shadow-md shadow-background/10 backdrop-blur-2xl md:px-6">
+  <nav class="theme-1 w-full overflow-visible border-b border-accent/30 bg-background/40 px-4 py-3 text-foreground shadow-2xl shadow-muted-foreground/20 backdrop-blur-2xl md:px-6">
     <div class="flex items-center justify-between max-w-layout mx-auto">
       <div class="flex shrink-0 items-center gap-4 lg:gap-8">
         <Logo />
@@ -23,17 +23,15 @@ const { pathname } = Astro.props
 
       <div class="flex flex-nowrap gap-2 items-center">
         <ul class="hidden md:flex gap-2 items-center">
-          {
-            navActions.map(action => (
-              <li>
-                <a href={action.href} aria-label={action.label} target={action.target || '_self'}>
-                  <Button icon={action.icon} variant="accent2" size="sm">
-                    {action.label}
-                  </Button>
-                </a>
-              </li>
-            ))
-          }
+          {navActions.map(action => (
+            <li>
+              <a href={action.href} aria-label={action.label} target={action.target || '_self'}>
+                <Button icon={action.icon} variant="accent2" size="sm">
+                  {action.label}
+                </Button>
+              </a>
+            </li>
+          ))}
         </ul>
 
         <div class="flex md:hidden items-center gap-2">

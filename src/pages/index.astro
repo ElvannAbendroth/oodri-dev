@@ -40,15 +40,50 @@ const tools = ['Figma', 'React', 'Next.js', 'Astro', 'TypeScript', 'Tailwind CSS
 
 <Layout title="Home" description="Audrey Downey is a Helsinki-based designer and full-stack developer.">
   <Section.Root className="theme-1 min-h-0 overflow-hidden pt-32 sm:pt-40 md:pt-40" nextTheme="theme-2">
-    <div class="pointer-events-none absolute -right-32 -top-20 h-96 w-96 rounded-full bg-accent/40 blur-3xl"></div>
-    <div class="pointer-events-none absolute -bottom-36 left-1/4 size-80 rounded-full bg-accent2/60 blur-3xl"></div>
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
+      <div class="absolute inset-0 bg-linear-to-br from-accent2/30 via-background to-accent4/30"></div>
+      <div class="absolute -left-32 top-20 size-96 rounded-full bg-accent2/60 blur-3xl"></div>
+      <div class="absolute -right-24 -top-20 size-[30rem] rounded-full bg-accent/50 blur-3xl"></div>
+      <div class="absolute -bottom-32 left-1/4 size-96 rounded-full bg-accent3/40 blur-3xl"></div>
+      <div class="absolute right-[-5rem] top-[45%] size-72 rounded-full bg-accent4/50 blur-3xl"></div>
+
+      <svg
+        class="absolute left-[-3rem] top-12 w-48 -rotate-12 text-accent/70 sm:left-4 sm:w-64"
+        viewBox="0 0 260 180"
+        fill="none">
+        <path
+          d="M-10 115C35 41 102 37 135 73C167 108 121 150 94 121C70 95 120 52 182 61C218 66 242 87 270 106"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-dasharray="2 9"></path>
+        <circle cx="181" cy="61" r="7" fill="var(--accent2)"></circle>
+        <circle cx="221" cy="74" r="4" fill="var(--accent3)"></circle>
+      </svg>
+
+      <svg
+        class="absolute bottom-28 right-[-3rem] w-48 rotate-12 text-accent/70 sm:right-6 sm:w-64"
+        viewBox="0 0 260 180"
+        fill="none">
+        <path
+          d="M-10 109C32 67 83 63 121 85C159 107 145 146 117 139C89 132 96 87 136 58C172 32 220 33 270 58"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-dasharray="2 9"></path>
+        <circle cx="53" cy="80" r="6" fill="var(--accent4)"></circle>
+        <circle cx="191" cy="40" r="5" fill="var(--accent2)"></circle>
+      </svg>
+    </div>
 
     <Section.Content className="relative px-5 sm:px-8 md:px-8">
       <div
         id="home"
         class="relative mx-auto grid w-full max-w-layout items-center gap-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20">
         <div class="flex flex-col gap-6 max-w-3xl">
-          <p class="typo-p text-muted-foreground/60 sm:text-3xl lowercase">hey, i’m Audrey!</p>
+          <p class="typo-p text-foreground/50 sm:text-3xl font-medium font-mono tracking-tighter lowercase">
+            Hey, I’m Audrey!
+          </p>
 
           <h1 class="typo-title max-w-3xl">Digital Designer&nbsp; & Developer</h1>
           <!-- <p class="typo-lead max-w-2xl">
@@ -57,7 +92,7 @@ const tools = ['Figma', 'React', 'Next.js', 'Astro', 'TypeScript', 'Tailwind CSS
 
           <div class="flex flex-wrap gap-2">
             {['UI/UX design', 'Web development', 'E-commerce'].map((service, index) => {
-              const colors = ['bg-accent/60', 'bg-accent3/70', 'bg-accent4/80']
+              const colors = ['bg-muted/80', 'bg-muted/80', 'bg-muted/80']
               return (
                 <span class:list={['rounded-full px-4 py-2 text-sm font-medium text-foreground', colors[index]]}>
                   {service}
@@ -66,23 +101,11 @@ const tools = ['Figma', 'React', 'Next.js', 'Astro', 'TypeScript', 'Tailwind CSS
             })}
           </div>
 
-          <!-- <div class="mt-8 flex flex-wrap gap-3">
-            <a href="#selected-work" class:list={[buttonVariants({ variant: 'accent2', size: 'xl' })]}>
-              Explore my work
-              <Icon name="ArrowDownRight" size={17} />
-            </a>
-            <a href="/contact" class:list={[buttonVariants({ variant: 'outline', size: 'xl' })]}>
-              Get in touch
-              <Icon name="ArrowUpRight" size={17} />
-            </a>
-          </div> -->
           <div>
-            <!-- <a
-              href="#selected-work"
-              class={cn(buttonVariants({ variant: 'accent' }), 'bg-primary text-4xl font-display p-10')}>
-              <Icon name="ArrowRight" size={32} />
+            <a href="/contact" class={cn(buttonVariants({ variant: 'primary', size: 'xl' }))}>
+              <Icon name="ArrowRight" />
               Get in touch
-            </a> -->
+            </a>
           </div>
         </div>
 
