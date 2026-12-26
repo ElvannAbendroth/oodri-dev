@@ -1,0 +1,88 @@
+---
+import Section from '@/components/layouts/Section'
+import { cn } from '@/lib/utils'
+import Icon from '@/ui/icon'
+
+import { buttonVariants } from '@/components/ui/button'
+import type { Feature } from '@/lib/types'
+
+const { theme = 'theme-1', nextTheme, hasSeparator = true } = Astro.props
+
+const showcase = {
+  label: 'How it works',
+  title: 'Show what your product',
+  highlight: 'can do',
+  description: 'Walk visitors through your core workflow in a few simple steps.',
+  image: { src: '/hero-placeholder.svg', alt: 'Placeholder showcase image' },
+  cta: { label: 'Learn more', href: '/' },
+}
+
+const steps: Omit<Feature, 'href'>[] = [
+  {
+    icon: 'Sparkles',
+    title: 'Start with a template',
+    description: 'Begin from a clean, minimal setup with the layouts and components already wired up.',
+  },
+  {
+    icon: 'Layers',
+    title: 'Compose your sections',
+    description: 'Swap the placeholder copy for your own content and reorder sections as you need.',
+  },
+  {
+    icon: 'Rocket',
+    title: 'Ship it',
+    description: 'Build once and deploy to Vercel or any platform that supports Astro.',
+  },
+]
+---
+
+<Section.Root className={cn(theme)} hasSeparator={hasSeparator} nextTheme={nextTheme}>
+  <Section.Content>
+    <div class="grid w-full items-center gap-12 lg:grid-cols-2">
+      <div class="flex flex-col gap-8">
+        <div class="flex flex-col gap-3">
+          <p class="typo-section-label text-accent2">{showcase.label}</p>
+          <h2 class="typo-h2 mt-0">
+            {showcase.title}
+            <span class="text-accent2">{showcase.highlight}</span>
+          </h2>
+          <p class="typo-p text-foreground/70">{showcase.description}</p>
+        </div>
+
+        <ol class="flex flex-col gap-4">
+          {steps.map((step, index) => (
+            <li class="flex items-start gap-4 rounded-2xl border border-border/30 bg-card/25 p-5 backdrop-blur-xl">
+              <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-background/65">
+                <Icon name={step.icon} size={20} className="text-accent2" />
+              </div>
+              <div class="flex flex-col gap-1">
+                <h3 class="typo-step-title">
+                  <span class="mr-2 font-mono text-foreground/50">{String(index + 1).padStart(2, '0')}</span>
+                  {step.title}
+                </h3>
+                <p class="typo-card-body">{step.description}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <a href={showcase.cta.href} class={cn(buttonVariants({ variant: 'outline', size: 'xl' }))}>
+            <Icon name="ArrowRight" size={18} />
+            {showcase.cta.label}
+          </a>
+        </div>
+      </div>
+
+      <div class="relative aspect-[4/3] overflow-hidden rounded-[2rem] border border-border/30 bg-card/25 shadow-2xl shadow-background/20">
+        <img
+          src={showcase.image.src}
+          alt={showcase.image.alt}
+          loading="lazy"
+          class="absolute inset-0 h-full w-full object-cover"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-background/60 via-transparent to-transparent" />
+      </div>
+    </div>
+  </Section.Content>
+</Section.Root>

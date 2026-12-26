@@ -1,0 +1,69 @@
+---
+import { Button } from '@/ui/button'
+import Logo from '@/components/decorations/Logo'
+import DesktopMenu from '@/components/layouts/DesktopMenu'
+import { MobileMenu } from '@/components/layouts/MobileMenu'
+import { navItems, navActions } from '@/components/layouts/navConfig'
+
+const { pathname } = Astro.props
+---
+
+<div class="fixed top-0 left-0 right-0 z-40 flex flex-col">
+  <nav class="theme-1 w-full overflow-visible border-b border-border/20 bg-background/40 px-4 py-3 text-foreground shadow-md shadow-background/10 backdrop-blur-2xl md:px-6">
+    <div class="flex items-center justify-between max-w-layout mx-auto">
+      <div class="flex shrink-0 items-center gap-4 lg:gap-8">
+        <Logo />
+        <DesktopMenu
+          client:media="(min-width: 768px)"
+          navItems={navItems}
+          className="hidden md:flex"
+          pathname={pathname}
+        />
+      </div>
+
+      <div class="flex flex-nowrap gap-2 items-center">
+        <ul class="hidden md:flex gap-2 items-center">
+          {
+            navActions.map(action => (
+              <li>
+                <a href={action.href} aria-label={action.label} target={action.target || '_self'}>
+                  <Button icon={action.icon} variant="accent2" size="sm">
+                    {action.label}
+                  </Button>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+
+        <div class="flex md:hidden items-center gap-2">
+          <MobileMenu
+            client:media="(max-width: 767px)"
+            navItems={navItems}
+            navActions={navActions}
+            pathname={pathname}
+          />
+        </div>
+      </div>
+    </div>
+  </nav>
+</div>
+
+<script>
+  // Navbar persists across view transitions (transition:persist), so it never
+  // re-renders with the new page's pathname, so re-sync active-link state manually.
+  function syncActiveNavLinks() {
+    const path = window.location.pathname
+    document
+      .querySelectorAll<HTMLElement>('[data-nav-link], [data-nav-underline], [data-nav-mobile-link]')
+      .forEach(el => {
+        const href = el.dataset.href
+        if (!href) return
+        const isActive = href === '/' ? path === '/' : path.startsWith(href)
+        el.dataset.state = isActive ? 'active' : 'inactive'
+      })
+  }
+
+  syncActiveNavLinks()
+  document.addEventListener('astro:page-load', syncActiveNavLinks)
+</script>

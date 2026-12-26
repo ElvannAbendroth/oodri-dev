@@ -1,20 +1,15 @@
 ---
-import Container from '@components/container.astro'
-import Cta from '@components/cta.astro'
-import Skills from '@components/skills.astro'
-import Projects from '@components/projects.astro'
-import Hero from '@components/hero.astro'
-import Logos from '@components/logos.astro'
-import Layout from '@layouts/Layout.astro'
-import config from '@utils/config'
+import Layout from '@/components/layouts/Layout.astro'
+import HeroSection from '@/components/sections/HeroSection.astro'
+import { siteConfig } from '@/lib/siteConfig'
+import FeaturedSection from '@/components/sections/FeaturedSection.astro'
+import ShowcaseSection from '@/components/sections/ShowcaseSection.astro'
+
+const title = 'Home'
 ---
 
-<Layout title="Oodri | Designer & Full-stack Javascript Developer Based in Helsinki, Finland ">
-  <Container>
-    <Hero />
-    <Logos />
-    <Skills />
-    <Projects />
-    <Cta />
-  </Container>
+<Layout title={title} description={siteConfig.description}>
+  <HeroSection theme="theme-1" nextTheme="theme-2" />
+  <FeaturedSection theme="theme-2" nextTheme="theme-1" />
+  <ShowcaseSection theme="theme-1" nextTheme="theme-3" />
 </Layout>

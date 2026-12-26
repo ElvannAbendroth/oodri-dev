@@ -1,0 +1,62 @@
+---
+import Section from '@/components/layouts/Section'
+import { buttonVariants } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
+import Icon from '@/components/ui/icon'
+import HeroParallaxImage from '@/components/HeroParallaxImage'
+
+const hero = {
+  eyebrow: 'Welcome to your new app',
+  headline: 'Digital Designer & Developer',
+  description: 'A short description of what your product does and why people should care.',
+  image: '/hero-placeholder.svg',
+  imageAlt: 'Placeholder hero image',
+  primaryCta: { label: 'Get started', href: '#features', icon: 'ArrowRight' as const },
+  secondaryCta: { label: 'Learn more', href: '#features', icon: 'BookOpen' as const },
+}
+
+const { theme = 'theme-1', nextTheme, hasSeparator = true } = Astro.props
+---
+
+<Section.Root
+  className={`${theme} bg-background text-foreground relative min-h-[70vh] h-[90vh] flex flex-col items-center justify-center overflow-hidden`}
+  hasSeparator={hasSeparator}
+  nextTheme={nextTheme}>
+  <div
+    class="pointer-events-none absolute inset-0 z-1 bg-[linear-gradient(90deg,rgba(15,18,34,0.98)_0%,rgba(15,18,34,0.88)_30%,rgba(15,18,34,0.42)_58%,rgba(15,18,34,0.18)_100%)]"
+    aria-hidden="true"></div>
+  <div
+    class="pointer-events-none absolute inset-0 z-1 bg-[linear-gradient(180deg,rgba(15,18,34,0.2)_0%,transparent_50%,rgba(15,18,34,0.96)_100%)]"
+    aria-hidden="true"></div>
+  <HeroParallaxImage
+    client:load
+    src={hero.image}
+    alt={hero.imageAlt}
+    baseOpacity={0.62}
+    mobileBaseOpacity={0.42}
+    customStyles="object-cover md:pl-[25%]"
+  />
+
+  <Section.Content>
+    <div class="relative z-10 flex w-full max-w-6xl items-center px-4 py-20 sm:px-8 lg:min-h-[80vh] lg:py-24">
+      <div class="mx-auto flex max-w-3xl flex-col items-center gap-7 text-center sm:mx-0 sm:items-start sm:text-left">
+        <p class="typo-section-label flex items-center gap-3 text-foreground/60">{hero.eyebrow}</p>
+
+        <h1 class="typo-h1 max-w-[17ch]">{hero.headline}</h1>
+
+        <p class="typo-p max-w-xl text-lg leading-8 text-white/80 sm:text-xl">{hero.description}</p>
+
+        <div class="flex flex-wrap items-center justify-center gap-3 sm:justify-start">
+          <a href={hero.primaryCta.href} class={cn(buttonVariants({ variant: 'accent2', size: 'xl' }))}>
+            <Icon name={hero.primaryCta.icon} size={17} />
+            {hero.primaryCta.label}
+          </a>
+          <a href={hero.secondaryCta.href} class={cn(buttonVariants({ variant: 'outline3', size: 'xl' }))}>
+            <Icon name={hero.secondaryCta.icon} size={17} />
+            {hero.secondaryCta.label}
+          </a>
+        </div>
+      </div>
+    </div>
+  </Section.Content>
+</Section.Root>

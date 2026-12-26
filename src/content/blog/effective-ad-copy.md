@@ -3,7 +3,7 @@ draft: false
 title: "How to Write Effective Ad Copy (Guidelines)"
 snippet: "Quick Guidelines on how to write ad copy"
 image: {
-    src: "assets/blog/effective-ad-copy.png",
+    src: "../../assets/blog/effective-ad-copy.png",
     alt: "full stack web development"
 }
 publishDate: "2022-05-28 11:38"

@@ -1,0 +1,100 @@
+---
+import Section from '@/components/layouts/Section'
+import { cn } from '@/lib/utils'
+import Icon from '@/ui/icon'
+
+import { buttonVariants } from '@/components/ui/button'
+import type { Feature } from '@/lib/types'
+
+const { theme = 'theme-1', nextTheme, hasSeparator = true } = Astro.props
+
+const section = {
+  label: 'Featured',
+  title: 'Build something',
+  highlight: 'Remarkable',
+  description: 'Replace this text with a short introduction to what you want to highlight.',
+  cta: { label: 'Get started', href: '/' },
+}
+
+const cardLabel = 'Highlight'
+const cardLinkLabel = 'View more details'
+
+const features: Feature[] = [
+  {
+    icon: 'Rocket',
+    title: 'Fast by default',
+    description: 'Astro ships zero JavaScript to the browser unless you explicitly ask for it.',
+    href: '/',
+  },
+  {
+    icon: 'Layers',
+    title: 'Component driven',
+    description: 'Compose pages from Astro and React components that share the same design tokens.',
+    href: '/',
+  },
+  {
+    icon: 'Palette',
+    title: 'Easy to restyle',
+    description: 'Colors, fonts, and themes live in one stylesheet so you can make it yours quickly.',
+    href: '/',
+  },
+]
+---
+
+<Section.Root className={cn(theme)} hasSeparator={hasSeparator} nextTheme={nextTheme}>
+  <Section.Content>
+    <div class="flex w-full flex-col items-center gap-8 text-center">
+      <div class="flex max-w-2xl flex-col items-center gap-3">
+        <p class="typo-section-label text-accent2">{section.label}</p>
+        <h2 class="typo-h2 mt-0">
+          {section.title}
+          <span class="text-accent2">{section.highlight}</span>
+        </h2>
+        <p class="typo-p max-w-2xl text-foreground/70">{section.description}</p>
+      </div>
+
+      <ul class="grid grid-cols-1 gap-6 md:grid-cols-3">
+        {features.map((feature, index) => (
+          <li class="group relative flex flex-col overflow-hidden rounded-lg border border-border/30 bg-card/25 text-left shadow-2xl shadow-background/20 backdrop-blur-xl">
+            <div class="relative flex items-center justify-center overflow-hidden bg-background/40">
+              <div class="absolute inset-0 bg-linear-to-br from-accent/20 via-accent2/10 to-accent3/20" />
+              <div class="absolute inset-0 bg-linear-to-t from-background/80 via-background/5 to-transparent" />
+              <div class="absolute left-5 top-5 flex h-14 w-14 items-center justify-center rounded-2xl border border-white/15 bg-background/65 backdrop-blur-xl transition-transform duration-700 group-hover:scale-105 sm:left-6 sm:top-6">
+                <Icon name={feature.icon} size={26} className="text-accent2" />
+              </div>
+              <span class="absolute bottom-0 left-0 z-10 m-5 rounded-full border border-white/15 bg-background/65 px-3 py-1 text-xs font-medium text-foreground backdrop-blur-xl sm:m-6">
+                {cardLabel} {String(index + 1).padStart(2, '0')}
+              </span>
+            </div>
+
+            <div class="flex flex-1 flex-col gap-6 p-6 sm:p-8">
+              <div class="flex flex-col gap-2">
+                <h3 class="typo-h3 mt-0 text-xl">
+                  <a href={feature.href} class="transition-colors hover:text-accent2">
+                    {feature.title}
+                  </a>
+                </h3>
+                <p class="typo-p line-clamp-4 text-foreground/70">{feature.description}</p>
+              </div>
+
+              <a
+                href={feature.href}
+                class="mt-auto inline-flex items-center gap-2 self-start text-sm text-foreground/65 underline decoration-foreground/25 underline-offset-4 transition-colors hover:text-foreground"
+              >
+                {cardLinkLabel}
+                <Icon name="ArrowUpRight" size={15} />
+              </a>
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <a href={section.cta.href} class={cn(buttonVariants({ variant: 'outline', size: 'xl' }))}>
+          <Icon name="ArrowRight" size={18} />
+          {section.cta.label}
+        </a>
+      </div>
+    </div>
+  </Section.Content>
+</Section.Root>

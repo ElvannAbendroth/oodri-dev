@@ -1,0 +1,52 @@
+---
+import '@/styles/globals.css'
+import Navbar from '@/components/layouts/Navbar.astro'
+import { ClientRouter } from 'astro:transitions'
+import Footer from '@/components/layouts/Footer'
+import GoogleAnalytics from '@/components/GoogleAnalytics.astro'
+import { siteConfig } from '@/lib/siteConfig'
+
+export interface Props {
+  title?: string
+  description?: string
+  lang?: string
+  openGraphImage?: string | { src: string }
+}
+
+const { title, description = siteConfig.description, lang = 'en', openGraphImage = siteConfig.ogImage } = Astro.props
+
+const pageTitle = title ? `${title} | ${siteConfig.title}` : siteConfig.title
+const imageUrl = typeof openGraphImage === 'string' ? openGraphImage : openGraphImage.src
+const ogImage = new URL(imageUrl, siteConfig.url).toString()
+const { pathname } = Astro.url
+---
+
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    {siteConfig.gaId && <GoogleAnalytics id={siteConfig.gaId} />}
+
+    <ClientRouter />
+  </head>
+  <body class="w-full flex flex-col min-h-screen text-foreground bg-background">
+    <Navbar pathname={pathname} transition:persist />
+
+    <main class="grow w-full">
+      <slot />
+    </main>
+    <Footer client:only="react" />
+  </body>
+</html>

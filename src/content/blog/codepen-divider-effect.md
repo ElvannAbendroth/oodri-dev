@@ -3,7 +3,7 @@ draft: false
 title: "Creating a Rounded Section Divider with Pure CSS"
 snippet: "I challenged myself to create rounded section dividers that could support adjacent background images in pure css."
 image: {
-    src: "assets/blog/codepen-divider-effect.png",
+    src: "../../assets/blog/codepen-divider-effect.png",
     alt: "full stack web development"
 }
 publishDate: "2023-04-12 17:39"

@@ -1,0 +1,27 @@
+---
+interface GoogleAnalyticsProps {
+  id: string
+}
+
+const { id } = Astro.props as GoogleAnalyticsProps
+const url = `https://www.googletagmanager.com/gtag/js?id=${id}`
+
+const hostname = Astro.site!.hostname
+---
+
+<script async src={url} is:inline></script>
+
+<script is:inline define:vars={{ id, hostname }}>
+  if (window.location.hostname === hostname) {
+    console.log('Google Analytics is enabled')
+    window.dataLayer = window.dataLayer || []
+    function gtag() {
+      dataLayer.push(arguments)
+    }
+    gtag('js', new Date())
+
+    gtag('config', id)
+  } else {
+    console.log('Google Analytics is disabled on localhost')
+  }
+</script>

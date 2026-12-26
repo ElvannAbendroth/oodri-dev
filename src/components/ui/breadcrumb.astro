@@ -1,0 +1,41 @@
+---
+interface BreadcrumbItem {
+  label: string
+  href?: string
+}
+
+interface Props {
+  items: BreadcrumbItem[]
+  class?: string
+}
+
+const { items, class: className } = Astro.props
+---
+
+<nav aria-label="Breadcrumb" class:list={['w-full', className]}>
+  <ol class="flex items-center gap-2 text-sm text-foreground/60">
+    {
+      items.map((item, index) => (
+        <>
+          {index > 0 && (
+            <li aria-hidden="true" class="select-none">
+              /
+            </li>
+          )}
+          <li
+            class:list={[index === items.length - 1 ? 'text-foreground/90 truncate max-w-[20ch]' : '']}
+            aria-current={index === items.length - 1 ? 'page' : undefined}
+          >
+            {item.href ? (
+              <a href={item.href} class="hover:text-foreground transition-colors">
+                {item.label}
+              </a>
+            ) : (
+              item.label
+            )}
+          </li>
+        </>
+      ))
+    }
+  </ol>
+</nav>

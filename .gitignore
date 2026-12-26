@@ -1,7 +1,9 @@
 # build output
 dist/
-.output/
-.astro
+.vercel/
+
+# generated types
+.astro/
 
 # dependencies
 node_modules/
@@ -20,4 +22,5 @@ pnpm-debug.log*
 # macOS-specific files
 .DS_Store
 
-.templates/
+# jetbrains setting folder
+.idea/

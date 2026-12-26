@@ -3,7 +3,7 @@ draft: false
 title: "The Pyramid Principle: A Tool to Help Run Smooth and Effective Discovery Calls"
 snippet: "Exploring the Pyramid Principle and its Application in Solo Entrepreneurship"
 image: {
-    src: "assets/blog/the-pyramid-principle.png",
+    src: "../../assets/blog/the-pyramid-principle.png",
     alt: "The Pyramid Principle"
 }
 publishDate: "2024-02-13 20:30"

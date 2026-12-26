@@ -1,0 +1,36 @@
+---
+import Section from '@/components/layouts/Section'
+import Icon, { type IconKey } from '@/components/ui/icon'
+import { cn } from '@/lib/utils'
+
+const { theme = 'theme-1', nextTheme, hasSeparator = true } = Astro.props
+
+const stats = [
+  { value: '6M+', label: 'YouTube Views' },
+  { value: '250k+', label: 'Spotify Streams' },
+  { value: '100+', label: 'Vocal Credits' },
+  { value: '15+', label: 'Years in Studio' },
+]
+---
+
+{/* Stats */}
+<Section.Root className={cn(theme, '!min-h-0 !h-full')} hasSeparator={hasSeparator} nextTheme={nextTheme}>
+  <Section.Content>
+    <div class="flex w-full flex-col items-center gap-10 max-w-5xl">
+      <div class="grid w-full grid-cols-2 gap-4 lg:grid-cols-4">
+        {
+          stats.map(stat => (
+            <div class=" group flex flex-col items-center gap-3 rounded-2xl ">
+              <span class="font-display text-5xl font-bold text-foreground lg:text-5xl">{stat.value}</span>
+              <span class="typo-section-label pt-3">{stat.label}</span>
+            </div>
+          ))
+        }
+      </div>
+
+      <p class="typo-p max-w-2xl text-center text-foreground/60">
+        Vocals trusted by EDM, cinematic, metal & pop producers worldwide.
+      </p>
+    </div>
+  </Section.Content>
+</Section.Root>

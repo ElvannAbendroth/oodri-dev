@@ -3,7 +3,7 @@ draft: false
 title: "React Functional vs. Class Components: What's the Difference?"
 snippet: ""
 image: {
-    src: "assets/blog/react-functional-vs-class-components.png",
+    src: "../../assets/blog/react-functional-vs-class-components.png",
     alt: "full stack web development"
 }
 publishDate: "2023-07-17 09:00"

@@ -3,7 +3,7 @@ draft: false
 title: "React Native: First Impressions"
 snippet: ""
 image: {
-    src: "assets/blog/react-native-first-impressions.png",
+    src: "../../assets/blog/react-native-first-impressions.png",
     alt: "React Native: First Impressions"
 }
 publishDate: "2024-01-22 09:00"

@@ -1,0 +1,181 @@
+@import './fonts.css';
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import './typography.css';
+
+@custom-variant can-hover (@media (hover: hover));
+
+.prose img {
+  cursor: zoom-in;
+  transition:
+    transform 0.2s ease,
+    filter 0.2s ease;
+}
+
+.prose img:hover {
+  filter: brightness(1.05);
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: #0f1222;
+  --foreground: #c5c5e0;
+  --card: #0f1222;
+  --card-foreground: #c5c5e0;
+  --popover: #090a13;
+  --popover-foreground: #c5c5e0;
+  --primary: #0d0e16;
+  --primary-foreground: #c5c5e0;
+  --secondary: #c5c5e0;
+  --secondary-foreground: #0f172a;
+  --muted: #84a9b3;
+  --muted-foreground: #ffffff;
+  --accent: #975bff;
+  --accent-foreground: #ffffff;
+  --accent2: #be98ff;
+  --accent2-foreground: #020817;
+  --accent3: #61ddff;
+  --accent3-foreground: #020817;
+  --destructive: #e07c7d;
+  --destructive-foreground: #020817;
+  --border: #45496c;
+  --input: #0f1222;
+  --ring: #84a9b3;
+}
+
+@theme inline {
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-accent2: var(--accent2);
+  --color-accent2-foreground: var(--accent2-foreground);
+
+  --color-accent3: var(--accent3);
+  --color-accent3-foreground: var(--accent3-foreground);
+
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --font-display:
+    Anybody, ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+    'Noto Color Emoji';
+  --font-header:
+    Anybody, ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+    'Noto Color Emoji';
+  --font-body:
+    'Source Sans 3', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+    'Noto Color Emoji';
+
+  --font-serif: Lora, ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif;
+
+  --container-layout: 88rem;
+  --container-content: 64rem;
+  --container-optical: 75ch;
+
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+  @keyframes accordion-up {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+    to {
+      height: 0;
+    }
+  }
+}
+
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-border, currentcolor);
+  }
+
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply font-body bg-background text-foreground scroll-smooth;
+  }
+
+  .theme-1 {
+    --background: #101323;
+    --foreground: #ffffff;
+    --card: #090a13;
+    --card-foreground: #ffffff;
+    --muted: #84a9b3;
+    --border: #45496c;
+  }
+
+  .theme-2 {
+    --background: #161727;
+    --foreground: #ffffff;
+    --card: #101323;
+    --card-foreground: #ffffff;
+    --muted: #84a9b3;
+    --border: #45496c;
+  }
+
+  .theme-3 {
+    --background: #0c0d19;
+    --foreground: #ffffff;
+    --card: #0c0d19;
+    --card-foreground: #ffffff;
+    --muted: #84a9b3;
+    --border: #45496c;
+  }
+}
+
+@utility container {
+  margin-inline: auto;
+  padding-inline: 2rem;
+  @media (width >= --theme(--breakpoint-sm)) {
+    max-width: none;
+  }
+  @media (width >= 1400px) {
+    max-width: 1400px;
+  }
+}
+
+@plugin "@tailwindcss/typography";

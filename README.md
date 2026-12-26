@@ -1,4 +1,4 @@
-# 🚀 Oodri | Dev Portfolio
+# 🚀 Oodri | Design & Dev Portfolio
 
 Welcome! ✨
 

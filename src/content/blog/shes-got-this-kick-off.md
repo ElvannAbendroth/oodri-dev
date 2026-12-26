@@ -3,7 +3,7 @@ draft: false
 title: "Joining 'She's Got This' - Mentorship Program for Immigrant Female Entrepreneurs"
 snippet: ""
 image: {
-    src: "assets/blog/shes-got-this-kick-off.png",
+    src: "../../assets/blog/shes-got-this-kick-off.png",
     alt: "She's Got This Mentorship Program Kick-off Event"
 }
 publishDate: "2023-12-04 21:30"
@@ -34,4 +34,4 @@ I'm very excited to get started and expand my horizons with new ideas and approa
 
 While at times I recognize it can be difficult to change my mind and trust outside perspectives, I'm coming into this program ready to challenge some of my beliefs and try things in a different way; Change doesn't happen in comfort.
 
-![Ukrainian Home](assets/blog/shes-got-this-kick-off-01.png)
+![Ukrainian Home](../../assets/blog/shes-got-this-kick-off-01.png)

@@ -1,0 +1,32 @@
+[
+  {
+    "title": "UI/UX Design",
+    "description": "Figma, Adobe Photoshop, Affinity, Canva, Pro Create, Inkscape.",
+    "icon": "ph:paint-brush-fill"
+  },
+  {
+    "title": "Front-end",
+    "description": "React, NextJS 13, Typescript, Tailwind, Radix UI, Astro.",
+    "icon": "ph:code-bold"
+  },
+  {
+    "title": "Back-end & Database",
+    "description": "NextJS 13, SSR with React, Node.js, Express, MongoDB.",
+    "icon": "bx:bxs-data"
+  },
+  {
+    "title": "CMS & E-Commerce",
+    "description": "Contentful, Shopify, Wordpress, Woocommerce.",
+    "icon": "mdi:cart-outline"
+  },
+  {
+    "title": "Deployment & Hosting",
+    "description": "Fly.io, Vercel, Github Pages",
+    "icon": "akar-icons:vercel-fill"
+  },
+  {
+    "title": "Others Tools",
+    "description": "Git, Github, VSCode, DaVinci Resolve, Pro Tools, Studio One",
+    "icon": "tabler:tool"
+  }
+]

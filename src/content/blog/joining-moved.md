@@ -3,7 +3,7 @@ draft: false
 title: "Helping Ukraine as Web Developer for MovEd"
 snippet: "At the turn of 2024, I'm happy to be joining MovEd to help them with their website needs!"
 image: {
-    src: "assets/blog/joining-moved.png",
+    src: "../../assets/blog/joining-moved.png",
     alt: "full stack web development"
 }
 publishDate: "2024-01-07 18:00"

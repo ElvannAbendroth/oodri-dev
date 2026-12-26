@@ -1,16 +1,13 @@
 {
-  "extends": "astro/tsconfigs/base",
+  "extends": "astro/tsconfigs/strict",
   "compilerOptions": {
-    "jsx": "react",
+    "jsx": "react-jsx",
+    "noImplicitAny": false,
     "strictNullChecks": true,
-    "baseUrl": "src",
+    "jsxImportSource": "react",
     "paths": {
-      "@lib/*": ["lib/*"],
-      "@utils/*": ["utils/*"],
-      "@components/*": ["components/*"],
-      "@layouts/*": ["layouts/*"],
-      "@assets/*": ["assets/*"],
-      "@pages/*": ["pages/*"]
+      "@/*": ["./src/*"],
+      "@/ui/*": ["./src/components/ui/*"]
     }
   }
 }

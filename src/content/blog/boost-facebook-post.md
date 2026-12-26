@@ -3,7 +3,7 @@ draft: false
 title: "How to “Boost” posts on Meta/Facebook"
 snippet: "A guide to better understand the boost feature"
 image: {
-    src: "assets/blog/boost-facebook-post.png",
+    src: "../../assets/blog/boost-facebook-post.png",
     alt: "full stack web development"
 }
 publishDate: "2022-05-13 6:11"
@@ -23,13 +23,13 @@ The best way to reach a new audience and get them interested in our content is t
 
 ### Option #1: Choosing an existing post that will perform well
 
-![Boost facebook post step 1](assets/blog/boost-facebook-post-01.png)
+![Boost facebook post step 1](../../assets/blog/boost-facebook-post-01.png)
 
 Make sure to remove stories from the selection, and also to include posts from a longer time ago.  Generally speaking, posts that include videos are the best ones to pick, as videos are super engaging, and it’s possible to retarget people from how much of a particular video they have watched.
 
 For example, this post below would be a great candidate, as it has a significant amount of organic reach and engagement.   It’s also a great candidate compared to other posts with similar engagement because I have a music video, and that’s what I want people to see from me first.
 
-![Boost facebook post step 2](assets/blog/boost-facebook-post-02.png)
+![Boost facebook post step 2](../../assets/blog/boost-facebook-post-02.png)
 
 The Fear of the Dark video is also a great post, but I have to remember that the reach is because I already ran ads on it, but if I wanted to and am satisfied with the previous results I had, then boosting it again could be a great option.
 
@@ -51,7 +51,7 @@ Make sure whatever post you want to boost is posted on your page before proceedi
 2. make sure to select the right page/account
 3. click “create ad”
 
-![Boost facebook post step 3](assets/blog/boost-facebook-post-03.png)
+![Boost facebook post step 3](../../assets/blog/boost-facebook-post-03.png)
 
 
 ## Step 2: Choose a Goal
@@ -60,8 +60,8 @@ The only goals we are interested in for this kind of ad are “boosting posts”
 
 1. navigate to the post you want to boost and click “boost post”
 
-![Boost facebook post step 4](assets/blog/boost-facebook-post-04.png)
-![Boost facebook post step 5](assets/blog/boost-facebook-post-05.png)
+![Boost facebook post step 4](../../assets/blog/boost-facebook-post-04.png)
+![Boost facebook post step 5](../../assets/blog/boost-facebook-post-05.png)
 
 > 💡  PS: The copy in this specific post is actually pretty bad... try to do better than this...
 
@@ -69,7 +69,7 @@ The only goals we are interested in for this kind of ad are “boosting posts”
 
 ### 1. make sure the Ad account in the corner is correct
 
-![Boost facebook post step 6](assets/blog/boost-facebook-post-06.png)
+![Boost facebook post step 6](../../assets/blog/boost-facebook-post-06.png)
 
 ### 2. Select the goal
 
@@ -77,17 +77,17 @@ The only goals we are interested in for this kind of ad are “boosting posts”
 - If your post is text or images, select “get more engagement”
 - If your post is video, select “video views”
 
-![Boost facebook post step 7](assets/blog/boost-facebook-post-07.png)
+![Boost facebook post step 7](../../assets/blog/boost-facebook-post-07.png)
 
 ### 3. Button
 
 Always choose “No Button”.  We want this ad to look as native as possible.  We’ll use the button for our ads to warm audience.
 
-![Boost facebook post step 8](assets/blog/boost-facebook-post-08.png)
+![Boost facebook post step 8](../../assets/blog/boost-facebook-post-08.png)
 
 ### 4. Choose your cold traffic audience in the list
 
-![Boost facebook post step 9](assets/blog/boost-facebook-post-09.png)
+![Boost facebook post step 9](../../assets/blog/boost-facebook-post-09.png)
 
 If you haven’t created an audience for this yet, follow this tutorial first and come back here: [How to Create a Cold Audience on Meta/Facebook](assets/blog/cold-audience-creation)
 
@@ -97,7 +97,7 @@ The best kind of budget for these types of ads is generally 1e a day, for 5 to 1
 
 ### 6. Placement & more
 
-![Boost facebook post step 10](assets/blog/boost-facebook-post-10.png)
+![Boost facebook post step 10](../../assets/blog/boost-facebook-post-10.png)
 
 Try to run your ad for both Facebook and Instagram if you can.  Facebook will decide which one brings the best result for you.
 

@@ -3,7 +3,7 @@ draft: false
 title: "IKIGAI: How to Find Work That You Love"
 snippet: ""
 image: {
-    src: "assets/blog/how-to-find-work-that-you-love.png",
+    src: "../../assets/blog/how-to-find-work-that-you-love.png",
     alt: "full stack web development"
 }
 publishDate: "2024-01-19 09:00"

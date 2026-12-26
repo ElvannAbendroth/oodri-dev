@@ -3,7 +3,7 @@ draft: false
 title: "Javascript in 60 seconds (and jQuery)"
 snippet: "A quick introduction to Javascript"
 image: {
-    src: "assets/blog/javascript-in-60-sec.png",
+    src: "../../assets/blog/javascript-in-60-sec.png",
     alt: "full stack web development"
 }
 publishDate: "2022-05-13 12:15"
