@@ -3,7 +3,7 @@ draft: false
 title: "Leaflink - Full-stack NextJS Application with Auth & CMS"
 snippet: "A Linktree clone build with NextJS 13, Tailwind, Radix UI & MongoDB"
 image: {
-    src: "assets/portfolio/leaflink-cover.jpg",
+    src: "../../assets/portfolio/leaflink-cover.jpg",
     alt: "Leaflink App"
 }
 publishDate: "2023-09-08 11:39"

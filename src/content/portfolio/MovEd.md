@@ -3,7 +3,7 @@ draft: false
 title: "MovED Marketing Website Development"
 snippet: "Web developer for MovED, a Finnish non-profit organization that helps Ukrainians."
 image: {
-    src: "assets/portfolio/moved-cover.jpg",
+    src: "../../assets/portfolio/moved-cover.jpg",
     alt: "Elvann's Portfolio"
 }
 publishDate: "2023-12-23 15:00"

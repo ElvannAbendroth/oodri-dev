@@ -3,7 +3,7 @@ draft: false
 title: "Elvann"
 snippet: "A portfolio website built with Wordpress & Designed with Elementor."
 image: {
-    src: "assets/portfolio/elvann-website-cover.png",
+    src: "../../assets/portfolio/elvann-website-cover.png",
     alt: "Elvann's Portfolio"
 }
 publishDate: "2023-01-07 15:39"

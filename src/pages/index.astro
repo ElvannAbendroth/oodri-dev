@@ -94,9 +94,9 @@ const skills = [
 
         <div class="flex max-w-2xl flex-wrap justify-center gap-4">
           {skills.map(skill => (
-            <p class:list={['border px-3 py-2 rounded-full typo-p text-lg', skill.class]}>
+            <p class:list={['border px-2 py-1 rounded-full typo-p ', skill.class]}>
               <span class="flex items-center gap-1">
-                <Icon name={skill.icon} className={skill.iconClass} />
+                <Icon name={skill.icon} size={20} className={skill.iconClass} />
                 {skill.label}
               </span>
             </p>

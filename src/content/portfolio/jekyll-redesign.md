@@ -3,7 +3,7 @@ draft: false
 title: "Brand & Landing Page Redesign for Jekyll Blog"
 snippet: "A brand & landing Page redesign project for Jekyll's blogging platform."
 image: {
-    src: "assets/portfolio/jekyll-cover.png",
+    src: "../../assets/portfolio/jekyll-cover.png",
     alt: "Jekyll Blog"
 }
 publishDate: "2023-08-03 15:39"

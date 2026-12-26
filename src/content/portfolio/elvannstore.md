@@ -3,7 +3,7 @@ draft: false
 title: "E-Commerce Solution with PoD & Email Integrations"
 snippet: "An e-commerce store using Shopify, with Mailerlite and Printify Integrations."
 image: {
-    src: "assets/portfolio/elvannstore-cover.png",
+    src: "../../assets/portfolio/elvannstore-cover.png",
     alt: "Elvann's Store"
 }
 publishDate: "2023-01-10 15:39"

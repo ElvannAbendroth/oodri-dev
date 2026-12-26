@@ -50,8 +50,8 @@ Click on the pictures to see them bigger
     </div>
     <div class="w-full">
     <p class="text-sm font-bold">Landing Page Mobile (AFTER):</p>
-        <a href="/public/taylorchip/nov-2024-mobile.png" target="_blank">
-            <img src="/public/taylorchip/nov-2024-mobile.png" alt="Landing Page Mobile (AFTER)" class="w-full h-auto aspect-square object-cover object-top">
+        <a href="/taylorchip/nov-2024-mobile.png" target="_blank">
+            <img src="/taylorchip/nov-2024-mobile.png" alt="Landing Page Mobile (AFTER)" class="w-full h-auto aspect-square object-cover object-top">
         </a>
     </div>
 </div>

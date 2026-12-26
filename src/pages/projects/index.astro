@@ -1,21 +1,17 @@
 ---
-import { getCollection } from 'astro:content'
-import Layout from '@layouts/Layout.astro'
-import Container from '@components/container.astro'
-import Sectionhead from '@components/sectionhead.astro'
-import PortfolioEntries from '@components/portfolio-entries.astro'
-import Link from '@components/ui/link.astro'
+import { getCollection, type CollectionEntry } from 'astro:content'
+import { Image } from 'astro:assets'
+import Layout from '@/components/layouts/Layout.astro'
+import { buttonVariants } from '@/ui/button'
 
-//export const prerender = true; //in SSR mode allows searchParams
-
-let search = Astro.url.searchParams.get('search')! || ''
+const search = Astro.url.searchParams.get('search') || ''
 
 // Filter portfolio entries with 'draft: false' & date before current date
 const publishedPortfolioEntries = await getCollection('portfolio', ({ data }) => {
   return !data.draft && data.publishDate < new Date()
 })
 
-function filterByCategory(entries, category) {
+function filterByCategory(entries: CollectionEntry<'portfolio'>[], category: string) {
   if (category === '') return entries
   if (category === 'Featured') return entries.filter(entry => entry.data.featured)
   return entries.filter(entry => {
@@ -28,52 +24,73 @@ publishedPortfolioEntries.sort(function (a, b) {
   return b.data.publishDate.valueOf() - a.data.publishDate.valueOf()
 })
 
-const description =
-  'Welcome to my blog, where I write about my coding journey as an ever-learning full-stack developer & entrepreneur!'
-
-const astro = Astro.url
+const filteredEntries = filterByCategory(publishedPortfolioEntries, search)
+const description = 'Explore my web design, development, and UI/UX projects.'
 
 const categories = ['', 'Featured', 'Full-stack App', 'UI/UX Design', 'E-Commerce Store', 'Static Site']
 ---
 
-<Layout title="Portfolio" openGraphImage={publishedPortfolioEntries[0].data.image.src.src} description={description}>
-  <Container>
-    <Sectionhead>
-      <Fragment slot="title">Projects</Fragment>
-      <Fragment slot="desc">
-        {description}
-      </Fragment>
-    </Sectionhead>
+<Layout title="Portfolio" openGraphImage={publishedPortfolioEntries[0]?.data.image.src} description={description}>
+  <div class="max-w-screen-lg mx-auto px-6 sm:px-10">
+    <header class="mt-16 text-center">
+      <h1 class="text-4xl lg:text-5xl font-bold lg:tracking-tight">Projects</h1>
+      <p class="text-lg mt-4 text-slate-600">{description}</p>
+    </header>
     <main class="mt-16 flex flex-col gap-6">
       <div class="flex flex-col gap-4">
         <div class="flex gap-2 justify-center flex-wrap">
           {
-            categories.map(category => {
-              if (category === 'Featured') {
-                return (
-                  <Link
-                    href={`/projects/?search=${category}`}
-                    size="sm"
-                    style="subtle"
-                    isActive={search === category && true}>
-                    {category}
-                  </Link>
-                )
-              }
-              return (
-                <Link
-                  href={category === '' ? '/projects' : `/projects/?search=${category}`}
-                  size="sm"
-                  style="subtle"
-                  isActive={search === category && true}>
-                  {category === '' ? 'All' : category}
-                </Link>
-              )
-            })
+            categories.map(category => (
+              <a
+                href={category === '' ? '/projects' : `/projects/?search=${encodeURIComponent(category)}`}
+                class:list={[buttonVariants({ variant: 'pill', size: 'sm' }), search === category && 'bg-background/80']}
+                aria-current={search === category ? 'page' : undefined}>
+                {category === '' ? 'All' : category}
+              </a>
+            ))
           }
         </div>
       </div>
-      <PortfolioEntries entries={filterByCategory(publishedPortfolioEntries, search)} />
+      {filteredEntries.length === 0 && (
+        <p class="text-center">No entries to show for this category...</p>
+      )}
+      <ul class="grid grid-cols-1 sm:grid-cols-2 gap-16 max-w-4xl mx-auto">
+        {filteredEntries.map((entry, index) => (
+          <li>
+            <a href={`/projects/${entry.id}`}>
+              <div class="relative">
+                <Image
+                  transition:name={`image-${entry.data.title}`}
+                  src={entry.data.image.src}
+                  alt={entry.data.image.alt}
+                  sizes="(max-width: 800px) 100vw, 800px"
+                  loading={index <= 2 ? 'eager' : 'lazy'}
+                  decoding={index <= 2 ? 'sync' : 'async'}
+                  class="w-full rounded-md border hover:shadow-lg transition-all duration-500 aspect-video object-cover"
+                  height={1080}
+                  width={1920}
+                  quality={40}
+                />
+                {entry.data.featured && (
+                  <span class="absolute bottom-2 right-2 rounded-md bg-gray-200 px-2 py-1 text-sm text-black">Featured</span>
+                )}
+              </div>
+              <span transition:name={entry.data.title + entry.data.category} class="text-blue-400 uppercase tracking-wider text-xs font-medium">
+                {entry.data.category}
+              </span>
+              <h2 transition:name={entry.data.title} class="text-3xl font-bold leading-snug tracking-tight mt-1">
+                {entry.data.title}
+              </h2>
+            </a>
+            <p transition:name={entry.data.snippet} class="mt-4 mb-6 text-gray-400 line-clamp-2">{entry.data.snippet}</p>
+            <div class="flex flex-wrap gap-2">
+              {entry.data.links.github && <a class={buttonVariants({ variant: 'primary', size: 'sm' })} href={entry.data.links.github} target="_blank" rel="noopener noreferrer">repo</a>}
+              {entry.data.links.demo && <a class={buttonVariants({ variant: 'outline', size: 'sm' })} href={entry.data.links.demo} target="_blank" rel="noopener noreferrer">live site</a>}
+              {entry.data.links.behance && (!entry.data.links.github || !entry.data.links.demo) && <a class={buttonVariants({ variant: 'outline', size: 'sm' })} href={entry.data.links.behance} target="_blank" rel="noopener noreferrer">Behance Project</a>}
+            </div>
+          </li>
+        ))}
+      </ul>
     </main>
-  </Container>
+  </div>
 </Layout>
