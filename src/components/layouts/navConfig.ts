@@ -57,7 +57,7 @@ export const navItems: NavItem[] = [
 export const navActions: NavAction[] = [
   {
     label: "Let's Chat!",
-    href: "#",
+    href: "/contact",
     icon: "MessagesCircle",
     variant: "accent",
   },

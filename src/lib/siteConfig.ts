@@ -13,6 +13,6 @@ export const siteConfig: SiteConfig = {
     behance: "https://www.behance.net/elvann",
     linkedin: "https://www.linkedin.com/in/oodri/",
   },
-  copyright: "Your Company. All rights reserved.",
+  copyright: "Oodri. All rights reserved.",
   gaId: "",
 };

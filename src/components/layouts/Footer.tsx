@@ -4,35 +4,35 @@ import { siteConfig } from "@/lib/siteConfig";
 import type { FooterLinksCol } from "@/lib/types";
 
 const footerColumns: FooterLinksCol[] = [
-  {
-    title: "Product",
-    links: [
-      { label: "Features", href: "/#features" },
-      { label: "Get started", href: "#" },
-    ],
-  },
-  {
-    title: "Resources",
-    links: [
-      {
-        label: "Astro Docs",
-        href: "https://docs.astro.build",
-        target: "_blank",
-      },
-      {
-        label: "Tailwind CSS",
-        href: "https://tailwindcss.com/docs",
-        target: "_blank",
-      },
-    ],
-  },
-  {
-    title: "Legal",
-    links: [
-      { label: "Privacy Policy", href: "#" },
-      { label: "Terms of Service", href: "#" },
-    ],
-  },
+  // {
+  //   title: "Product",
+  //   links: [
+  //     { label: "Features", href: "/#features" },
+  //     { label: "Get started", href: "#" },
+  //   ],
+  // },
+  // {
+  //   title: "Resources",
+  //   links: [
+  //     {
+  //       label: "Astro Docs",
+  //       href: "https://docs.astro.build",
+  //       target: "_blank",
+  //     },
+  //     {
+  //       label: "Tailwind CSS",
+  //       href: "https://tailwindcss.com/docs",
+  //       target: "_blank",
+  //     },
+  //   ],
+  // },
+  // {
+  //   title: "Legal",
+  //   links: [
+  //     { label: "Privacy Policy", href: "#" },
+  //     { label: "Terms of Service", href: "#" },
+  //   ],
+  // },
 ];
 
 const socialLabels: Record<keyof typeof siteConfig.links, string> = {
@@ -91,14 +91,14 @@ const Footer: FC = () => {
           {socialLinks.map((link) => (
             <li
               key={link.label}
-              className="text-xs text-foreground/30 hover:text-foreground/60 transition-colors">
+              className="text-xs text-foreground/50 hover:text-foreground/60 transition-colors">
               <a href={link.href} target="_blank" rel="noopener noreferrer">
                 {link.label}
               </a>
             </li>
           ))}
         </ul>
-        <p className="text-foreground/25 text-xs">
+        <p className="text-foreground/50 text-xs">
           &copy; {new Date().getFullYear()} {siteConfig.copyright}
         </p>
       </div>
