@@ -1,5 +1,6 @@
 import type { FC } from "react";
 import Logo from "@/components/decorations/Logo";
+import { navItems } from "@/components/layouts/navConfig";
 import { siteConfig } from "@/lib/siteConfig";
 import type { FooterLinksCol } from "@/lib/types";
 

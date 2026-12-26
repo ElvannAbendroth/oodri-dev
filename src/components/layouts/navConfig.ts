@@ -20,6 +20,10 @@ export type NavAction = {
 };
 
 export const navItems: NavItem[] = [
+  { label: "Home", href: "/#home" },
+  { label: "Case studies", href: "/#selected-work" },
+  { label: "About", href: "/#about" },
+  { label: "Contact", href: "/#contact" },
   // { label: 'About', href: '/about' },
   // { label: 'Blog', href: '/blog' },
   // {
