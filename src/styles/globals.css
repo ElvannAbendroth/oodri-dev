@@ -92,15 +92,15 @@
   --color-ring: var(--ring);
 
   --font-display:
-    "Midnight Flame Gothic", Anybody, ui-sans-serif, system-ui, sans-serif,
-    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    Happy Monkey, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
   --font-header:
-    Anybody, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
+    Happy Monkey, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
     "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
   --font-body:
     "Source Sans 3", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
     "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
-  --font-script: "Midnight Flame Brush", cursive;
+  --font-script: Source Sans 3, cursive;
   --font-serif:
     Lora, ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
 
@@ -153,7 +153,7 @@
     --card: #ffffff;
     --card-foreground: #211d25;
     --muted: #eeeaf1;
-    --muted-foreground: #655d69;
+    --muted-foreground: #8c7b95;
     --border: #e7deeb;
   }
 
