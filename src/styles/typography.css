@@ -6,7 +6,7 @@
 
   /* Display title — largest heading, used for major landing heroes */
   .typo-title {
-    @apply font-display scroll-m-20 text-5xl font-bold lg:text-6xl tracking-tight leading-[1.2];
+    @apply font-display scroll-m-20 font-bold text-7xl lg:text-8xl tracking-tight leading-none;
   }
 
   /* Page-level hero heading */
