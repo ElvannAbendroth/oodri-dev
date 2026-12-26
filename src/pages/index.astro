@@ -1,15 +1,190 @@
 ---
 import Layout from '@/components/layouts/Layout.astro'
-import HeroSection from '@/components/sections/HeroSection.astro'
-import { siteConfig } from '@/lib/siteConfig'
-import FeaturedSection from '@/components/sections/FeaturedSection.astro'
-import ShowcaseSection from '@/components/sections/ShowcaseSection.astro'
+import Section from '@/components/layouts/Section'
+import { buttonVariants } from '@/ui/button'
 
-const title = 'Home'
+const projects = [
+  {
+    number: '01',
+    title: '[Project name]',
+    type: '[Website design / Front-end development]',
+    description: '[Briefly describe the client, the challenge, and what you created.]',
+    outcome: '[Add a meaningful result or what the project made possible.]',
+  },
+  {
+    number: '02',
+    title: '[Project name]',
+    type: '[Website design / Front-end development]',
+    description: '[Briefly describe the client, the challenge, and what you created.]',
+    outcome: '[Add a meaningful result or what the project made possible.]',
+  },
+]
+
+const services = [
+  {
+    title: 'Web design',
+    description: 'Thoughtful website design that brings your brand and your goals together.',
+  },
+  {
+    title: 'Front-end development',
+    description: 'Responsive, accessible interfaces that turn a design into a working website.',
+  },
+  {
+    title: 'Beyond the website',
+    description: 'UI/UX, product design, and full-stack development when your project needs a broader perspective.',
+  },
+]
+
+const steps = [
+  { title: 'Discover', description: 'We discuss your goals, audience, and what your project needs.' },
+  {
+    title: 'Design & build',
+    description: 'I shape the experience and bring it to life, with your feedback along the way.',
+  },
+  { title: 'Launch', description: 'We prepare the finished work for launch and talk through what comes next.' },
+]
 ---
 
-<Layout title={title} description={siteConfig.description}>
-  <HeroSection theme="theme-1" nextTheme="theme-2" />
-  <FeaturedSection theme="theme-2" nextTheme="theme-1" />
-  <ShowcaseSection theme="theme-1" nextTheme="theme-3" />
+<Layout
+  title="Home"
+  description="Oodri is a freelance web designer and front-end developer creating thoughtful digital experiences.">
+  <Section.Root className="theme-1" hasSeparator={true} nextTheme="theme-2">
+    <Section.Content>
+      <div class="w-full max-w-5xl py-12 md:py-20">
+        <p class="typo-section-label text-accent2">Freelance web designer &amp; front-end developer</p>
+        <h1 class="typo-h1 mt-5 max-w-3xl">Thoughtful websites, from first idea to final build.</h1>
+        <p class="typo-p mt-6 max-w-2xl text-lg text-foreground/75">
+          I’m Oodri. I design and develop digital experiences that help people connect with your work and make it easier
+          to take the next step.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="#selected-work" class={buttonVariants({ variant: 'accent2', size: 'xl' })}>
+            View selected work
+          </a>
+          <a href="/contact" class={buttonVariants({ variant: 'outline', size: 'xl' })}>
+            Start a project
+          </a>
+        </div>
+      </div>
+    </Section.Content>
+  </Section.Root>
+
+  <Section.Root className="theme-2 " nextTheme="theme-1">
+    <Section.Content>
+      <div id="selected-work" class="w-full max-w-5xl scroll-mt-24">
+        <div class="max-w-2xl">
+          <p class="typo-section-label text-accent2">Selected work</p>
+          <h2 class="typo-h2 mt-3">A closer look at the work</h2>
+          <p class="typo-p mt-3 text-foreground/70">
+            Choose two or three projects that best represent the kind of work you want to do more of.
+          </p>
+        </div>
+
+        <div class="mt-10 grid gap-8 md:grid-cols-2">
+          {projects.map(project => (
+            <article class="flex flex-col gap-5">
+              <div class="flex aspect-[4/3] items-center justify-center rounded-lg border border-border/50 bg-card/40 p-6 text-center">
+                <span class="typo-section-label">[Project image or screenshot]</span>
+              </div>
+              <div>
+                <p class="typo-section-label">
+                  {project.number} / {project.type}
+                </p>
+                <h3 class="typo-h3 mt-3">{project.title}</h3>
+                <p class="typo-p mt-3 text-foreground/70">{project.description}</p>
+                <p class="typo-p mt-2 text-foreground/70">{project.outcome}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <a href="/projects/" class:list={[buttonVariants({ variant: 'outline', size: 'xl' }), 'mt-10']}>
+          View all projects
+        </a>
+      </div>
+    </Section.Content>
+  </Section.Root>
+
+  <Section.Root className="theme-1 " nextTheme="theme-2">
+    <Section.Content>
+      <div class="w-full max-w-5xl">
+        <div class="max-w-2xl">
+          <p class="typo-section-label text-accent2">How I can help</p>
+          <h2 class="typo-h2 mt-3">Design and development that work together</h2>
+          <p class="typo-p mt-3 text-foreground/70">
+            Whether you need a new website or help bringing an existing design to life, we can find the right scope for
+            your project.
+          </p>
+        </div>
+        <div class="mt-10 grid gap-8 md:grid-cols-3">
+          {services.map(service => (
+            <div class="border-t border-border pt-5">
+              <h3 class="typo-h3 mt-0 text-xl">{service.title}</h3>
+              <p class="typo-p mt-3 text-foreground/70">{service.description}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </Section.Content>
+  </Section.Root>
+
+  <Section.Root className="theme-2 " nextTheme="theme-1">
+    <Section.Content>
+      <div class="w-full max-w-5xl">
+        <div class="max-w-2xl">
+          <p class="typo-section-label text-accent2">Working together</p>
+          <h2 class="typo-h2 mt-3">A simple path from idea to launch</h2>
+          <p class="typo-p mt-3 text-foreground/70">A starting point for explaining what clients can expect.</p>
+        </div>
+        <ol class="mt-10 grid gap-8 md:grid-cols-3">
+          {steps.map((step, index) => (
+            <li class="border-t border-border pt-5">
+              <span class="typo-section-label text-accent2">{String(index + 1).padStart(2, '0')}</span>
+              <h3 class="typo-h3 mt-3 text-xl">{step.title}</h3>
+              <p class="typo-p mt-3 text-foreground/70">{step.description}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </Section.Content>
+  </Section.Root>
+
+  <Section.Root className="theme-1 " nextTheme="theme-3">
+    <Section.Content>
+      <div class="grid w-full max-w-5xl gap-10 md:grid-cols-2 md:items-center">
+        <div class="flex aspect-4/3 items-center justify-center rounded-lg border border-border/50 bg-card/40 p-6 text-center">
+          <span class="typo-section-label">[Your photo]</span>
+        </div>
+        <div>
+          <p class="typo-section-label text-accent2">About me</p>
+          <h2 class="typo-h2 mt-3">A designer who can build, too</h2>
+          <p class="typo-p mt-3 text-foreground/70">
+            [Introduce yourself, your approach, and why your combination of design and development is valuable to
+            clients.]
+          </p>
+          <p class="typo-p mt-3 text-foreground/70">
+            [Add a relevant credential, client testimonial, or other evidence of your experience.]
+          </p>
+          <a href="/about" class:list={[buttonVariants({ variant: 'outline', size: 'xl' }), 'mt-6']}>
+            More about me
+          </a>
+        </div>
+      </div>
+    </Section.Content>
+  </Section.Root>
+
+  <Section.Root className="theme-3 " hasSeparator={false}>
+    <Section.Content>
+      <div class="w-full max-w-5xl">
+        <p class="typo-section-label text-accent2">Let’s work together</p>
+        <h2 class="typo-h2 mt-3 max-w-2xl">Have a project in mind?</h2>
+        <p class="typo-p mt-3 max-w-2xl text-foreground/70">
+          Tell me a little about your project, what you’re looking for, and where you are in the process.
+        </p>
+        <a href="/contact" class:list={[buttonVariants({ variant: 'accent2', size: 'xl' }), 'mt-6']}>
+          Get in touch
+        </a>
+      </div>
+    </Section.Content>
+  </Section.Root>
 </Layout>
