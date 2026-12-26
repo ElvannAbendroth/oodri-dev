@@ -1,7 +1,7 @@
-@import './fonts.css';
-@import 'tailwindcss';
-@import 'tw-animate-css';
-@import './typography.css';
+@import "./fonts.css";
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "./typography.css";
 
 @custom-variant can-hover (@media (hover: hover));
 
@@ -17,30 +17,32 @@
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: #0f1222;
-  --foreground: #c5c5e0;
-  --card: #0f1222;
-  --card-foreground: #c5c5e0;
-  --popover: #090a13;
-  --popover-foreground: #c5c5e0;
-  --primary: #0d0e16;
-  --primary-foreground: #c5c5e0;
-  --secondary: #c5c5e0;
-  --secondary-foreground: #0f172a;
-  --muted: #84a9b3;
-  --muted-foreground: #ffffff;
-  --accent: #975bff;
-  --accent-foreground: #ffffff;
-  --accent2: #be98ff;
-  --accent2-foreground: #020817;
-  --accent3: #61ddff;
-  --accent3-foreground: #020817;
-  --destructive: #e07c7d;
-  --destructive-foreground: #020817;
-  --border: #45496c;
-  --input: #0f1222;
-  --ring: #84a9b3;
+  --radius: 0.9rem;
+  --background: #f8f6f9;
+  --foreground: #211d25;
+  --card: #ffffff;
+  --card-foreground: #211d25;
+  --popover: #ffffff;
+  --popover-foreground: #211d25;
+  --primary: #d5bfe5;
+  --primary-foreground: #211d25;
+  --secondary: #f2dae8;
+  --secondary-foreground: #302630;
+  --muted: #eeeaf1;
+  --muted-foreground: #655d69;
+  --accent: #d5bfe5;
+  --accent-foreground: #211d25;
+  --accent2: #f2dae8;
+  --accent2-foreground: #302630;
+  --accent3: #cfcbf2;
+  --accent3-foreground: #292638;
+  --accent4: #c3d3eb;
+  --accent4-foreground: #24303b;
+  --destructive: #b94f58;
+  --destructive-foreground: #ffffff;
+  --border: #e7deeb;
+  --input: #ffffff;
+  --ring: #9c7ab2;
 }
 
 @theme inline {
@@ -79,6 +81,9 @@
   --color-accent3: var(--accent3);
   --color-accent3-foreground: var(--accent3-foreground);
 
+  --color-accent4: var(--accent4);
+  --color-accent4-foreground: var(--accent4-foreground);
+
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
 
@@ -87,16 +92,17 @@
   --color-ring: var(--ring);
 
   --font-display:
-    Anybody, ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
-    'Noto Color Emoji';
+    "Midnight Flame Gothic", Anybody, ui-sans-serif, system-ui, sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
   --font-header:
-    Anybody, ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
-    'Noto Color Emoji';
+    Anybody, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
   --font-body:
-    'Source Sans 3', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
-    'Noto Color Emoji';
-
-  --font-serif: Lora, ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif;
+    "Source Sans 3", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-script: "Midnight Flame Brush", cursive;
+  --font-serif:
+    Lora, ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
 
   --container-layout: 88rem;
   --container-content: 64rem;
@@ -137,33 +143,38 @@
   }
   body {
     @apply font-body bg-background text-foreground scroll-smooth;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
   }
 
   .theme-1 {
-    --background: #101323;
-    --foreground: #ffffff;
-    --card: #090a13;
-    --card-foreground: #ffffff;
-    --muted: #84a9b3;
-    --border: #45496c;
+    --background: #fbf9fc;
+    --foreground: #211d25;
+    --card: #ffffff;
+    --card-foreground: #211d25;
+    --muted: #eeeaf1;
+    --muted-foreground: #655d69;
+    --border: #e7deeb;
   }
 
   .theme-2 {
-    --background: #161727;
-    --foreground: #ffffff;
-    --card: #101323;
-    --card-foreground: #ffffff;
-    --muted: #84a9b3;
-    --border: #45496c;
+    --background: #f6f1f8;
+    --foreground: #211d25;
+    --card: #ffffff;
+    --card-foreground: #211d25;
+    --muted: #eee6f1;
+    --muted-foreground: #655d69;
+    --border: #e6d9eb;
   }
 
   .theme-3 {
-    --background: #0c0d19;
-    --foreground: #ffffff;
-    --card: #0c0d19;
-    --card-foreground: #ffffff;
-    --muted: #84a9b3;
-    --border: #45496c;
+    --background: #f0ecf4;
+    --foreground: #211d25;
+    --card: #ffffff;
+    --card-foreground: #211d25;
+    --muted: #e9e3ed;
+    --muted-foreground: #655d69;
+    --border: #ded4e4;
   }
 }
 

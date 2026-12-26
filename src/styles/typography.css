@@ -1,148 +1,98 @@
 @layer components {
-  /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-     HEADINGS
-     Display → H1 → H2 → H3 → H4
-     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
-
-  /* Display title — largest heading, used for major landing heroes */
   .typo-title {
-    @apply font-display scroll-m-20 font-bold text-7xl lg:text-8xl tracking-tight leading-none;
+    @apply font-display font-semibold scroll-m-20 text-5xl leading-none tracking-tight sm:text-6xl lg:text-7xl;
   }
 
-  /* Page-level hero heading */
   .typo-h1 {
-    @apply font-display scroll-m-20 text-4xl font-bold lg:text-5xl leading-[1.2];
+    @apply font-display font-semibold scroll-m-20 text-4xl leading-tight sm:text-5xl lg:text-6xl;
   }
 
-  /* Section heading — each major content block */
   .typo-h2 {
-    @apply font-display font-bold mt-10 scroll-m-20 pb-2 text-3xl first:mt-0;
+    @apply font-header scroll-m-20 text-3xl font-semibold leading-tight tracking-tight sm:text-4xl;
   }
 
-  /* Sub-section heading */
   .typo-h3 {
-    @apply font-display mt-8 scroll-m-20 text-2xl;
+    @apply font-header scroll-m-20 text-2xl font-medium leading-snug;
   }
 
-  /* Minor heading */
   .typo-h4 {
-    @apply font-header scroll-m-20 text-xl font-bold;
+    @apply font-header scroll-m-20 text-xl font-semibold;
   }
 
-  /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-     BODY & PARAGRAPH
-     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
-
-  /* Standard body text */
   .typo-p {
-    @apply text-base leading-7 tracking-wide font-normal;
+    @apply text-base font-normal leading-7;
   }
 
-  /* Emphasized / bold body text */
   .typo-p-lg {
-    @apply text-lg leading-7 tracking-normal font-extrabold;
+    @apply text-lg font-semibold leading-7;
   }
 
-  /* Subtitle / lead paragraph below a heading */
   .typo-lead {
-    @apply text-xl text-muted-foreground;
+    @apply text-lg leading-8 text-muted-foreground sm:text-xl;
   }
 
-  /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-     SECTION FURNITURE
-     Eyebrows, cinematic prose, and other structural text
-     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
-
-  /* Eyebrow / kicker label above section headings */
   .typo-section-label {
-    @apply text-xs uppercase tracking-[0.2em] text-foreground/50;
+    @apply text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground;
   }
 
-  /* Cinematic / storytelling italic prose — immersive "imagine this" blocks */
   .typo-scene {
     @apply text-lg italic leading-relaxed text-foreground/90 md:text-xl;
   }
 
-  /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-     CARDS & UI COMPONENTS
-     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
-
-  /* Card heading / label */
   .typo-card-title {
-    @apply text-sm font-medium text-foreground;
+    @apply text-base font-semibold text-foreground;
   }
 
-  /* Card body / description text */
   .typo-card-body {
-    @apply text-sm leading-relaxed text-foreground/70;
+    @apply text-sm leading-relaxed text-muted-foreground;
   }
 
-  /* Workflow / timeline step heading */
   .typo-step-title {
     @apply text-base font-semibold text-foreground;
   }
 
-  /* Workflow step number (monospace, inside a badge/circle) */
   .typo-step-number {
     @apply font-mono text-sm font-bold;
   }
 
-  /* CTA / button text */
   .typo-cta {
-    @apply text-sm font-medium;
+    @apply text-sm font-semibold;
   }
 
-  /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-     QUOTES & ATTRIBUTION
-     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
-
-  /* Testimonial / pull-quote body text */
   .typo-quote {
     @apply text-sm italic leading-relaxed text-foreground/80;
   }
 
-  /* Decorative oversized quotation mark */
   .typo-quote-mark {
-    @apply font-serif text-4xl leading-none text-accent/30;
+    @apply font-serif text-4xl leading-none text-accent/50;
   }
 
-  /* Source / credit / attribution line */
   .typo-attribution {
-    @apply text-xs font-medium uppercase tracking-[0.15em] text-foreground/50;
+    @apply text-xs font-medium uppercase tracking-[0.15em] text-muted-foreground;
   }
 
-  /* Standard blockquote (border-left style) */
   .typo-blockquote {
-    @apply mt-6 border-l-2 pl-6 italic;
+    @apply mt-6 border-l-2 border-accent pl-6 italic;
   }
 
-  /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-     INLINE & UTILITY
-     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
-
-  /* Anchor / link */
   .typo-a {
-    @apply font-medium text-accent underline underline-offset-4;
+    @apply font-semibold text-foreground underline decoration-accent underline-offset-4;
   }
 
-  /* Large inline emphasis */
   .typo-large {
     @apply text-lg font-semibold;
   }
 
-  /* Small inline text */
   .typo-small {
     @apply text-sm font-medium leading-none;
   }
 
-  /* Muted helper text */
   .typo-muted {
     @apply text-sm text-muted-foreground;
   }
 
-  /* Chord styling for lyric sheets; parser wraps chord parts in semantic spans. */
   .lyrics-sheet .lyric-chord {
-    @apply font-bold text-accent2;
+    @apply font-bold text-accent2-foreground;
   }
 
   .lyrics-sheet .lyric-chord-root,
@@ -153,22 +103,16 @@
   .lyrics-sheet .lyric-chord-quality,
   .lyrics-sheet .lyric-chord-slash,
   .lyrics-sheet .lyric-chord-hold {
-    @apply text-accent2/85;
+    @apply text-accent2-foreground/85;
   }
 
-  /* Inline code span */
   .typo-code {
     @apply relative font-mono text-sm font-bold;
   }
 
-  /* Code block wrapper */
   .typo-pre {
-    @apply my-6 overflow-x-auto rounded-lg shadow-md text-background p-4 [&>*:not(pre)]:font-normal [&>*:not(pre)]:before:content-[""] [&>*:not(pre)]:after:content-[""] z-0;
+    @apply z-0 my-6 overflow-x-auto rounded-xl bg-foreground p-4 text-background shadow-md [&>*:not(pre)]:font-normal [&>*:not(pre)]:before:content-[""] [&>*:not(pre)]:after:content-[""];
   }
-
-  /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-     LISTS, TABLES & RULES
-     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
 
   .typo-ul {
     @apply my-6 ml-6 list-disc [&>li]:mt-2;
