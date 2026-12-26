@@ -49,4 +49,15 @@ const portfolio = defineCollection({
     }),
 })
 
-export const collections = { blog, portfolio }
+const caseStudies = defineCollection({
+  loader: glob({ base: './src/content/case-studies', pattern: '**/*.md' }),
+  schema: z.object({
+    title: z.string(),
+    draft: z.boolean().default(false),
+    order: z.number().int().default(0),
+    slideFolder: z.string().regex(/^[a-z0-9-]+$/),
+    slideDescriptions: z.record(z.string(), z.string()).default({}),
+  }),
+})
+
+export const collections = { blog, portfolio, caseStudies }

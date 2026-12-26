@@ -1,12 +1,17 @@
 ---
 import { Image } from 'astro:assets'
+import { getCollection } from 'astro:content'
 import Layout from '@/components/layouts/Layout.astro'
 import Section from '@/components/layouts/Section'
+import CaseStudyDeck from '@/components/CaseStudyDeck.astro'
 import Icon from '@/components/ui/icon'
 import profileImage from '@/assets/photos/oodri-attitude.jpg'
 import laptopImage from '@/assets/oodri-laptop.jpg'
 import { buttonVariants } from '@/ui/button'
 import { cn } from '@/lib/utils'
+
+const caseStudies = (await getCollection('caseStudies', ({ data }) => !data.draft))
+  .sort((a, b) => a.data.order - b.data.order || a.data.title.localeCompare(b.data.title))
 
 const projects = [
   { title: 'Taylor Chip', background: 'bg-accent/40' },
@@ -124,6 +129,20 @@ const projects = [
         </header>
 
         <div class="mt-10 grid gap-12 sm:gap-16">
+          {caseStudies.map(caseStudy => (
+            <article>
+              <CaseStudyDeck caseStudy={caseStudy} />
+              <div class="mt-4 flex flex-wrap items-start justify-between gap-3">
+                <h3 class="typo-h3 font-mono tracking-tighter text-foreground/80">{caseStudy.data.title}</h3>
+                <a
+                  href={`/case-studies/${caseStudy.id}`}
+                  class="inline-flex items-center gap-2 text-sm font-semibold text-foreground underline decoration-accent underline-offset-4">
+                  View case study
+                  <Icon name="ArrowUpRight" size={16} />
+                </a>
+              </div>
+            </article>
+          ))}
           {projects.map((project, index) => (
             <article>
               <div

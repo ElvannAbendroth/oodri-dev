@@ -1,0 +1,38 @@
+---
+import { getCollection } from 'astro:content'
+import CaseStudyDeck from '@/components/CaseStudyDeck.astro'
+import Layout from '@/components/layouts/Layout.astro'
+import Section from '@/components/layouts/Section'
+import Icon from '@/ui/icon'
+
+export const prerender = true
+
+export async function getStaticPaths() {
+  const caseStudies = await getCollection('caseStudies', ({ data }) => !data.draft)
+  return caseStudies.map(caseStudy => ({
+    params: { slug: caseStudy.id },
+    props: { caseStudy },
+  }))
+}
+
+const { caseStudy } = Astro.props
+---
+
+<Layout title={caseStudy.data.title} description={`${caseStudy.data.title} case study`}>
+  <Section.Root className="theme-1 min-h-0 pt-32 sm:pt-40" hasSeparator={false}>
+    <Section.Content className="px-5 sm:px-8 md:px-8">
+      <div class="mx-auto w-full max-w-layout">
+        <a
+          href="/#selected-work"
+          class="inline-flex items-center gap-2 text-sm font-semibold text-foreground underline decoration-accent underline-offset-4">
+          <Icon name="ArrowLeft" size={16} />
+          Back to case studies
+        </a>
+        <h1 class="typo-h2 mt-8">{caseStudy.data.title}</h1>
+        <div class="mt-8">
+          <CaseStudyDeck caseStudy={caseStudy} />
+        </div>
+      </div>
+    </Section.Content>
+  </Section.Root>
+</Layout>
