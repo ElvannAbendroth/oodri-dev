@@ -2,18 +2,30 @@ import type { ImageMetadata } from 'astro'
 import type { CollectionEntry } from 'astro:content'
 
 const slideImages = import.meta.glob<{ default: ImageMetadata }>(
-  '/src/assets/case-studies/**/*.{png,jpg,jpeg,webp,avif}',
+  '/src/assets/projects/**/*.{png,jpg,jpeg,webp,avif}',
   { eager: true },
 )
 
 const slideOrder = new Intl.Collator('en', { numeric: true, sensitivity: 'base' })
 
-export function getCaseStudySlides(caseStudy: CollectionEntry<'caseStudies'>) {
+export function isPublishedCaseStudy(caseStudy: CollectionEntry<'projects'>) {
+  const { draft, publishDate } = caseStudy.data
+  return !draft && (!publishDate || publishDate < new Date())
+}
+
+export function getCaseStudyCover(caseStudy: CollectionEntry<'projects'>) {
+  if (caseStudy.data.layout === 'editorial') return caseStudy.data.cover
+
+  const firstSlide = getCaseStudySlides(caseStudy)[0]
+  return { src: firstSlide.image, alt: firstSlide.alt }
+}
+
+export function getCaseStudySlides(caseStudy: CollectionEntry<'projects'>) {
   if (caseStudy.data.layout !== 'slides') {
     throw new Error(`Case study "${caseStudy.data.title}" does not have a slide deck`)
   }
 
-  const folder = `/src/assets/case-studies/${caseStudy.data.slideFolder}/`
+  const folder = `/src/assets/projects/${caseStudy.data.slideFolder}/`
   const slides = Object.entries(slideImages)
     .filter(([path]) => path.startsWith(folder))
     .flatMap(([path, image]) => {

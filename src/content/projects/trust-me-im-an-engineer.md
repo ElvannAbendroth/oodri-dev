@@ -1,5 +1,7 @@
 ---
 title: I designed the visual identity and website for Trust Me I'm an Engineer
+category: case-studies
+snippet: Branding, website design, and development for an engineering education platform.
 draft: false
 order: 3
 layout: slides

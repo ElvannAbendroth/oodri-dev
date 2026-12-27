@@ -1,10 +1,12 @@
 ---
 title: I adapted a gourmet cookie brand’s to the web to boost conversions and empower their internal team
+category: case-studies
+snippet: A Shopify landing page redesign and theme refactoring for Taylor Chip.
 draft: false
 order: 0
 layout: editorial
 cover:
-  src: ../../assets/case-studies/taylor-chip/cover.png
+  src: ../../assets/projects/taylor-chip/cover.png
   alt: Taylor Chip landing page redesign featuring a stack of chocolate cookies
 ---
 ## About Taylor Chip
@@ -76,9 +78,9 @@ Explore the full-page screenshots to compare the original landing page with the 
 
 A great eCommerce redesign doesn't just serve shoppers: it removes friction for the people running the store. By exposing clean settings inside the Shopify theme editor across custom hero, image-with-text, and social proof sections, I eliminated the development bottlenecks that were preventing the team from running their daily operations: updating products, prices, and adding seasonal products.
 
-![Shopify theme editor showing the redesigned hero and its configurable blocks and settings](../../assets/case-studies/taylor-chip/shopify-backend-1.png)
+![Shopify theme editor showing the redesigned hero and its configurable blocks and settings](../../assets/projects/taylor-chip/shopify-backend-1.png)
 
-![Shopify theme editor showing a customizable image and text section](../../assets/case-studies/taylor-chip/shopify-backend-2.png)
+![Shopify theme editor showing a customizable image and text section](../../assets/projects/taylor-chip/shopify-backend-2.png)
 
 ## Key takeaways
 

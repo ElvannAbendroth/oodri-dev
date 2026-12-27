@@ -1,13 +1,16 @@
 ---
 draft: false
 title: "Opetellaan Suomea"
+category: other-projects
+layout: editorial
+order: 1
 snippet: "A language learning tool for Finnish learners."
-image: {
+cover: {
     src: "./cover.jpg",
     alt: "Opetellaan Suomea"
 }
 publishDate: "2023-09-07 11:39"
-category: "Full-stack App"
+projectType: "Full-stack App"
 tags: []
 stack: [NextJS 13, Tailwind, Vercel]
 links: {

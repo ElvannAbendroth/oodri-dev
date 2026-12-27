@@ -20,54 +20,38 @@ const blog = defineCollection({
     }),
 })
 
-const portfolio = defineCollection({
-  loader: glob({
-    base: './src/content/portfolio',
-    pattern: ['**/*.{md,mdx}', '!**/_*', '!**/_*/**'],
-  }),
-  schema: ({ image }) =>
-    z.object({
-      draft: z.boolean(),
-      title: z.string(),
-      snippet: z.string(),
-      image: z.object({
-        src: image(),
-        alt: z.string(),
-      }),
-      publishDate: z.string().transform(str => new Date(str)),
-      category: z.string(),
-      tags: z.array(z.string()),
-      stack: z.array(z.string()),
-      featured: z.boolean(),
-      role: z.string(),
-      timeline: z.string(),
-      links: z.object({
-        demo: z.string().optional(),
-        github: z.string().optional(),
-        behance: z.string().optional(),
-      }),
-    }),
-})
-
-const caseStudyFields = {
+const projectFields = {
   title: z.string(),
+  category: z.enum(['case-studies', 'personal-stuff', 'other-projects']),
+  snippet: z.string().min(1),
   draft: z.boolean().default(false),
   order: z.number().int().default(0),
+  publishDate: z.string().transform(str => new Date(str)).optional(),
+  projectType: z.string().optional(),
+  stack: z.array(z.string()).default([]),
+  featured: z.boolean().default(false),
+  role: z.string().optional(),
+  timeline: z.string().optional(),
+  links: z.object({
+    demo: z.string().optional(),
+    github: z.string().optional(),
+    behance: z.string().optional(),
+  }).default({}),
 }
 
-const caseStudies = defineCollection({
-  loader: glob({ base: './src/content/case-studies', pattern: '**/*.md' }),
+const projects = defineCollection({
+  loader: glob({ base: './src/content/projects', pattern: '**/*.md' }),
   schema: ({ image }) =>
     z.union([
       z.object({
-        ...caseStudyFields,
+        ...projectFields,
         layout: z.literal('slides').default('slides'),
         slideFolder: z.string().regex(/^[a-z0-9-]+$/),
         liveSite: z.string().url().regex(/^https?:\/\//i, 'Live site must use HTTP or HTTPS').optional(),
         slideDescriptions: z.record(z.string(), z.string()).default({}),
       }),
       z.object({
-        ...caseStudyFields,
+        ...projectFields,
         layout: z.literal('editorial'),
         cover: z.object({
           src: image(),
@@ -77,4 +61,4 @@ const caseStudies = defineCollection({
     ]),
 })
 
-export const collections = { blog, portfolio, caseStudies }
+export const collections = { blog, projects }

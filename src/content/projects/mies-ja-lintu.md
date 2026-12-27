@@ -1,13 +1,16 @@
 ---
 draft: false
 title: "Mies ja Lintu / Pekka Astala's Dev Portfolio Website"
+category: other-projects
+layout: editorial
+order: 0
 snippet: "Branding & portfolio website development & design made with with NexJS"
-image: {
+cover: {
     src: "../../assets/portfolio/mies-ja-lintu-cover.png",
     alt: "Mies ja Lintu Portfolio Website"
 }
 publishDate: "2024-03-09 15:39"
-category: "Static Site"
+projectType: "Static Site"
 tags: []
 stack: [React, NextJS]
 links: {

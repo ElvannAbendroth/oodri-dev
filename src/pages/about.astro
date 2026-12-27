@@ -4,20 +4,6 @@ import { Content } from '@/content/page/about.md'
 import aboutImage from '../assets/oodri-laptop.jpg'
 
 import { Image } from 'astro:assets'
-import { getCollection } from 'astro:content'
-
-// Filter portfolio entries with 'draft: false' & date before current date
-const publishedPortfolioEntries = await getCollection('portfolio', ({ data }) => {
-  return !data.draft && data.publishDate < new Date()
-})
-
-function filterByCategory(entries, category) {
-  if (category === '') return entries
-  if (category === 'Featured') return entries.filter(entry => entry.data.featured)
-  return entries.filter(entry => {
-    return entry.data.category === category
-  })
-}
 
 const education = [
   {
@@ -68,7 +54,6 @@ const languages = [
   { label: 'Finnish', level: 'intermediate - B.1' },
 ]
 
-const sortedProjects = publishedPortfolioEntries.sort((a, b) => (a.data.publishDate > b.data.publishDate ? -1 : 1))
 ---
 
 <Layout title="Resume">

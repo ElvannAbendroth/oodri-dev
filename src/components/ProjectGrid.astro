@@ -1,0 +1,40 @@
+---
+import { Image } from 'astro:assets'
+import type { CollectionEntry } from 'astro:content'
+import ProjectInfo from '@/components/ProjectInfo.astro'
+import { getCaseStudyCover } from '@/lib/case-studies'
+
+interface Props {
+  projects: CollectionEntry<'projects'>[]
+}
+
+const { projects } = Astro.props
+---
+
+<ul class="mt-10 grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2">
+  {projects.map(project => {
+    const cover = getCaseStudyCover(project)
+    return (
+      <li class="relative min-w-0">
+        <a
+          href={`/projects/${project.id}`}
+          aria-label={`View ${project.data.title}`}
+          class="group block aspect-video overflow-hidden rounded-3xl bg-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
+          <Image
+            src={cover.src}
+            alt={cover.alt}
+            class="h-full w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.02]"
+            sizes="(max-width: 639px) 90vw, (max-width: 1408px) 45vw, 680px"
+            loading="lazy"
+          />
+        </a>
+        <ProjectInfo title={project.data.title} description={project.data.snippet} />
+        <h3 class="typo-h3 mt-4 text-foreground/80">
+          <a href={`/projects/${project.id}`} class="transition-colors hover:text-accent">
+            {project.data.title}
+          </a>
+        </h3>
+      </li>
+    )
+  })}
+</ul>

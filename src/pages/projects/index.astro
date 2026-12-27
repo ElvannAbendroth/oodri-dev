@@ -3,25 +3,24 @@ import { getCollection, type CollectionEntry } from 'astro:content'
 import { Image } from 'astro:assets'
 import Layout from '@/components/layouts/Layout.astro'
 import { buttonVariants } from '@/ui/button'
+import { getCaseStudyCover, isPublishedCaseStudy } from '@/lib/case-studies'
 
 const search = Astro.url.searchParams.get('search') || ''
 
-// Filter portfolio entries with 'draft: false' & date before current date
-const publishedPortfolioEntries = await getCollection('portfolio', ({ data }) => {
-  return !data.draft && data.publishDate < new Date()
-})
+const publishedPortfolioEntries = (await getCollection('projects', isPublishedCaseStudy))
+  .filter(entry => entry.data.category !== 'case-studies')
 
-function filterByCategory(entries: CollectionEntry<'portfolio'>[], category: string) {
+function filterByCategory(entries: CollectionEntry<'projects'>[], category: string) {
   if (category === '') return entries
   if (category === 'Featured') return entries.filter(entry => entry.data.featured)
   return entries.filter(entry => {
-    return entry.data.category === category
+    return entry.data.projectType === category
   })
 }
 
 // Sort content entries by publication date
 publishedPortfolioEntries.sort(function (a, b) {
-  return b.data.publishDate.valueOf() - a.data.publishDate.valueOf()
+  return (b.data.publishDate?.valueOf() ?? 0) - (a.data.publishDate?.valueOf() ?? 0)
 })
 
 const filteredEntries = filterByCategory(publishedPortfolioEntries, search)
@@ -30,7 +29,7 @@ const description = 'Explore my web design, development, and UI/UX projects.'
 const categories = ['', 'Featured', 'Full-stack App', 'UI/UX Design', 'E-Commerce Store', 'Static Site']
 ---
 
-<Layout title="Portfolio" openGraphImage={publishedPortfolioEntries[0]?.data.image.src} description={description}>
+<Layout title="Portfolio" openGraphImage={publishedPortfolioEntries[0] ? getCaseStudyCover(publishedPortfolioEntries[0]).src : undefined} description={description}>
   <div class="max-w-screen-lg mx-auto px-6 sm:px-10">
     <header class="mt-16 text-center">
       <h1 class="text-4xl lg:text-5xl font-bold lg:tracking-tight">Projects</h1>
@@ -43,7 +42,7 @@ const categories = ['', 'Featured', 'Full-stack App', 'UI/UX Design', 'E-Commerc
             categories.map(category => (
               <a
                 href={category === '' ? '/projects' : `/projects/?search=${encodeURIComponent(category)}`}
-                class:list={[buttonVariants({ variant: 'pill', size: 'sm' }), search === category && 'bg-background/80']}
+                class:list={[buttonVariants({ variant: search === category ? 'secondary' : 'ghost', size: 'sm' })]}
                 aria-current={search === category ? 'page' : undefined}>
                 {category === '' ? 'All' : category}
               </a>
@@ -55,14 +54,16 @@ const categories = ['', 'Featured', 'Full-stack App', 'UI/UX Design', 'E-Commerc
         <p class="text-center">No entries to show for this category...</p>
       )}
       <ul class="grid grid-cols-1 sm:grid-cols-2 gap-16 max-w-4xl mx-auto">
-        {filteredEntries.map((entry, index) => (
+        {filteredEntries.map((entry, index) => {
+          const cover = getCaseStudyCover(entry)
+          return (
           <li>
             <a href={`/projects/${entry.id}`}>
               <div class="relative">
                 <Image
                   transition:name={`image-${entry.data.title}`}
-                  src={entry.data.image.src}
-                  alt={entry.data.image.alt}
+                  src={cover.src}
+                  alt={cover.alt}
                   sizes="(max-width: 800px) 100vw, 800px"
                   loading={index <= 2 ? 'eager' : 'lazy'}
                   decoding={index <= 2 ? 'sync' : 'async'}
@@ -76,7 +77,7 @@ const categories = ['', 'Featured', 'Full-stack App', 'UI/UX Design', 'E-Commerc
                 )}
               </div>
               <span transition:name={entry.data.title + entry.data.category} class="text-blue-400 uppercase tracking-wider text-xs font-medium">
-                {entry.data.category}
+                {entry.data.projectType}
               </span>
               <h2 transition:name={entry.data.title} class="text-3xl font-bold leading-snug tracking-tight mt-1">
                 {entry.data.title}
@@ -85,11 +86,12 @@ const categories = ['', 'Featured', 'Full-stack App', 'UI/UX Design', 'E-Commerc
             <p transition:name={entry.data.snippet} class="mt-4 mb-6 text-gray-400 line-clamp-2">{entry.data.snippet}</p>
             <div class="flex flex-wrap gap-2">
               {entry.data.links.github && <a class={buttonVariants({ variant: 'primary', size: 'sm' })} href={entry.data.links.github} target="_blank" rel="noopener noreferrer">repo</a>}
-              {entry.data.links.demo && <a class={buttonVariants({ variant: 'outline', size: 'sm' })} href={entry.data.links.demo} target="_blank" rel="noopener noreferrer">live site</a>}
-              {entry.data.links.behance && (!entry.data.links.github || !entry.data.links.demo) && <a class={buttonVariants({ variant: 'outline', size: 'sm' })} href={entry.data.links.behance} target="_blank" rel="noopener noreferrer">Behance Project</a>}
+              {entry.data.links.demo && <a class={buttonVariants({ variant: 'secondary', size: 'sm' })} href={entry.data.links.demo} target="_blank" rel="noopener noreferrer">live site</a>}
+              {entry.data.links.behance && (!entry.data.links.github || !entry.data.links.demo) && <a class={buttonVariants({ variant: 'secondary', size: 'sm' })} href={entry.data.links.behance} target="_blank" rel="noopener noreferrer">Behance Project</a>}
             </div>
           </li>
-        ))}
+          )
+        })}
       </ul>
     </main>
   </div>

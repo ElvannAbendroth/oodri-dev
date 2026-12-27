@@ -1,13 +1,16 @@
 ---
 draft: false
 title: "Leaflink - Full-stack NextJS Application with Auth & CMS"
+category: personal-stuff
+layout: editorial
+order: 0
 snippet: "A Linktree clone build with NextJS 13, Tailwind, Radix UI & MongoDB"
-image: {
+cover: {
     src: "../../assets/portfolio/leaflink-cover.jpg",
     alt: "Leaflink App"
 }
 publishDate: "2023-09-08 11:39"
-category: "Full-stack App"
+projectType: "Full-stack App"
 tags: []
 stack: [NextJS 13, Tailwind, MongoDB, Vercel]
 links: {

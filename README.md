@@ -6,11 +6,13 @@ My name is Audrey and I'm a full-stack developer based in Helsinki who loves bui
 
 Live Site: https://www.oodri.dev/
 
-## Case studies
+## Projects
 
-Each case study has a Markdown entry in `src/content/case-studies`. Lower `order` values appear first; drafts are hidden.
+The `projects` content collection loads Markdown entries from `src/content/projects`. Set `category` to `case-studies`, `personal-stuff`, or `other-projects` to choose their homepage section. Each entry also needs a `title` and a short `snippet` for its description.
 
-For a slide deck, add a matching folder in `src/assets/case-studies` and set `title` and `slideFolder` in the entry. The default layout is `slides`.
+Lower `order` values appear first within each category. Drafts and entries with a future `publishDate` are hidden.
+
+For a slide deck, add a matching folder in `src/assets/projects` and set `title` and `slideFolder` in the entry. The default layout is `slides`.
 
 To show a link over the slides, add an optional HTTP(S) URL to the entry, for example `liveSite: "https://example.com"`.
 

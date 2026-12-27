@@ -1,13 +1,16 @@
 ---
 draft: false
 title: "Brand & Landing Page Redesign for Jekyll Blog"
+category: other-projects
+layout: editorial
+order: 2
 snippet: "A brand & landing Page redesign project for Jekyll's blogging platform."
-image: {
+cover: {
     src: "../../assets/portfolio/jekyll-cover.png",
     alt: "Jekyll Blog"
 }
 publishDate: "2023-08-03 15:39"
-category: "UI/UX Design"
+projectType: "UI/UX Design"
 tags: []
 stack: [Figma]
 links: {
