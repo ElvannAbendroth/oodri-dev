@@ -14,7 +14,13 @@ export interface Props {
   mainClass?: string
 }
 
-const { title, description = siteConfig.description, lang = 'en', openGraphImage = siteConfig.ogImage, mainClass } = Astro.props
+const {
+  title,
+  description = siteConfig.description,
+  lang = 'en',
+  openGraphImage = siteConfig.ogImage,
+  mainClass,
+} = Astro.props
 
 const pageTitle = title ? `${title} | ${siteConfig.title}` : siteConfig.title
 const imageUrl = typeof openGraphImage === 'string' ? openGraphImage : openGraphImage.src
@@ -50,4 +56,33 @@ const { pathname } = Astro.url
     </main>
     <Footer client:only="react" />
   </body>
+
+  <script>
+    import Lenis from 'lenis'
+    import 'lenis/dist/lenis.css'
+
+    let lenis: Lenis | undefined
+
+    function initLenis() {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+      lenis?.destroy()
+      lenis = new Lenis({
+        autoRaf: true,
+        duration: 1.2,
+        touchMultiplier: 1.5,
+      })
+    }
+
+    initLenis()
+
+    // Keeps scroll working if you use Astro's ClientRouter / View Transitions
+    document.addEventListener('astro:after-swap', () => {
+      lenis?.scrollTo(window.scrollY, { immediate: true, force: true })
+      lenis?.resize()
+    })
+
+    document.addEventListener('astro:page-load', () => {
+      lenis?.resize()
+    })
+  </script>
 </html>

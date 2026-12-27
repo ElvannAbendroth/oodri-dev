@@ -19,9 +19,4 @@ export default defineConfig({
   output: "server",
   adapter: vercel(),
   vite: { plugins: [tailwindcss()] },
-  redirects: {
-    "/portfolio": "/projects",
-    "/portfolio/[slug]": "/projects/[slug]",
-    "/projects/jekyll-redesign": { status: 301, destination: "/projects/jekyll" },
-  },
 });
