@@ -16,7 +16,7 @@ const buttonVariants = cva(
         // primary:
         //   " bg-primary bg-linear-to-r from-accent2 via-accent to-accent4 text-primary-foreground shadow-lg shadow-accent/30 hover:brightness-105 hover:shadow-xl",
         primary:
-          "bg-primary text-primary-foreground shadow-lg shadow-accent/30 hover:brightness-105 hover:shadow-xl",
+          "bg-primary text-primary-foreground shadow-xlg shadow-background/20 hover:brightness-105 hover:shadow-xl",
         secondary:
           "bg-secondary text-secondary-foreground hover:bg-secondary/80",
         ghost:
@@ -28,9 +28,6 @@ const buttonVariants = cva(
         accent3:
           "border border-border/30 bg-accent3 hover:bg-accent3/70 px-6 py-4 h-auto typo-cta backdrop-blur-xl hover:border-accent/40 text-accent3-foreground",
         link: "text-accent hover:text-accent/80 text-sm underline underline-offset-4 p-0 h-auto",
-        pill: "text-foreground/70 typo-card-body text-xs hover:text-foreground/70 hover:bg-background/80 bg-background/30 py-1 px-3 h-auto backdrop-blur-lg",
-        destructive:
-          "bg-destructive text-destructive-foreground hover:bg-destructive/90",
         icon: "inline-flex items-center gap-3 text-foreground/80 hover:text-foreground/100",
       },
       size: {

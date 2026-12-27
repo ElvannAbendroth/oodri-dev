@@ -19,11 +19,8 @@ const caseStudies = (await getCollection('caseStudies', ({ data }) => !data.draf
   <!-- Hero Section -->
   <Section.Root className="theme-1 min-h-0 overflow-hidden pt-32 sm:pt-40 md:pt-40" nextTheme="theme-2">
     <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
-      <div class="absolute inset-0 bg-linear-to-br from-accent2/30 via-background to-accent4/30"></div>
-      <div class="absolute -left-32 top-20 size-96 rounded-full bg-accent2/60 blur-3xl"></div>
-      <div class="absolute -right-24 -top-20 size-30 rounded-full bg-accent/50 blur-3xl"></div>
-      <div class="absolute -bottom-32 left-1/4 size-96 rounded-full bg-accent3/40 blur-3xl"></div>
-      <div class="absolute -right-5 top-[45%] size-72 rounded-full bg-accent4/50 blur-3xl"></div>
+      <div class="absolute inset-0 bg-linear-to-br from-primary/15 via-background to-background"></div>
+      <div class="absolute -right-24 top-0 size-96 rounded-full bg-primary/15 blur-3xl"></div>
     </div>
 
     <Section.Content className="relative px-5 sm:px-8 md:px-8">
@@ -31,7 +28,7 @@ const caseStudies = (await getCollection('caseStudies', ({ data }) => !data.draf
         id="home"
         class="relative mx-auto grid w-full max-w-layout scroll-mt-24 items-center gap-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20">
         <div class="flex flex-col gap-6 max-w-3xl">
-          <p class="typo-p text-foreground/50 sm:text-2xl font-medium">Hey, I’m Audrey!</p>
+          <p class="typo-p text-muted-foreground sm:text-2xl font-medium">Hey, I’m Audrey!</p>
 
           <h1 class="typo-title max-w-3xl">Digital Designer&nbsp; & Developer</h1>
 
@@ -58,7 +55,7 @@ const caseStudies = (await getCollection('caseStudies', ({ data }) => !data.draf
         <div class="relative mx-auto w-full max-w-md">
           <div
             aria-hidden="true"
-            class="absolute -inset-4 rotate-3 rounded-t-full rounded-b-2 border border-accent/50 bg-accent/10 shadow-[0_0_70px_rgba(166,112,220,0.2)]"></div>
+            class="absolute -inset-4 rotate-3 rounded-t-full rounded-b-2 border border-accent/40 bg-primary/10"></div>
           <div
             aria-hidden="true"
             class="absolute -inset-7 -rotate-3 rounded-t-full rounded-b-[2.5rem] border border-accent/20"></div>
@@ -83,7 +80,7 @@ const caseStudies = (await getCollection('caseStudies', ({ data }) => !data.draf
 
   <!-- Case Studies -->
 
-  <Section.Root className="theme-2 min-h-0 pt-20 sm:pt-28 md:pt-28" nextTheme="theme-1">
+  <Section.Root className="theme-2 min-h-0" nextTheme="theme-1">
     <Section.Content className="px-5 sm:px-8 md:px-8">
       <div id="selected-work" class="mx-auto w-full max-w-layout scroll-mt-20">
         <header class="flex flex-wrap items-end justify-between gap-4">
@@ -121,37 +118,44 @@ const caseStudies = (await getCollection('caseStudies', ({ data }) => !data.draf
 
   <!-- Word Cloud -->
 
-  <Section.Root className="theme-1 min-h-0 pt-20 sm:pt-28 md:pt-28" nextTheme="theme-3">
+  <Section.Root className="theme-1 min-h-0" nextTheme="theme-2">
     <Section.Content className="px-5 sm:px-8 md:px-8">
       <div id="about" class="mx-auto w-full max-w-layout scroll-mt-24">
         <h2 class="sr-only">A little about me</h2>
         <ul class="flex flex-wrap items-center justify-center gap-x-4 gap-y-5 font-display sm:gap-x-6 sm:gap-y-7">
-          <li class="-rotate-3 rounded-full bg-accent/50 px-5 py-2 text-3xl text-[#603b70] sm:text-5xl">singing</li>
-          <li class="rotate-2 text-2xl text-[#775064] sm:text-3xl">harp</li>
-          <li class="rounded-full bg-accent4/60 px-5 py-2 text-2xl text-[#36536d] sm:text-4xl">music production</li>
-          <li class="-rotate-2 text-2xl text-[#544481] sm:text-4xl">roleplaying games</li>
-          <li class="rotate-3 rounded-full bg-accent2/70 px-5 py-2 text-3xl text-[#775064] sm:text-5xl">gamer</li>
-          <li class="text-xl text-[#36536d] sm:text-3xl">audio</li>
-          <li class="-rotate-2 rounded-full bg-accent3/50 px-5 py-2 text-2xl text-[#544481] sm:text-4xl">
+          <li class="-rotate-3 rounded-full bg-secondary px-5 py-2 text-3xl text-secondary-foreground sm:text-5xl">
+            singing
+          </li>
+          <li class="rotate-2 text-2xl text-accent2 sm:text-3xl">harp</li>
+          <li class="rounded-full bg-muted px-5 py-2 text-2xl text-foreground sm:text-4xl">music production</li>
+          <li class="-rotate-2 text-2xl text-accent sm:text-4xl">roleplaying games</li>
+          <li class="rotate-3 rounded-full bg-secondary px-5 py-2 text-3xl text-secondary-foreground sm:text-5xl">
+            gamer
+          </li>
+          <li class="text-xl text-accent4 sm:text-3xl">audio</li>
+          <li class="-rotate-2 rounded-full bg-muted px-5 py-2 text-2xl text-foreground sm:text-4xl">
             content creation
           </li>
-          <li class="rotate-2 text-3xl text-[#603b70] sm:text-5xl">songwriting</li>
-          <li class="rounded-full bg-accent2/60 px-5 py-2 text-2xl text-[#775064] sm:text-3xl">japanese food</li>
-          <li class="-rotate-2 text-2xl text-[#36536d] sm:text-4xl">finnish culture</li>
-          <li class="rotate-2 rounded-full bg-accent/50 px-5 py-2 text-2xl text-[#603b70] sm:text-3xl">
-            french language
+          <li class="rotate-2 text-3xl text-accent3 sm:text-5xl">songwriting</li>
+          <li class="rounded-full bg-secondary px-5 py-2 text-2xl text-secondary-foreground sm:text-3xl">
+            japanese food
           </li>
+          <li class="-rotate-2 text-2xl text-accent2 sm:text-4xl">finnish culture</li>
+          <li class="rotate-2 rounded-full bg-muted px-5 py-2 text-2xl text-foreground sm:text-3xl">french language</li>
         </ul>
       </div>
     </Section.Content>
   </Section.Root>
 
   <!-- Contact Section -->
-  <Section.Root className="theme-3 min-h-0 pt-20 pb-20 sm:pt-28 sm:pb-28 md:pt-28" hasSeparator={false}>
+  <Section.Root
+    className="theme-2 min-h-0"
+    hasSeparator={true}
+    nextTheme="theme-3">
     <Section.Content className="px-5 sm:px-8 md:px-8">
       <div
         id="contact"
-        class="mx-auto flex w-full max-w-layout scroll-mt-24 flex-col gap-8 rounded-[2rem] border border-white/70 bg-linear-to-br from-card via-card to-accent2/40 p-7 shadow-2xl shadow-foreground/5 sm:p-10 md:flex-row md:items-center md:gap-0">
+        class="mx-auto flex w-full max-w-layout scroll-mt-24 flex-col gap-8 rounded-2xl border border-border bg-linear-to-br from-card via-card to-secondary p-7 shadow-2xl shadow-background/30 sm:p-10 md:flex-row md:items-center md:gap-0">
         <div class="mx-auto aspect-[9/14] w-full max-w-sm overflow-hidden rounded-2xl bg-accent md:mx-0 md:w-2/5 md:shrink-0">
           <Image
             src={laptopImage}
@@ -174,7 +178,7 @@ const caseStudies = (await getCollection('caseStudies', ({ data }) => !data.draf
               <Icon size={64} name="MessagesCircle" />
               <span class="typo-title">Let's chat!</span>
             </span>
-            <span class="flex size-11 shrink-0 items-center justify-center rounded-full bg-white/60 sm:size-14">
+            <span class="flex size-11 shrink-0 items-center justify-center rounded-full bg-background/40 sm:size-14">
               <Icon size={24} name="ArrowUpRight" />
             </span>
           </a>

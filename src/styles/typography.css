@@ -91,21 +91,6 @@
     @apply text-sm text-muted-foreground;
   }
 
-  .lyrics-sheet .lyric-chord {
-    @apply font-bold text-accent2-foreground;
-  }
-
-  .lyrics-sheet .lyric-chord-root,
-  .lyrics-sheet .lyric-chord-bass {
-    @apply font-extrabold;
-  }
-
-  .lyrics-sheet .lyric-chord-quality,
-  .lyrics-sheet .lyric-chord-slash,
-  .lyrics-sheet .lyric-chord-hold {
-    @apply text-accent2-foreground/85;
-  }
-
   .typo-code {
     @apply relative font-mono text-sm font-bold;
   }

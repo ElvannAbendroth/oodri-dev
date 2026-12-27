@@ -13,8 +13,8 @@ const Root: FC<RootProps> = ({ className, hasSeparator = true, children, separat
   return (
     <section
       className={cn(
-        `bg-background text-foreground relative min-h-[40vh] flex flex-col items-center justify-center pt-12 md:pt-18 ${
-          hasSeparator ? 'pb-[calc(3rem+5vw)] md:pb-[calc(4rem+5vw)]' : 'pb-18'
+        `bg-background text-foreground relative min-h-[40vh] flex flex-col items-center justify-center pt-12 ${
+          hasSeparator ? 'pb-[calc(4rem+4vw)] md:pb-[calc(6rem+4vw)]' : 'md:pt-18 pb-18'
         } `,
         className,
       )}

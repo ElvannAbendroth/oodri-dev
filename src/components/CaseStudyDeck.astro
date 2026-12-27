@@ -30,7 +30,7 @@ const slides = getCaseStudySlides(caseStudy)
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`Visit ${caseStudy.data.title} live site (opens in a new tab)`}
-                class="absolute bottom-3 right-3 inline-flex items-center gap-2 rounded-full bg-card/95 px-4 py-2 text-sm font-semibold text-foreground shadow-lg transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:bottom-6 sm:right-6">
+                class="absolute bottom-3 right-3 inline-flex items-center gap-2 rounded-full bg-card/95 px-4 py-2 text-sm font-semibold text-foreground shadow-lg transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:bottom-6 sm:right-6">
                 Live site
                 <Icon name="ArrowUpRight" size={16} aria-hidden="true" />
               </a>
@@ -44,7 +44,7 @@ const slides = getCaseStudySlides(caseStudy)
         hidden
         aria-label="Expand slides"
         title="Expand slides"
-        class="absolute right-3 top-3 flex size-11 items-center justify-center rounded-full bg-card/90 text-foreground shadow-lg transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:right-6 sm:top-6">
+        class="absolute right-3 top-3 flex size-11 items-center justify-center rounded-full bg-card/90 text-foreground shadow-lg transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:right-6 sm:top-6">
         <span data-expand-icon><Icon name="Maximize2" size={20} aria-hidden="true" /></span>
         <span data-close-icon hidden><Icon name="X" size={20} aria-hidden="true" /></span>
       </button>
@@ -54,14 +54,14 @@ const slides = getCaseStudySlides(caseStudy)
             type="button"
             data-previous
             aria-label="Previous slide"
-            class="pointer-events-auto flex size-11 shrink-0 items-center justify-center rounded-full bg-card/90 text-foreground shadow-lg transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:opacity-40">
+            class="pointer-events-auto flex size-11 shrink-0 items-center justify-center rounded-full bg-card/90 text-foreground shadow-lg transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:opacity-40">
             <Icon name="ChevronLeft" size={24} aria-hidden="true" />
           </button>
           <button
             type="button"
             data-next
             aria-label="Next slide"
-            class="pointer-events-auto flex size-11 shrink-0 items-center justify-center rounded-full bg-card/90 text-foreground shadow-lg transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:opacity-40">
+            class="pointer-events-auto flex size-11 shrink-0 items-center justify-center rounded-full bg-card/90 text-foreground shadow-lg transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:opacity-40">
             <Icon name="ChevronRight" size={24} aria-hidden="true" />
           </button>
         </div>
