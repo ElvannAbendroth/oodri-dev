@@ -83,8 +83,8 @@ const caseStudies = (await getCollection('caseStudies', ({ data }) => !data.draf
     <Section.Content className="px-5 sm:px-8 md:px-8">
       <div id="selected-work" class="mx-auto w-full max-w-layout scroll-mt-20">
         <header class="flex flex-wrap items-end justify-between gap-4">
-          <div class="flex flex-inline items-center gap-4">
-            <p class="typo-h3 m-0 text-foreground/60 font-mono">01/</p>
+          <div class="flex items-center gap-4">
+            <p class="typo-h3 mt-2 text-foreground/60 font-mono">01/</p>
             <h2 class="typo-h2">Case studies</h2>
           </div>
           <!-- <a
@@ -158,17 +158,14 @@ const caseStudies = (await getCollection('caseStudies', ({ data }) => !data.draf
             japanese food
           </li>
           <li class="-rotate-2 text-2xl text-accent2 sm:text-4xl">finnish culture</li>
-          <li class="rotate-2 rounded-full bg-muted px-5 py-2 text-2xl text-foreground sm:text-3xl">french language</li>
+          <li class="rotate-2 rounded-full bg-muted px-5 py-2 text-2xl text-foreground sm:text-3xl">Français</li>
         </ul>
       </div>
     </Section.Content>
   </Section.Root>
 
   <!-- Contact Section -->
-  <Section.Root
-    className="theme-2 min-h-0"
-    hasSeparator={true}
-    nextTheme="theme-3">
+  <Section.Root className="theme-2 min-h-0" hasSeparator={true} nextTheme="theme-3">
     <Section.Content className="px-5 sm:px-8 md:px-8">
       <div id="contact" class="mx-auto w-full max-w-layout scroll-mt-24">
         <h2 class="mb-6 text-sm font-semibold uppercase tracking-[0.2em] text-muted-foreground">
@@ -180,7 +177,9 @@ const caseStudies = (await getCollection('caseStudies', ({ data }) => !data.draf
             buttonVariants({ variant: 'primary', size: 'xl' }),
             'group relative h-auto min-h-64 w-full items-end justify-between gap-4 overflow-hidden whitespace-normal rounded-2xl border border-accent/40 bg-linear-to-br from-primary via-primary to-secondary px-6 py-8 text-left sm:min-h-80 sm:px-10 sm:py-12 lg:min-h-96',
           )}>
-          <span aria-hidden="true" class="pointer-events-none absolute inset-3 rounded-lg border border-primary-foreground/20"></span>
+          <span
+            aria-hidden="true"
+            class="pointer-events-none absolute inset-3 rounded-lg border border-primary-foreground/20"></span>
           <span class="relative font-display text-[clamp(3.5rem,9vw,9rem)] leading-none">Let's chat!</span>
           <span class="relative flex size-12 shrink-0 items-center justify-center rounded-full border border-primary-foreground/40 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1 sm:size-16">
             <Icon size={28} name="ArrowUpRight" aria-hidden="true" />
