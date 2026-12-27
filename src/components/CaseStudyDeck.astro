@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets'
 import type { CollectionEntry } from 'astro:content'
 import { getCaseStudySlides } from '@/lib/case-studies'
+import ExpandableMedia from '@/components/ExpandableMedia.astro'
 import ProjectFlip from '@/components/ProjectFlip.astro'
 import Icon from '@/ui/icon'
 
@@ -14,61 +15,43 @@ const slides = getCaseStudySlides(caseStudy)
 ---
 
 <case-study-deck class="relative block" role="region" aria-label={`${caseStudy.data.title} case study slides`}>
-  <div data-original-slot>
-    <div data-viewer class="relative">
-      <ProjectFlip title={caseStudy.data.title} snippet={caseStudy.data.snippet} isFlippable={caseStudy.data.isFlippable} hasExpand>
-        <div class="grid gap-4">
-          {slides.map((slide, index) => (
-            <div data-slide class="relative aspect-video overflow-hidden rounded-3xl bg-card shadow-sm shadow-foreground/10">
-              <Image
-                src={slide.image}
-                alt={slide.alt}
-                class="h-full w-full object-contain"
-                loading={index === 0 ? 'eager' : 'lazy'}
-              />
-            </div>
-          ))}
-        </div>
-        {slides.length > 1 && (
-          <div data-controls hidden class="pointer-events-none absolute inset-0 flex items-center justify-between px-3 sm:px-6">
-            <button
-              type="button"
-              data-previous
-              aria-label="Previous slide"
-              class="pointer-events-auto flex size-11 shrink-0 items-center justify-center rounded-full bg-card/90 text-foreground shadow-lg transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:opacity-40">
-              <Icon name="ChevronLeft" size={24} aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              data-next
-              aria-label="Next slide"
-              class="pointer-events-auto flex size-11 shrink-0 items-center justify-center rounded-full bg-card/90 text-foreground shadow-lg transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:opacity-40">
-              <Icon name="ChevronRight" size={24} aria-hidden="true" />
-            </button>
+  <ExpandableMedia label={`${caseStudy.data.title} slides`} liveSite={caseStudy.data.liveSite}>
+    <ProjectFlip title={caseStudy.data.title} snippet={caseStudy.data.snippet} isFlippable={caseStudy.data.isFlippable} hasExpand>
+      <div class="grid gap-4">
+        {slides.map((slide, index) => (
+          <div data-slide class="relative aspect-video overflow-hidden rounded-3xl bg-card shadow-sm shadow-foreground/10">
+            <Image
+              src={slide.image}
+              alt={slide.alt}
+              class="h-full w-full object-contain"
+              loading={index === 0 ? 'eager' : 'lazy'}
+            />
           </div>
-        )}
-        <p data-status aria-live="polite" class="sr-only">
-          Slide 1 of {slides.length}
-        </p>
-      </ProjectFlip>
-      <button
-        type="button"
-        data-expand
-        hidden
-        aria-label="Expand slides"
-        title="Expand slides"
-        class="absolute right-3 top-3 flex size-11 items-center justify-center rounded-full bg-card/90 text-foreground shadow-lg transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:right-6 sm:top-6">
-        <span data-expand-icon><Icon name="Maximize2" size={20} aria-hidden="true" /></span>
-        <span data-close-icon hidden><Icon name="X" size={20} aria-hidden="true" /></span>
-      </button>
-    </div>
-  </div>
-  <dialog
-    data-dialog
-    aria-label={`${caseStudy.data.title} expanded slides`}
-    class="fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none border-0 bg-background/95 p-4 text-foreground backdrop:bg-foreground/80 open:flex open:items-center open:justify-center">
-    <div data-dialog-slot class="w-full max-w-[calc(160dvh-3rem)]"></div>
-  </dialog>
+        ))}
+      </div>
+      {slides.length > 1 && (
+        <div data-controls hidden class="pointer-events-none absolute inset-0 flex items-center justify-between px-3 sm:px-6">
+          <button
+            type="button"
+            data-previous
+            aria-label="Previous slide"
+            class="pointer-events-auto flex size-11 shrink-0 items-center justify-center rounded-full bg-card/90 text-foreground shadow-lg transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:opacity-40">
+            <Icon name="ChevronLeft" size={24} aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            data-next
+            aria-label="Next slide"
+            class="pointer-events-auto flex size-11 shrink-0 items-center justify-center rounded-full bg-card/90 text-foreground shadow-lg transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:opacity-40">
+            <Icon name="ChevronRight" size={24} aria-hidden="true" />
+          </button>
+        </div>
+      )}
+      <p data-status aria-live="polite" class="sr-only">
+        Slide 1 of {slides.length}
+      </p>
+    </ProjectFlip>
+  </ExpandableMedia>
 </case-study-deck>
 
 <script>
@@ -77,20 +60,14 @@ const slides = getCaseStudySlides(caseStudy)
       if (this.dataset.initialized) return
 
       const slides = Array.from(this.querySelectorAll<HTMLElement>('[data-slide]'))
-      const viewer = this.querySelector<HTMLElement>('[data-viewer]')
-      const originalSlot = this.querySelector<HTMLElement>('[data-original-slot]')
-      const dialog = this.querySelector<HTMLDialogElement>('[data-dialog]')
-      const dialogSlot = this.querySelector<HTMLElement>('[data-dialog-slot]')
-      const expand = this.querySelector<HTMLButtonElement>('[data-expand]')
-      const expandIcon = this.querySelector<HTMLElement>('[data-expand-icon]')
-      const closeIcon = this.querySelector<HTMLElement>('[data-close-icon]')
+      const dialog = this.querySelector<HTMLDialogElement>('[data-expand-dialog]')
       const controls = this.querySelector<HTMLElement>('[data-controls]')
       const previous = this.querySelector<HTMLButtonElement>('[data-previous]')
       const next = this.querySelector<HTMLButtonElement>('[data-next]')
       const status = this.querySelector<HTMLElement>('[data-status]')
       const flip = this.querySelector<HTMLElement>('project-flip')
 
-      if (!viewer || !originalSlot || !dialog || !dialogSlot || !expand || !expandIcon || !closeIcon || !status) {
+      if (!dialog || !status) {
         throw new Error('Case study viewer is missing required elements')
       }
 
@@ -116,27 +93,6 @@ const slides = getCaseStudySlides(caseStudy)
       }
 
       showSlide(0)
-      expand.addEventListener('click', () => {
-        if (dialog.open) {
-          dialog.close()
-          return
-        }
-        dialog.showModal()
-        dialogSlot.append(viewer)
-        expand.setAttribute('aria-label', 'Close expanded slides')
-        expand.title = 'Close expanded slides'
-        expandIcon.hidden = true
-        closeIcon.hidden = false
-        expand.focus()
-      })
-      dialog.addEventListener('close', () => {
-        originalSlot.append(viewer)
-        expand.setAttribute('aria-label', 'Expand slides')
-        expand.title = 'Expand slides'
-        expandIcon.hidden = false
-        closeIcon.hidden = true
-        expand.focus()
-      })
       dialog.addEventListener('keydown', event => {
         if (event.target instanceof Element && event.target.closest('a')) return
         if (flip?.dataset.flipped === 'true') return
@@ -148,7 +104,6 @@ const slides = getCaseStudySlides(caseStudy)
           showSlide(current + 1)
         }
       })
-      expand.hidden = false
     }
   }
 

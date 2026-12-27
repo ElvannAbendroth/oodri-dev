@@ -1,0 +1,117 @@
+---
+import Icon from '@/ui/icon'
+
+interface Props {
+  label: string
+  liveSite?: string
+}
+
+const { label, liveSite } = Astro.props
+---
+
+<expandable-media class="relative block">
+  <div data-expand-original>
+    <div data-expand-viewer class="relative">
+      <slot />
+      {liveSite && (
+        <a
+          href={liveSite}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`View live site for ${label} (opens in a new tab)`}
+          title="View live site (opens in a new tab)"
+          class="absolute bottom-3 right-3 z-10 flex size-11 items-center justify-center rounded-full bg-card/90 text-foreground shadow-lg transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:bottom-6 sm:right-6">
+          <Icon name="ExternalLink" size={20} aria-hidden="true" />
+        </a>
+      )}
+      <button
+        type="button"
+        data-expand-button
+        data-open-label={`Expand ${label}`}
+        data-close-label={`Close expanded ${label}`}
+        hidden
+        aria-label={`Expand ${label}`}
+        title="Expand"
+        class="absolute right-3 top-3 z-10 flex size-11 items-center justify-center rounded-full bg-card/90 text-foreground shadow-lg transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:right-6 sm:top-6">
+        <span data-expand-icon><Icon name="Maximize2" size={20} aria-hidden="true" /></span>
+        <span data-close-icon hidden><Icon name="X" size={20} aria-hidden="true" /></span>
+      </button>
+    </div>
+  </div>
+  <dialog
+    data-expand-dialog
+    aria-label={`Expanded ${label}`}
+    class="fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none border-0 bg-background/95 p-4 text-foreground backdrop:bg-foreground/80 open:flex open:items-center open:justify-center">
+    <div data-expand-dialog-slot class="w-full max-w-[calc(160dvh-3rem)]"></div>
+  </dialog>
+</expandable-media>
+
+<style>
+  expandable-media[data-expanded='true'] :global(img) {
+    object-fit: contain;
+    transform: none;
+    scale: none;
+  }
+</style>
+
+<script>
+  class ExpandableMedia extends HTMLElement {
+    connectedCallback() {
+      if (this.dataset.initialized) return
+
+      const original = this.querySelector<HTMLElement>('[data-expand-original]')
+      const viewer = this.querySelector<HTMLElement>('[data-expand-viewer]')
+      const dialog = this.querySelector<HTMLDialogElement>('[data-expand-dialog]')
+      const dialogSlot = this.querySelector<HTMLElement>('[data-expand-dialog-slot]')
+      const button = this.querySelector<HTMLButtonElement>('[data-expand-button]')
+      const expandIcon = this.querySelector<HTMLElement>('[data-expand-icon]')
+      const closeIcon = this.querySelector<HTMLElement>('[data-close-icon]')
+
+      if (!original || !viewer || !dialog || !dialogSlot || !button || !expandIcon || !closeIcon) {
+        throw new Error('Expandable media is missing required elements')
+      }
+      const { openLabel, closeLabel } = button.dataset
+      if (!openLabel || !closeLabel) throw new Error('Expandable media is missing button labels')
+      const imageSizes = Array.from(viewer.querySelectorAll<HTMLImageElement>('img')).map(image => ({
+        image,
+        sizes: image.getAttribute('sizes'),
+      }))
+
+      this.dataset.initialized = 'true'
+      button.addEventListener('click', () => {
+        if (dialog.open) {
+          dialog.close()
+          return
+        }
+        dialog.showModal()
+        this.dataset.expanded = 'true'
+        dialogSlot.append(viewer)
+        imageSizes.forEach(({ image, sizes }) => {
+          if (sizes !== null) image.setAttribute('sizes', '100vw')
+        })
+        button.setAttribute('aria-label', closeLabel)
+        button.title = 'Close'
+        expandIcon.hidden = true
+        closeIcon.hidden = false
+        button.focus()
+      })
+      dialog.addEventListener('close', () => {
+        original.append(viewer)
+        this.dataset.expanded = 'false'
+        imageSizes.forEach(({ image, sizes }) => {
+          if (sizes !== null) image.setAttribute('sizes', sizes)
+        })
+        button.setAttribute('aria-label', openLabel)
+        button.title = 'Expand'
+        expandIcon.hidden = false
+        closeIcon.hidden = true
+        button.focus()
+      })
+      button.hidden = false
+    }
+  }
+
+  if (!customElements.get('expandable-media')) {
+    customElements.define('expandable-media', ExpandableMedia)
+  }
+</script>

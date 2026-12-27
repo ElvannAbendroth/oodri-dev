@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets'
 import { getCollection, render } from 'astro:content'
 import CaseStudyDeck from '@/components/CaseStudyDeck.astro'
+import ExpandableMedia from '@/components/ExpandableMedia.astro'
 import Layout from '@/components/layouts/Layout.astro'
 import Section from '@/components/layouts/Section'
 import Icon from '@/ui/icon'
@@ -41,12 +42,14 @@ const backLink = backLinks[caseStudy.data.category]
         <h1 class="typo-h2 mt-8">{caseStudy.data.title}</h1>
         {caseStudy.data.layout === 'editorial' ? (
           <article class="mt-8">
-            <Image
-              src={getCaseStudyCover(caseStudy).src}
-              alt={getCaseStudyCover(caseStudy).alt}
-              class="aspect-video w-full rounded-3xl object-cover"
-              loading="eager"
-            />
+            <ExpandableMedia label={`${caseStudy.data.title} cover`} liveSite={caseStudy.data.liveSite}>
+              <Image
+                src={getCaseStudyCover(caseStudy).src}
+                alt={getCaseStudyCover(caseStudy).alt}
+                class="aspect-video w-full rounded-3xl object-cover"
+                loading="eager"
+              />
+            </ExpandableMedia>
 
             <div class="prose prose-lg mx-auto mt-12 max-w-content">
               <Content />

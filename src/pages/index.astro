@@ -4,6 +4,7 @@ import { getCollection } from 'astro:content'
 import Layout from '@/components/layouts/Layout.astro'
 import Section from '@/components/layouts/Section'
 import CaseStudyDeck from '@/components/CaseStudyDeck.astro'
+import ExpandableMedia from '@/components/ExpandableMedia.astro'
 import ProjectFlip from '@/components/ProjectFlip.astro'
 import ProjectGrid from '@/components/ProjectGrid.astro'
 import Icon from '@/components/ui/icon'
@@ -105,23 +106,28 @@ const otherProjects = entries.filter(entry => entry.data.category === 'other-pro
           {caseStudies.map(caseStudy => (
             <article>
               {caseStudy.data.layout === 'editorial' ? (
-                <ProjectFlip title={caseStudy.data.title} snippet={caseStudy.data.snippet} isFlippable={caseStudy.data.isFlippable}>
-                  <a
-                    href={`/projects/${caseStudy.id}`}
-                    aria-label={`View ${caseStudy.data.title} case study`}
-                    class="group relative block aspect-video overflow-hidden rounded-3xl bg-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
-                    <Image
-                      src={getCaseStudyCover(caseStudy).src}
-                      alt={getCaseStudyCover(caseStudy).alt}
-                      class="h-full w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.02]"
-                      loading="lazy"
-                    />
-                    <span class="absolute bottom-3 right-3 inline-flex items-center gap-2 rounded-full bg-card/95 px-4 py-2 text-sm font-semibold text-card-foreground shadow-lg sm:bottom-6 sm:right-6">
-                      View case study
-                      <Icon name="ArrowUpRight" size={16} aria-hidden="true" />
-                    </span>
-                  </a>
-                </ProjectFlip>
+                <ExpandableMedia label={`${caseStudy.data.title} cover`} liveSite={caseStudy.data.liveSite}>
+                  <ProjectFlip title={caseStudy.data.title} snippet={caseStudy.data.snippet} isFlippable={caseStudy.data.isFlippable} hasExpand>
+                    <a
+                      href={`/projects/${caseStudy.id}`}
+                      aria-label={`View ${caseStudy.data.title} case study`}
+                      class="group relative block aspect-video overflow-hidden rounded-3xl bg-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
+                      <Image
+                        src={getCaseStudyCover(caseStudy).src}
+                        alt={getCaseStudyCover(caseStudy).alt}
+                        class="h-full w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.02]"
+                        loading="lazy"
+                      />
+                      <span class:list={[
+                        'absolute bottom-3 inline-flex items-center gap-2 rounded-full bg-card/95 px-4 py-2 text-sm font-semibold text-card-foreground shadow-lg sm:bottom-6',
+                        caseStudy.data.liveSite ? 'left-3 sm:left-6' : 'right-3 sm:right-6',
+                      ]}>
+                        View case study
+                        <Icon name="ArrowUpRight" size={16} aria-hidden="true" />
+                      </span>
+                    </a>
+                  </ProjectFlip>
+                </ExpandableMedia>
               ) : (
                 <CaseStudyDeck caseStudy={caseStudy} />
               )}
