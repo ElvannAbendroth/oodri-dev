@@ -23,35 +23,7 @@ const caseStudies = (await getCollection('caseStudies', ({ data }) => !data.draf
       <div class="absolute -left-32 top-20 size-96 rounded-full bg-accent2/60 blur-3xl"></div>
       <div class="absolute -right-24 -top-20 size-30 rounded-full bg-accent/50 blur-3xl"></div>
       <div class="absolute -bottom-32 left-1/4 size-96 rounded-full bg-accent3/40 blur-3xl"></div>
-      <div class="absolute right-[-5rem] top-[45%] size-72 rounded-full bg-accent4/50 blur-3xl"></div>
-
-      <svg
-        class="absolute left-[-3rem] top-12 w-48 -rotate-12 text-accent/70 sm:left-4 sm:w-64"
-        viewBox="0 0 260 180"
-        fill="none">
-        <path
-          d="M-10 115C35 41 102 37 135 73C167 108 121 150 94 121C70 95 120 52 182 61C218 66 242 87 270 106"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-dasharray="2 9"></path>
-        <circle cx="181" cy="61" r="7" fill="var(--accent2)"></circle>
-        <circle cx="221" cy="74" r="4" fill="var(--accent3)"></circle>
-      </svg>
-
-      <svg
-        class="absolute bottom-28 right-[-3rem] w-48 rotate-12 text-accent/70 sm:right-6 sm:w-64"
-        viewBox="0 0 260 180"
-        fill="none">
-        <path
-          d="M-10 109C32 67 83 63 121 85C159 107 145 146 117 139C89 132 96 87 136 58C172 32 220 33 270 58"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-dasharray="2 9"></path>
-        <circle cx="53" cy="80" r="6" fill="var(--accent4)"></circle>
-        <circle cx="191" cy="40" r="5" fill="var(--accent2)"></circle>
-      </svg>
+      <div class="absolute -right-5 top-[45%] size-72 rounded-full bg-accent4/50 blur-3xl"></div>
     </div>
 
     <Section.Content className="relative px-5 sm:px-8 md:px-8">
@@ -82,9 +54,15 @@ const caseStudies = (await getCollection('caseStudies', ({ data }) => !data.draf
           </div>
         </div>
 
+        <!-- Oodri Hero Image -->
         <div class="relative mx-auto w-full max-w-md">
-          <div class="absolute -inset-4 rotate-3 rounded-4xl bg-accent/70"></div>
-          <div class="relative aspect-[9/14] overflow-hidden rounded-[1.75rem] border-[7px] border-white bg-accent3 shadow-[0_24px_70px_rgba(54,39,65,0.16)]">
+          <div
+            aria-hidden="true"
+            class="absolute -inset-4 rotate-3 rounded-t-full rounded-b-2 border border-accent/50 bg-accent/10 shadow-[0_0_70px_rgba(166,112,220,0.2)]"></div>
+          <div
+            aria-hidden="true"
+            class="absolute -inset-7 -rotate-3 rounded-t-full rounded-b-[2.5rem] border border-accent/20"></div>
+          <div class="relative aspect-[9/14] overflow-hidden rounded-t-full rounded-b-[1.75rem] border-4 border-accent/50 bg-accent3 shadow-[0_24px_70px_rgba(0,0,0,0.4)]">
             <Image
               src={profileImage}
               alt="Audrey Downey"
@@ -94,8 +72,8 @@ const caseStudies = (await getCollection('caseStudies', ({ data }) => !data.draf
               loading="eager"
             />
           </div>
-          <div class="absolute -bottom-6 -left-5 -rotate-3 rounded-2xl border border-border/70 bg-card px-5 py-4 shadow-xl shadow-foreground/10 sm:-left-12 flex items-center gap-2">
-            <Icon name="MapPin" size={17} className="text-foreground/70" />
+          <div class="absolute -bottom-6 -left-5 -rotate-3 rounded-2xl border border-accent/40 bg-card/90 px-5 py-4 shadow-xl shadow-black/30 backdrop-blur-xl sm:-left-12 flex items-center gap-2">
+            <Icon name="MapPin" size={17} className="text-accent" />
             Helsinki, Finland
           </div>
         </div>
@@ -109,8 +87,8 @@ const caseStudies = (await getCollection('caseStudies', ({ data }) => !data.draf
     <Section.Content className="px-5 sm:px-8 md:px-8">
       <div id="selected-work" class="mx-auto w-full max-w-layout scroll-mt-20">
         <header class="flex flex-wrap items-end justify-between gap-4">
-          <div class="flex flex-inline items-center base gap-4">
-            <p class="typo-h3 text-foreground/60 font-mono">01/</p>
+          <div class="flex flex-inline items-center gap-4">
+            <p class="typo-h3 m-0 text-foreground/60 font-mono">01/</p>
             <h2 class="typo-h2">Case studies</h2>
           </div>
           <!-- <a

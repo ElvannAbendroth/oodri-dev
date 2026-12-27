@@ -19,13 +19,13 @@
 :root {
   --radius: 0.9rem;
   --background: #f8f6f9;
-  --foreground: #211d25;
+  --foreground: #3b1159;
   --card: #ffffff;
   --card-foreground: #211d25;
   --popover: #ffffff;
   --popover-foreground: #211d25;
-  --primary: #d5bfe5;
-  --primary-foreground: #211d25;
+  --primary: #3b1159;
+  --primary-foreground: #f8f6f9;
   --secondary: #f2dae8;
   --secondary-foreground: #302630;
   --muted: #eeeaf1;
@@ -152,7 +152,7 @@
 
   .theme-1 {
     --background: #fbf9fc;
-    --foreground: #211d25;
+    --foreground: #3b1159;
     --card: #ffffff;
     --card-foreground: #211d25;
     --muted: #eeeaf1;
@@ -162,7 +162,7 @@
 
   .theme-2 {
     --background: #f6f1f8;
-    --foreground: #211d25;
+    --foreground: #3b1159;
     --card: #ffffff;
     --card-foreground: #211d25;
     --muted: #eee6f1;
@@ -172,7 +172,7 @@
 
   .theme-3 {
     --background: #f0ecf4;
-    --foreground: #211d25;
+    --foreground: #3b1159;
     --card: #ffffff;
     --card-foreground: #211d25;
     --muted: #e9e3ed;

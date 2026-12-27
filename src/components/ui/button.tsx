@@ -13,21 +13,14 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
+        // primary:
+        //   " bg-primary bg-linear-to-r from-accent2 via-accent to-accent4 text-primary-foreground shadow-lg shadow-accent/30 hover:brightness-105 hover:shadow-xl",
         primary:
-          " bg-primary bg-linear-to-r from-accent2 via-accent to-accent4 text-primary-foreground shadow-lg shadow-accent/30 hover:brightness-105 hover:shadow-xl",
+          "bg-primary text-primary-foreground shadow-lg shadow-accent/30 hover:brightness-105 hover:shadow-xl",
         secondary:
           "bg-secondary text-secondary-foreground hover:bg-secondary/80",
-        outline:
-          "inline-flex items-center gap-3 border border-accent/40 bg-accent/10 text-accent2-foreground hover:border-accent/70 hover:bg-accent/20",
-        outline2:
-          "inline-flex items-center gap-3 border border-accent2/40 bg-accent2/10 text-accent2-foreground hover:border-accent2/70 hover:bg-accent2/20",
-
-        outline3:
-          "inline-flex items-center gap-3 border border-accent3/40 bg-accent3/10 text-accent3-foreground hover:border-accent3/70 hover:bg-accent3/20",
-
         ghost:
           "text-foreground bg-background/30 backdrop-blur-xl shadow-background-dark  border border-border/30 hover:bg-background/50 hover:text-foreground hover:shadow-border/10  ",
-        glow: "border border-accent/70 bg-accent text-accent-foreground shadow-[0_0_12px_color-mix(in_oklab,var(--color-accent)_55%,transparent),0_0_28px_color-mix(in_oklab,var(--color-accent)_30%,transparent)] hover:border-accent hover:bg-accent/90 hover:shadow-[0_0_18px_color-mix(in_oklab,var(--color-accent)_70%,transparent),0_0_38px_color-mix(in_oklab,var(--color-accent)_40%,transparent)]",
         accent:
           "border border-border/30 bg-accent hover:bg-accent/70 px-6 py-4 h-auto backdrop-blur-xl hover:border-accent/40 text-accent-foreground",
         accent2:
