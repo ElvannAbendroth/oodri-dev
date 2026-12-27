@@ -24,17 +24,6 @@ const slides = getCaseStudySlides(caseStudy)
               class="h-full w-full object-contain"
               loading={index === 0 ? 'eager' : 'lazy'}
             />
-            {caseStudy.data.liveSite && (
-              <a
-                href={caseStudy.data.liveSite}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Visit ${caseStudy.data.title} live site (opens in a new tab)`}
-                class="absolute bottom-3 right-3 inline-flex items-center gap-2 rounded-full bg-card/95 px-4 py-2 text-sm font-semibold text-foreground shadow-lg transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:bottom-6 sm:right-6">
-                Live site
-                <Icon name="ArrowUpRight" size={16} aria-hidden="true" />
-              </a>
-            )}
           </div>
         ))}
       </div>

@@ -1,5 +1,5 @@
 ---
-import { getCollection, type CollectionEntry } from 'astro:content'
+import { getCollection } from 'astro:content'
 import { Image } from 'astro:assets'
 import Layout from '@/components/layouts/Layout.astro'
 import { buttonVariants } from '@/ui/button'
@@ -9,24 +9,23 @@ const search = Astro.url.searchParams.get('search') || ''
 
 const publishedPortfolioEntries = (await getCollection('projects', isPublishedCaseStudy))
   .filter(entry => entry.data.category !== 'case-studies')
+  .sort((a, b) => a.data.order - b.data.order || a.data.title.localeCompare(b.data.title))
 
-function filterByCategory(entries: CollectionEntry<'projects'>[], category: string) {
-  if (category === '') return entries
-  if (category === 'Featured') return entries.filter(entry => entry.data.featured)
-  return entries.filter(entry => {
-    return entry.data.projectType === category
-  })
-}
-
-// Sort content entries by publication date
-publishedPortfolioEntries.sort(function (a, b) {
-  return (b.data.publishDate?.valueOf() ?? 0) - (a.data.publishDate?.valueOf() ?? 0)
-})
-
-const filteredEntries = filterByCategory(publishedPortfolioEntries, search)
+const filteredEntries = search
+  ? publishedPortfolioEntries.filter(entry => entry.data.category === search)
+  : publishedPortfolioEntries
 const description = 'Explore my web design, development, and UI/UX projects.'
 
-const categories = ['', 'Featured', 'Full-stack App', 'UI/UX Design', 'E-Commerce Store', 'Static Site']
+const categories = [
+  { value: '', label: 'All' },
+  { value: 'other-projects', label: 'Other projects' },
+  { value: 'personal-stuff', label: 'Personal stuff' },
+]
+const categoryLabels = {
+  'case-studies': 'Case studies',
+  'other-projects': 'Other projects',
+  'personal-stuff': 'Personal stuff',
+}
 ---
 
 <Layout title="Portfolio" openGraphImage={publishedPortfolioEntries[0] ? getCaseStudyCover(publishedPortfolioEntries[0]).src : undefined} description={description}>
@@ -41,10 +40,10 @@ const categories = ['', 'Featured', 'Full-stack App', 'UI/UX Design', 'E-Commerc
           {
             categories.map(category => (
               <a
-                href={category === '' ? '/projects' : `/projects/?search=${encodeURIComponent(category)}`}
-                class:list={[buttonVariants({ variant: search === category ? 'secondary' : 'ghost', size: 'sm' })]}
-                aria-current={search === category ? 'page' : undefined}>
-                {category === '' ? 'All' : category}
+                href={category.value === '' ? '/projects' : `/projects/?search=${encodeURIComponent(category.value)}`}
+                class:list={[buttonVariants({ variant: search === category.value ? 'secondary' : 'ghost', size: 'sm' })]}
+                aria-current={search === category.value ? 'page' : undefined}>
+                {category.label}
               </a>
             ))
           }
@@ -72,23 +71,15 @@ const categories = ['', 'Featured', 'Full-stack App', 'UI/UX Design', 'E-Commerc
                   width={1920}
                   quality={40}
                 />
-                {entry.data.featured && (
-                  <span class="absolute bottom-2 right-2 rounded-md bg-gray-200 px-2 py-1 text-sm text-black">Featured</span>
-                )}
               </div>
               <span transition:name={entry.data.title + entry.data.category} class="text-blue-400 uppercase tracking-wider text-xs font-medium">
-                {entry.data.projectType}
+                {categoryLabels[entry.data.category]}
               </span>
               <h2 transition:name={entry.data.title} class="text-3xl font-bold leading-snug tracking-tight mt-1">
                 {entry.data.title}
               </h2>
             </a>
             <p transition:name={entry.data.snippet} class="mt-4 mb-6 text-gray-400 line-clamp-2">{entry.data.snippet}</p>
-            <div class="flex flex-wrap gap-2">
-              {entry.data.links.github && <a class={buttonVariants({ variant: 'primary', size: 'sm' })} href={entry.data.links.github} target="_blank" rel="noopener noreferrer">repo</a>}
-              {entry.data.links.demo && <a class={buttonVariants({ variant: 'secondary', size: 'sm' })} href={entry.data.links.demo} target="_blank" rel="noopener noreferrer">live site</a>}
-              {entry.data.links.behance && (!entry.data.links.github || !entry.data.links.demo) && <a class={buttonVariants({ variant: 'secondary', size: 'sm' })} href={entry.data.links.behance} target="_blank" rel="noopener noreferrer">Behance Project</a>}
-            </div>
           </li>
           )
         })}

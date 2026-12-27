@@ -1,13 +1,10 @@
 ---
+draft: false
 title: I adapted a gourmet cookie brand’s to the web to boost conversions and empower their internal team
 category: case-studies
-snippet: A Shopify landing page redesign and theme refactoring for Taylor Chip.
-draft: false
-order: 0
 layout: editorial
-cover:
-  src: ./cover.png
-  alt: Taylor Chip landing page redesign featuring a stack of chocolate cookies
+order: 0
+snippet: A Shopify landing page redesign and theme refactoring for Taylor Chip.
 ---
 ## About Taylor Chip
 

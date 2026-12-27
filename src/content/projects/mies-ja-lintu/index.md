@@ -5,23 +5,15 @@ category: other-projects
 layout: editorial
 order: 0
 snippet: "Branding & portfolio website development & design made with with NexJS"
-cover: {
-    src: "./mies-ja-lintu-cover.png",
-    alt: "Mies ja Lintu Portfolio Website"
-}
-publishDate: "2024-03-09 15:39"
-projectType: "Static Site"
-tags: []
-stack: [React, NextJS]
-links: {
-    demo: 'https://miesjalintu-website.vercel.app/',
-}
-featured: false
-role: 'Web developer and UI/UX designer'
-timeline: "2024-now"
 ---
 
 ## About this Project
+
+**Role:** Web developer and UI/UX designer  
+**Tools:** React, NextJS  
+**Timeline:** 2024-now
+
+[View the live site](https://miesjalintu-website.vercel.app/)
 
 Portfolio design & development for Mies ja Lintu Oy/Pekka Astala, Senior web developer.  My tasks for this project included:
 

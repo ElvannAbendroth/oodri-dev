@@ -8,7 +8,7 @@ import ProjectGrid from '@/components/ProjectGrid.astro'
 import Icon from '@/components/ui/icon'
 import profileImage from '@/assets/photos/oodri-attitude.jpg'
 import { buttonVariants } from '@/ui/button'
-import { isPublishedCaseStudy } from '@/lib/case-studies'
+import { getCaseStudyCover, isPublishedCaseStudy } from '@/lib/case-studies'
 import { cn } from '@/lib/utils'
 
 const entries = (await getCollection('projects', isPublishedCaseStudy)).sort(
@@ -109,8 +109,8 @@ const otherProjects = entries.filter(entry => entry.data.category === 'other-pro
                   aria-label={`View ${caseStudy.data.title} case study`}
                   class="group relative block aspect-video overflow-hidden rounded-3xl bg-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
                   <Image
-                    src={caseStudy.data.cover.src}
-                    alt={caseStudy.data.cover.alt}
+                    src={getCaseStudyCover(caseStudy).src}
+                    alt={getCaseStudyCover(caseStudy).alt}
                     class="h-full w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.02]"
                     loading="lazy"
                   />

@@ -2,7 +2,7 @@
 draft: false
 title: "I redesigned the brand & landing page of Jekyll"
 category: personal-stuff
-layout: editorial
+layout: slides
 order: 2
 snippet: "A brand & landing Page redesign project for Jekyll's blogging platform."
 ---

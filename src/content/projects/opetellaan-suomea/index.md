@@ -5,26 +5,17 @@ category: other-projects
 layout: editorial
 order: 1
 snippet: "A language learning tool for Finnish learners."
-cover: {
-    src: "./cover.jpg",
-    alt: "Opetellaan Suomea"
-}
-publishDate: "2023-09-07 11:39"
-projectType: "Full-stack App"
-tags: []
-stack: [NextJS 13, Tailwind, Vercel]
-links: {
-    demo: 'https://opetellaan-suomea.vercel.app/',
-    github: 'https://github.com/ElvannAbendroth/opetellaan-suomea'
-}
-featured: true
-role: 'Owner, Web developer and UI/UX designer'
-timeline: "October 2023-now"
 ---
 
 ## About this Project
 
 **Opetellaan Suomea** is a language learning app to help Finnish learners with declinaisons & conjugaisons.
+
+**Role:** Owner, web developer and UI/UX designer  
+**Tools:** NextJS 13, Tailwind, Vercel  
+**Timeline:** October 2023-now
+
+[View the source code](https://github.com/ElvannAbendroth/opetellaan-suomea)
 
 When I started to learn Finnish and moved to Finland, I initially found the language very difficult.  In order to help me study, I created a simple app with one goal: practicing Finnish verb conjugaisons. I've now decided to rewrite this app with more modern technologies (**NextJS 13**, **Tailwind**, etc.)
 

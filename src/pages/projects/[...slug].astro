@@ -6,7 +6,7 @@ import Layout from '@/components/layouts/Layout.astro'
 import Section from '@/components/layouts/Section'
 import Icon from '@/ui/icon'
 import { buttonVariants } from '@/ui/button'
-import { isPublishedCaseStudy } from '@/lib/case-studies'
+import { getCaseStudyCover, isPublishedCaseStudy } from '@/lib/case-studies'
 
 export const prerender = true
 
@@ -42,8 +42,8 @@ const backLink = backLinks[caseStudy.data.category]
         {caseStudy.data.layout === 'editorial' ? (
           <article class="mt-8">
             <Image
-              src={caseStudy.data.cover.src}
-              alt={caseStudy.data.cover.alt}
+              src={getCaseStudyCover(caseStudy).src}
+              alt={getCaseStudyCover(caseStudy).alt}
               class="aspect-video w-full rounded-3xl object-cover"
               loading="eager"
             />
