@@ -3,8 +3,9 @@ draft: false
 title: "I designed & developed a standout developer portfolio using real bird feathers & textures"
 category: other-projects
 layout: editorial
+isFlippable: true
 order: 0
-snippet: "Branding & portfolio website development & design made with with NexJS"
+snippet: "I designed & coded the portfolio website for a developer's brand (Man & Bird) who wished to differentiate himself by with a bit of humour by including his pet bird as a team mate.  The feathers in the designs used real feathers and scanned paper textures."
 ---
 
 ## About this Project

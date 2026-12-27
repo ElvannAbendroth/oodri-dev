@@ -1,0 +1,112 @@
+---
+import Icon from '@/ui/icon'
+
+interface Props {
+  title: string
+  snippet: string
+  isFlippable: boolean
+  hasExpand?: boolean
+}
+
+const { title, snippet, isFlippable, hasExpand = false } = Astro.props
+const canFlip = isFlippable && snippet.trim().length > 0
+---
+
+<project-flip class="relative block">
+  <div class="flip-faces">
+    <div class="flip-front" data-flip-front>
+      <slot />
+    </div>
+    {canFlip && (
+      <div
+        class="flip-back flex rounded-3xl border border-border bg-card px-6 pb-6 pt-16 text-center text-card-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:px-8 sm:pb-8 sm:pt-20"
+        data-flip-back
+        aria-hidden="true"
+        tabindex="0"
+        inert>
+        <p class="m-auto max-w-prose text-base leading-relaxed sm:text-lg">{snippet}</p>
+      </div>
+    )}
+  </div>
+  {canFlip && (
+    <button
+      type="button"
+      data-flip-button
+      hidden
+      aria-label={`Flip ${title} card`}
+      aria-pressed="false"
+      title="Flip card"
+      class:list={[
+        'absolute top-3 z-10 flex size-11 items-center justify-center rounded-full border border-border bg-card/95 text-card-foreground shadow-lg transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
+        hasExpand ? 'right-16 sm:right-20 sm:top-6' : 'right-3 sm:right-4 sm:top-4',
+      ]}>
+      <Icon name="RotateCw" size={20} aria-hidden="true" />
+    </button>
+  )}
+</project-flip>
+
+<style>
+  .flip-faces {
+    position: relative;
+    perspective: 1200px;
+  }
+
+  .flip-front,
+  .flip-back {
+    backface-visibility: hidden;
+    transition: transform 450ms ease;
+  }
+
+  .flip-back {
+    position: absolute;
+    inset: 0;
+    overflow-y: auto;
+    transform: rotateY(180deg);
+  }
+
+  project-flip[data-flipped='true'] .flip-front {
+    transform: rotateY(180deg);
+  }
+
+  project-flip[data-flipped='true'] .flip-back {
+    transform: rotateY(360deg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .flip-front,
+    .flip-back {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  class ProjectFlip extends HTMLElement {
+    connectedCallback() {
+      if (this.dataset.initialized) return
+
+      const button = this.querySelector<HTMLButtonElement>('[data-flip-button]')
+      if (!button) return
+
+      const front = this.querySelector<HTMLElement>('[data-flip-front]')
+      const back = this.querySelector<HTMLElement>('[data-flip-back]')
+      if (!front || !back) throw new Error('Project flip card is missing a face')
+
+      this.dataset.initialized = 'true'
+      button.addEventListener('click', () => {
+        const flipped = this.dataset.flipped !== 'true'
+        this.dataset.flipped = String(flipped)
+        button.setAttribute('aria-pressed', String(flipped))
+        front.inert = flipped
+        front.setAttribute('aria-hidden', String(flipped))
+        back.inert = !flipped
+        back.setAttribute('aria-hidden', String(!flipped))
+      })
+      button.hidden = false
+    }
+  }
+
+  if (!customElements.get('project-flip')) {
+    customElements.define('project-flip', ProjectFlip)
+  }
+</script>

@@ -28,8 +28,9 @@ const projectsCollection = defineCollection({
     title: z.string(),
     category: z.enum(["case-studies", "personal-stuff", "other-projects"]),
     layout: z.enum(["editorial", "slides"]),
+    isFlippable: z.boolean().default(false),
     order: z.number().int(),
-    snippet: z.string().min(1),
+    snippet: z.string().default(""),
   }),
 });
 

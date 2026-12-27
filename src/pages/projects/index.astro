@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content'
 import { Image } from 'astro:assets'
 import Layout from '@/components/layouts/Layout.astro'
+import ProjectFlip from '@/components/ProjectFlip.astro'
 import { buttonVariants } from '@/ui/button'
 import { getCaseStudyCover, isPublishedCaseStudy } from '@/lib/case-studies'
 
@@ -57,8 +58,8 @@ const categoryLabels = {
           const cover = getCaseStudyCover(entry)
           return (
           <li>
-            <a href={`/projects/${entry.id}`}>
-              <div class="relative">
+            <ProjectFlip title={entry.data.title} snippet={entry.data.snippet} isFlippable={entry.data.isFlippable}>
+              <a href={`/projects/${entry.id}`} aria-label={`View ${entry.data.title}`}>
                 <Image
                   transition:name={`image-${entry.data.title}`}
                   src={cover.src}
@@ -71,7 +72,9 @@ const categoryLabels = {
                   width={1920}
                   quality={40}
                 />
-              </div>
+              </a>
+            </ProjectFlip>
+            <a href={`/projects/${entry.id}`}>
               <span transition:name={entry.data.title + entry.data.category} class="text-blue-400 uppercase tracking-wider text-xs font-medium">
                 {categoryLabels[entry.data.category]}
               </span>

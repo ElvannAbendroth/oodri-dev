@@ -3,8 +3,9 @@ draft: false
 title: I designed the visual identity and website for an educational tool for tech & marketing teams
 category: case-studies
 layout: slides
+isFlippable: false
 order: 3
-snippet: Branding, website design, and development for an engineering education platform.
+snippet: ""
 ---
 
 **Role:** Visual Identity Designer, UI/UX Designer & Web Developer  

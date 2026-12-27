@@ -3,8 +3,9 @@ draft: false
 title: "I created a finnish language practice app focused on language-specific challenges."
 category: personal-stuff
 layout: editorial
+isFlippable: true
 order: 1
-snippet: "A language learning tool for Finnish learners."
+snippet: "When I arrived in Finland, I really struggled with finnish no tools allowed me to practice the quirkiest parts of the language, so my own web-based app.  I wanted a clean, easy to navigate interactive interface.  The branding was inspired by finnish flag colors and blueberries, which are found very commonly in finnish forests."
 ---
 
 ## About this Project
