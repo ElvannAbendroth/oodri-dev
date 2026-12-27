@@ -3,13 +3,14 @@ draft: false
 title: I designed the visual identity and website for an educational tool for tech & marketing teams
 category: case-studies
 layout: slides
+liveSite: https://trustme-ten.vercel.app/
 isSlideShow: true
 isFlippable: false
 order: 3
 snippet: ""
 ---
 
-**Role:** Visual Identity Designer, UI/UX Designer & Web Developer  
+<!-- **Role:** Visual Identity Designer, UI/UX Designer & Web Developer  
 **Tools:** Astro, React  
 **Timeline:** June to August 2024
 
@@ -40,4 +41,4 @@ snippet: ""
 18. Technical implementation with Astro and React.
 19. Closing slide and contact information.
 
-</details>
+</details> -->

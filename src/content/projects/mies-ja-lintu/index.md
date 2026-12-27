@@ -1,5 +1,5 @@
 ---
-draft: false
+draft: true
 title: "I designed & developed a standout developer portfolio using real bird feathers & textures"
 category: other-projects
 layout: editorial

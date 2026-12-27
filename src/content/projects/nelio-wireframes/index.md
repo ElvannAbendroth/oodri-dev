@@ -1,6 +1,6 @@
 ---
 draft: false
-title: I design thumbnails for my music reaction videos getting up to 450k views
+title: I designed wireframes & interactive prototypes to help a Finnish Startup get funding.
 category: other-projects
 layout: slides
 liveSite: 'https://nelioconcepts.com/'
