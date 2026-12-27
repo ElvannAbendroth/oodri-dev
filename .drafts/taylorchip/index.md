@@ -3,7 +3,7 @@ draft: true
 title: "Taylor Chip Shopify Theme Design & Development"
 snippet: "Shopify Theme Development & Landing Page Redesign"
 image: {
-    src: "./cover.png",
+    src: "../../src/content/projects/taylor-chip/cover.png",
     alt: "Taylor Chip Shopify Theme Design & Development"
 }
 publishDate: "2024-12-01 12:00"
@@ -28,7 +28,7 @@ The secondary goal of the project was to build the new page in a way to utilize 
 
 Here's the final full-page desktop design of the landing page:
 
-<a href="/taylorchip/nov-2024-desktop.png" target="_blank">![Full Page](../../src/assets/projects/taylor-chip/nov-2024-desktop.png)</a>
+<a href="/taylorchip/nov-2024-desktop.png" target="_blank">![Full Page](../../src/content/projects/taylor-chip/nov-2024-desktop.png)</a>
 
 
 ### Full-Length Screenshots
@@ -67,8 +67,8 @@ The video showcases how the project wasn't just a simple landing page redesign, 
 
 > Here's some screenshots of the backend of Shopify, showcasing resuable sections and blocks the team can now customize without needing to access code
 
-![New sections structure](../../src/assets/projects/taylor-chip/shopify-backend-1.png)
-![New Sections structure 2](../../src/assets/projects/taylor-chip/shopify-backend-2.png)
+![New sections structure](../../src/content/projects/taylor-chip/shopify-backend-1.png)
+![New Sections structure 2](../../src/content/projects/taylor-chip/shopify-backend-2.png)
 
 ## Taylor Chip's Socials
 

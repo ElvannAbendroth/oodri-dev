@@ -12,7 +12,7 @@ The `projects` content collection loads Markdown entries from `src/content/proje
 
 Lower `order` values appear first within each category. Drafts and entries with a future `publishDate` are hidden.
 
-For a slide deck, add a matching folder in `src/assets/projects` and set `title` and `slideFolder` in the entry. The default layout is `slides`.
+Keep each project's `index.md` and images together in `src/content/projects/<project-name>`. For a slide deck, set `slideFolder` to that folder's name. The default layout is `slides`.
 
 To show a link over the slides, add an optional HTTP(S) URL to the entry, for example `liveSite: "https://example.com"`.
 

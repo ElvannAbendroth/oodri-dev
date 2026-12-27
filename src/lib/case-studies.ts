@@ -2,7 +2,7 @@ import type { ImageMetadata } from 'astro'
 import type { CollectionEntry } from 'astro:content'
 
 const slideImages = import.meta.glob<{ default: ImageMetadata }>(
-  '/src/assets/projects/**/*.{png,jpg,jpeg,webp,avif}',
+  '/src/content/projects/**/*.{png,jpg,jpeg,webp,avif}',
   { eager: true },
 )
 
@@ -25,7 +25,7 @@ export function getCaseStudySlides(caseStudy: CollectionEntry<'projects'>) {
     throw new Error(`Case study "${caseStudy.data.title}" does not have a slide deck`)
   }
 
-  const folder = `/src/assets/projects/${caseStudy.data.slideFolder}/`
+  const folder = `/src/content/projects/${caseStudy.data.slideFolder}/`
   const slides = Object.entries(slideImages)
     .filter(([path]) => path.startsWith(folder))
     .flatMap(([path, image]) => {

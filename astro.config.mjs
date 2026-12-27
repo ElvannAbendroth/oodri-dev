@@ -22,5 +22,6 @@ export default defineConfig({
   redirects: {
     "/portfolio": "/projects",
     "/portfolio/[slug]": "/projects/[slug]",
+    "/projects/jekyll-redesign": { status: 301, destination: "/projects/jekyll" },
   },
 });

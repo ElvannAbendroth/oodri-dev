@@ -6,7 +6,7 @@ layout: editorial
 order: 0
 snippet: "Branding & portfolio website development & design made with with NexJS"
 cover: {
-    src: "../../assets/portfolio/mies-ja-lintu-cover.png",
+    src: "./mies-ja-lintu-cover.png",
     alt: "Mies ja Lintu Portfolio Website"
 }
 publishDate: "2024-03-09 15:39"
