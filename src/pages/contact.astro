@@ -5,34 +5,37 @@ import Contactform from '@/components/contactform.astro'
 import Section from '@/components/layouts/Section'
 ---
 
-<Layout title="Contact">
-  <Section.Root>
-    <Section.Content>
-      <div class="grid md:grid-cols-2 gap-10 mx-auto max-w-4xl mt-16">
-        <div>
-          <h2 class="typo-h2">Let's Chat</h2>
-          <p class="text-lg leading-relaxed text-slate-500 mt-3">
-            Let work together! Send me an email and I'll get back to you to discuss your project & needs!
+<Layout title="Contact" mainClass="flex flex-col">
+  <Section.Root className="theme-1 min-h-0 flex-1 pt-32 sm:pt-40" nextTheme="theme-3">
+    <Section.Content className="px-5 sm:px-8 md:px-8">
+      <div class="mx-auto grid w-full max-w-layout gap-12 md:grid-cols-2 md:gap-16 lg:gap-24">
+        <div class="max-w-xl">
+          <h1 class="typo-h1">Let's Chat</h1>
+          <p class="mt-5 text-lg leading-relaxed text-muted-foreground">
+            Let's work together! Send me an email and I'll get back to you to discuss your project & needs.
           </p>
-          <div class="mt-5">
-            <div class="flex items-center mt-2 space-x-2 text-gray-600">
-              <Icon className="text-gray-400 w-4 h-4" name="Map" />
+          <div class="mt-8 space-y-4 border-t border-border/20 pt-6 text-muted-foreground">
+            <div class="flex items-center gap-3">
+              <Icon className="size-4 shrink-0 text-accent" name="MapPin" aria-hidden="true" />
               <span>Helsinki, Finland</span>
             </div>
-            <div class="flex items-center mt-2 space-x-2 text-gray-600">
-              <Icon className="text-gray-400 w-4 h-4" name="Mail" />
-              <a href="mailto:hello@astroshipstarter.com">info@elvann.com</a>
+            <div class="flex items-center gap-3">
+              <Icon className="size-4 shrink-0 text-accent" name="Mail" aria-hidden="true" />
+              <a href="mailto:info@elvann.com" class="transition-colors hover:text-accent">
+                info@elvann.com
+              </a>
             </div>
-            <div class="flex items-center mt-2 space-x-2 text-gray-600">
-              <Icon className="text-gray-400 w-4 h-4" name="Phone" />
-              <a href="tel:+358 44 978 3888">+358 44 978 3888</a>
+            <div class="flex items-center gap-3">
+              <Icon className="size-4 shrink-0 text-accent" name="Phone" aria-hidden="true" />
+              <a href="tel:+358449783888" class="transition-colors hover:text-accent">
+                +358 44 978 3888
+              </a>
             </div>
           </div>
         </div>
-        <div>
+        <div class="rounded-2xl border border-border bg-card p-6 sm:p-8">
           <Contactform />
         </div>
-        <div class="col-span-2"></div>
       </div>
     </Section.Content>
   </Section.Root>

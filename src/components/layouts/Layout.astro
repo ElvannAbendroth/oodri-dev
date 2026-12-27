@@ -11,9 +11,10 @@ export interface Props {
   description?: string
   lang?: string
   openGraphImage?: string | { src: string }
+  mainClass?: string
 }
 
-const { title, description = siteConfig.description, lang = 'en', openGraphImage = siteConfig.ogImage } = Astro.props
+const { title, description = siteConfig.description, lang = 'en', openGraphImage = siteConfig.ogImage, mainClass } = Astro.props
 
 const pageTitle = title ? `${title} | ${siteConfig.title}` : siteConfig.title
 const imageUrl = typeof openGraphImage === 'string' ? openGraphImage : openGraphImage.src
@@ -44,7 +45,7 @@ const { pathname } = Astro.url
   <body class="w-full flex flex-col min-h-screen text-foreground bg-background">
     <Navbar pathname={pathname} transition:persist />
 
-    <main class="grow w-full">
+    <main class:list={['grow w-full', mainClass]}>
       <slot />
     </main>
     <Footer client:only="react" />

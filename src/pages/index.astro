@@ -6,7 +6,6 @@ import Section from '@/components/layouts/Section'
 import CaseStudyDeck from '@/components/CaseStudyDeck.astro'
 import Icon from '@/components/ui/icon'
 import profileImage from '@/assets/photos/oodri-attitude.jpg'
-import laptopImage from '@/assets/oodri-laptop.jpg'
 import { buttonVariants } from '@/ui/button'
 import { cn } from '@/lib/utils'
 
@@ -153,36 +152,22 @@ const caseStudies = (await getCollection('caseStudies', ({ data }) => !data.draf
     hasSeparator={true}
     nextTheme="theme-3">
     <Section.Content className="px-5 sm:px-8 md:px-8">
-      <div
-        id="contact"
-        class="mx-auto flex w-full max-w-layout scroll-mt-24 flex-col gap-8 rounded-2xl border border-border bg-linear-to-br from-card via-card to-secondary p-7 shadow-2xl shadow-background/30 sm:p-10 md:flex-row md:items-center md:gap-0">
-        <div class="mx-auto aspect-[9/14] w-full max-w-sm overflow-hidden rounded-2xl bg-accent md:mx-0 md:w-2/5 md:shrink-0">
-          <Image
-            src={laptopImage}
-            alt="Audrey working on a laptop"
-            class="h-full w-full object-cover"
-            widths={[320, 480, 640, 800]}
-            sizes="(max-width: 767px) 90vw, 384px"
-            loading="lazy"
-          />
-        </div>
-        <div class="relative min-w-0 flex-1">
-          <h2 class="typo-p text-2xl mb-4 md:pl-10">Have a project in mind?</h2>
-          <a
-            href="/contact"
-            class={cn(
-              buttonVariants({ variant: 'primary', size: 'xl' }),
-              'h-auto min-h-32 w-full justify-between gap-3 rounded-3xl px-5 py-7 text-left font-display sm:px-8 md:-ml-10 md:w-[calc(100%+2.5rem)] lg:min-h-48 ',
-            )}>
-            <span class="flex gap-6">
-              <Icon size={64} name="MessagesCircle" />
-              <span class="typo-title">Let's chat!</span>
-            </span>
-            <span class="flex size-11 shrink-0 items-center justify-center rounded-full bg-background/40 sm:size-14">
-              <Icon size={24} name="ArrowUpRight" />
-            </span>
-          </a>
-        </div>
+      <div id="contact" class="mx-auto w-full max-w-layout scroll-mt-24">
+        <h2 class="mb-6 text-sm font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+          Have a project in mind?
+        </h2>
+        <a
+          href="/contact"
+          class={cn(
+            buttonVariants({ variant: 'primary', size: 'xl' }),
+            'group relative h-auto min-h-64 w-full items-end justify-between gap-4 overflow-hidden whitespace-normal rounded-2xl border border-accent/40 bg-linear-to-br from-primary via-primary to-secondary px-6 py-8 text-left sm:min-h-80 sm:px-10 sm:py-12 lg:min-h-96',
+          )}>
+          <span aria-hidden="true" class="pointer-events-none absolute inset-3 rounded-lg border border-primary-foreground/20"></span>
+          <span class="relative font-display text-[clamp(3.5rem,9vw,9rem)] leading-none">Let's chat!</span>
+          <span class="relative flex size-12 shrink-0 items-center justify-center rounded-full border border-primary-foreground/40 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1 sm:size-16">
+            <Icon size={28} name="ArrowUpRight" aria-hidden="true" />
+          </span>
+        </a>
       </div>
     </Section.Content>
   </Section.Root>

@@ -1,5 +1,8 @@
 ---
 import { Button } from '@/ui/button'
+import { Input } from '@/ui/input'
+import { Textarea } from '@/ui/textarea'
+import Icon from '@/ui/icon'
 
 const WEB3FORMS_PUBLIC_KEY = import.meta.env.PUBLIC_WEB3FORMS_KEY
 ---
@@ -11,43 +14,54 @@ const WEB3FORMS_PUBLIC_KEY = import.meta.env.PUBLIC_WEB3FORMS_KEY
   <!-- Create your free access key from https://web3forms.com/ -->
   <input type="checkbox" class="hidden" style="display:none" name="botcheck" />
   <div class="mb-5">
-    <input
+    <label for="contact_name" class="mb-2 block text-sm font-semibold text-foreground">
+      Full name
+    </label>
+    <Input
+      id="contact_name"
       type="text"
-      placeholder="Full Name"
+      placeholder="Your name"
+      autoComplete="name"
       required
-      class="w-full px-4 py-3 border-2 placeholder:text-gray-600 rounded-md outline-none focus:ring-4 border-gray-300 focus:border-gray-600 ring-gray-100"
+      className="h-14 rounded-lg border-border bg-background/70 text-foreground placeholder:text-muted-foreground hover:border-accent/60"
       name="name"
     />
     <div class="empty-feedback invalid-feedback text-red-400 text-sm mt-1">Please provide your full name.</div>
   </div>
   <div class="mb-5">
-    <label for="email_address" class="sr-only">
-      Email Address
+    <label for="email_address" class="mb-2 block text-sm font-semibold text-foreground">
+      Email address
     </label>
-    <input
+    <Input
       id="email_address"
       type="email"
-      placeholder="Email Address"
+      placeholder="you@example.com"
+      autoComplete="email"
       name="email"
       required
-      class="w-full px-4 py-3 border-2 placeholder:text-gray-800 rounded-md outline-none focus:ring-4 border-gray-300 focus:border-gray-600 ring-gray-100"
+      className="h-14 rounded-lg border-border bg-background/70 text-foreground placeholder:text-muted-foreground hover:border-accent/60"
     />
     <div class="empty-feedback text-red-400 text-sm mt-1">Please provide your email address.</div>
     <div class="invalid-feedback text-red-400 text-sm mt-1">Please provide a valid email address.</div>
   </div>
-  <div class="mb-3">
-    <textarea
+  <div class="mb-6">
+    <label for="contact_message" class="mb-2 block text-sm font-semibold text-foreground">
+      Message
+    </label>
+    <Textarea
+      id="contact_message"
       name="message"
       required
-      placeholder="Your Message"
-      class="w-full px-4 py-3 border-2 placeholder:text-gray-800 rounded-md outline-none h-36 focus:ring-4 border-gray-300 focus:border-gray-600 ring-gray-100">
-    </textarea>
+      placeholder="Tell me about your project"
+      className="min-h-40 field-sizing-fixed rounded-lg border-border bg-background/70 text-foreground placeholder:text-muted-foreground hover:border-accent/60"
+    />
     <div class="empty-feedback invalid-feedback text-red-400 text-sm mt-1">Please enter your message.</div>
   </div>
-  <Button type="submit" size="lg">
+  <Button type="submit" size="lg" className="w-full sm:w-auto">
+    <Icon className="size-4" name="Send" aria-hidden="true" />
     Send Message
   </Button>
-  <div id="result" class="mt-3 text-center"></div>
+  <div id="result" class="mt-3 text-center" role="status"></div>
 </form>
 
 <style>
@@ -56,17 +70,17 @@ const WEB3FORMS_PUBLIC_KEY = import.meta.env.PUBLIC_WEB3FORMS_KEY
     display: none;
   }
 
-  .was-validated :placeholder-shown:invalid ~ .empty-feedback {
+  .was-validated :global(:placeholder-shown:invalid) ~ .empty-feedback {
     display: block;
   }
 
-  .was-validated :not(:placeholder-shown):invalid ~ .invalid-feedback {
+  .was-validated :global(:not(:placeholder-shown):invalid) ~ .invalid-feedback {
     display: block;
   }
 
   .is-invalid,
-  .was-validated :invalid {
-    border-color: #dc3545;
+  .was-validated :global(:invalid) {
+    border-color: var(--destructive);
   }
 </style>
 
