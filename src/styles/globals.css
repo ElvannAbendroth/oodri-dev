@@ -92,10 +92,10 @@
   --color-ring: var(--ring);
 
   --font-display:
-    Happy Monkey, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
+    Grenze Gotisch, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
     "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
   --font-header:
-    Happy Monkey, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
+    Grenze, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
     "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
   --font-body:
     "Source Sans 3", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
@@ -104,8 +104,8 @@
   --font-serif:
     Lora, ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
   --font-mono:
-    "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
-    "Liberation Mono", "Courier New", monospace;
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+    "Courier New", monospace;
 
   --container-layout: 88rem;
   --container-content: 64rem;
