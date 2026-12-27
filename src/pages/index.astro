@@ -98,7 +98,25 @@ const caseStudies = (await getCollection('caseStudies', ({ data }) => !data.draf
         <div class="mt-10 grid gap-12 sm:gap-16">
           {caseStudies.map(caseStudy => (
             <article>
-              <CaseStudyDeck caseStudy={caseStudy} />
+              {caseStudy.data.layout === 'editorial' ? (
+                <a
+                  href={`/case-studies/${caseStudy.id}`}
+                  aria-label={`View ${caseStudy.data.title} case study`}
+                  class="group relative block aspect-video overflow-hidden rounded-3xl bg-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
+                  <Image
+                    src={caseStudy.data.cover.src}
+                    alt={caseStudy.data.cover.alt}
+                    class="h-full w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.02]"
+                    loading="lazy"
+                  />
+                  <span class="absolute bottom-3 right-3 inline-flex items-center gap-2 rounded-full bg-card/95 px-4 py-2 text-sm font-semibold text-card-foreground shadow-lg sm:bottom-6 sm:right-6">
+                    View case study
+                    <Icon name="ArrowUpRight" size={16} aria-hidden="true" />
+                  </span>
+                </a>
+              ) : (
+                <CaseStudyDeck caseStudy={caseStudy} />
+              )}
               <div class="mt-4 flex flex-wrap items-start justify-between gap-3">
                 <h3 class="typo-h3 text-foreground/80">{caseStudy.data.title}</h3>
                 <a

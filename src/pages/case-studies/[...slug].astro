@@ -1,5 +1,6 @@
 ---
-import { getCollection } from 'astro:content'
+import { Image } from 'astro:assets'
+import { getCollection, render } from 'astro:content'
 import CaseStudyDeck from '@/components/CaseStudyDeck.astro'
 import Layout from '@/components/layouts/Layout.astro'
 import Section from '@/components/layouts/Section'
@@ -16,6 +17,7 @@ export async function getStaticPaths() {
 }
 
 const { caseStudy } = Astro.props
+const { Content } = await render(caseStudy)
 ---
 
 <Layout title={caseStudy.data.title} description={`${caseStudy.data.title} case study`}>
@@ -29,9 +31,23 @@ const { caseStudy } = Astro.props
           Back to case studies
         </a>
         <h1 class="typo-h2 mt-8">{caseStudy.data.title}</h1>
-        <div class="mt-8">
-          <CaseStudyDeck caseStudy={caseStudy} />
-        </div>
+        {caseStudy.data.layout === 'editorial' ? (
+          <article class="mt-8">
+            <Image
+              src={caseStudy.data.cover.src}
+              alt={caseStudy.data.cover.alt}
+              class="aspect-video w-full rounded-3xl object-cover"
+              loading="eager"
+            />
+            <div class="prose prose-lg mx-auto mt-12 max-w-content">
+              <Content />
+            </div>
+          </article>
+        ) : (
+          <div class="mt-8">
+            <CaseStudyDeck caseStudy={caseStudy} />
+          </div>
+        )}
       </div>
     </Section.Content>
   </Section.Root>

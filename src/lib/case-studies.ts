@@ -9,6 +9,10 @@ const slideImages = import.meta.glob<{ default: ImageMetadata }>(
 const slideOrder = new Intl.Collator('en', { numeric: true, sensitivity: 'base' })
 
 export function getCaseStudySlides(caseStudy: CollectionEntry<'caseStudies'>) {
+  if (caseStudy.data.layout !== 'slides') {
+    throw new Error(`Case study "${caseStudy.data.title}" does not have a slide deck`)
+  }
+
   const folder = `/src/assets/case-studies/${caseStudy.data.slideFolder}/`
   const slides = Object.entries(slideImages)
     .filter(([path]) => path.startsWith(folder))
