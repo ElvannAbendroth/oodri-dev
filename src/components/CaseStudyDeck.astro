@@ -18,7 +18,7 @@ const slides = getCaseStudySlides(caseStudy)
 <case-study-deck class="relative block" role="region" aria-label={`${caseStudy.data.title} project slides`}>
   <ExpandableMedia label={`${caseStudy.data.title} slides`} liveSite={caseStudy.data.liveSite}>
     <ProjectFlip title={caseStudy.data.title} snippet={caseStudy.data.snippet} isFlippable={caseStudy.data.isFlippable} hasExpand>
-      <div class="grid gap-4">
+      <div class="grid gap-4 overflow-hidden rounded-3xl">
         {slides.map((slide, index) => (
           <div data-slide class="relative aspect-video overflow-hidden rounded-3xl bg-card shadow-sm shadow-foreground/10">
             <Image
@@ -62,6 +62,12 @@ const slides = getCaseStudySlides(caseStudy)
   </ExpandableMedia>
 </case-study-deck>
 
+<style>
+  case-study-deck[data-initialized] [data-slide] {
+    grid-area: 1 / 1;
+  }
+</style>
+
 <script>
   class CaseStudyDeck extends HTMLElement {
     connectedCallback() {
@@ -83,10 +89,40 @@ const slides = getCaseStudySlides(caseStudy)
       let current = 0
 
       const showSlide = (index: number) => {
-        current = index
-        slides.forEach((slide, slideIndex) => {
-          slide.hidden = slideIndex !== current
+        const previousIndex = current
+        const previousSlide = slides[previousIndex]
+        const nextSlide = slides[index]
+        const moveFocus = previousSlide.contains(document.activeElement)
+        const animate = index !== previousIndex && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+        slides.forEach(slide => {
+          slide.getAnimations().forEach(animation => animation.cancel())
+          slide.hidden = slide !== previousSlide && slide !== nextSlide
+          slide.inert = slide !== nextSlide
+          slide.setAttribute('aria-hidden', String(slide !== nextSlide))
         })
+
+        current = index
+        if (moveFocus) nextSlide.querySelector<HTMLElement>('[data-slide-link]')?.focus({ preventScroll: true })
+
+        if (animate) {
+          const direction = index > previousIndex ? 1 : -1
+          const options: KeyframeAnimationOptions = { duration: 500, easing: 'ease-in-out' }
+          const outgoing = previousSlide.animate(
+            [{ opacity: 1, transform: 'translateX(0)' }, { opacity: 0, transform: `translateX(${-direction * 4}%)` }],
+            options,
+          )
+          nextSlide.animate(
+            [{ opacity: 0, transform: `translateX(${direction * 4}%)` }, { opacity: 1, transform: 'translateX(0)' }],
+            options,
+          )
+          outgoing.onfinish = () => {
+            previousSlide.hidden = true
+          }
+        } else if (previousSlide !== nextSlide) {
+          previousSlide.hidden = true
+        }
+
         if (previous) previous.disabled = current === 0
         if (next) next.disabled = current === slides.length - 1
         const description = slides[current].querySelector('img')?.alt

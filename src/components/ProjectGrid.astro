@@ -17,7 +17,7 @@ const { projects } = Astro.props
   {projects.map(project => {
     const cover = getCaseStudyCover(project)
     return (
-      <li class="relative min-w-0">
+      <li data-scroll-reveal class="relative min-w-0">
         {project.data.isSlideShow ? (
           <CaseStudyDeck caseStudy={project} href={`/projects/${project.id}`} />
         ) : (
