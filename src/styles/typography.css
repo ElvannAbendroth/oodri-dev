@@ -1,6 +1,6 @@
 @layer components {
   .typo-title {
-    @apply font-display font-semibold scroll-m-20 text-6xl leading-21 tracking-tight sm:text-7xl lg:text-8xl;
+    @apply font-display font-semibold scroll-m-20 text-6xl sm:leading-21 tracking-tight sm:text-7xl lg:text-8xl;
   }
 
   .typo-h1 {

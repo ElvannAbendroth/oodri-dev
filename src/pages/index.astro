@@ -23,7 +23,7 @@ const otherProjects = entries.filter(entry => entry.data.category === 'other-pro
 
 <Layout title="Home" description="Audrey Downey is a Helsinki-based designer and full-stack developer.">
   <!-- Hero Section -->
-  <Section.Root className="theme-1 min-h-0 overflow-hidden pt-32 sm:pt-40 md:pt-40" nextTheme="theme-2">
+  <Section.Root className="theme-1 min-h-0 overflow-hidden pt-22 sm:pt-24 md:pt-40" nextTheme="theme-2">
     <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
       <div class="absolute inset-0 bg-linear-to-br from-primary/15 via-background to-background"></div>
       <div class="hero-glow absolute -right-24 top-0 size-96 rounded-full bg-primary/15 blur-3xl"></div>
@@ -33,12 +33,12 @@ const otherProjects = entries.filter(entry => entry.data.category === 'other-pro
       <div
         id="home"
         class="relative mx-auto grid w-full max-w-layout scroll-mt-24 items-center gap-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20">
-        <div class="flex flex-col gap-6 max-w-3xl">
-          <p class="typo-p text-muted-foreground sm:text-2xl font-medium">Hey, I’m Audrey!</p>
+        <div class="flex flex-col gap-4 sm:gap-6 max-w-3xl">
+          <p class="typo-p text-muted-foreground sm:text-2xl font-medium -mb-4 sm:mb-none">Hey, I’m Audrey!</p>
 
           <h1 class="typo-title max-w-3xl">Digital Designer&nbsp; & Developer</h1>
 
-          <div class="flex flex-wrap gap-2">
+          <div class="flex-wrap gap-2 hidden sm:flex">
             {['UI/UX & service design', 'Visual design', 'Front-end development'].map((service, index) => {
               const colors = ['bg-muted/80', 'bg-muted/80', 'bg-muted/80']
               return (
@@ -109,7 +109,11 @@ const otherProjects = entries.filter(entry => entry.data.category === 'other-pro
                 <CaseStudyDeck caseStudy={caseStudy} />
               ) : (
                 <ExpandableMedia label={`${caseStudy.data.title} cover`} liveSite={caseStudy.data.liveSite}>
-                  <ProjectFlip title={caseStudy.data.title} snippet={caseStudy.data.snippet} isFlippable={caseStudy.data.isFlippable} hasExpand>
+                  <ProjectFlip
+                    title={caseStudy.data.title}
+                    snippet={caseStudy.data.snippet}
+                    isFlippable={caseStudy.data.isFlippable}
+                    hasExpand>
                     <a
                       href={`/projects/${caseStudy.id}`}
                       aria-label={`View ${caseStudy.data.title} case study`}
@@ -120,10 +124,11 @@ const otherProjects = entries.filter(entry => entry.data.category === 'other-pro
                         class="h-full w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.02]"
                         loading="lazy"
                       />
-                      <span class:list={[
-                        'absolute bottom-3 inline-flex items-center gap-2 rounded-full bg-card/95 px-4 py-2 text-sm font-semibold text-card-foreground shadow-lg sm:bottom-6',
-                        caseStudy.data.liveSite ? 'left-3 sm:left-6' : 'right-3 sm:right-6',
-                      ]}>
+                      <span
+                        class:list={[
+                          'absolute bottom-3 inline-flex items-center gap-2 rounded-full bg-card/95 px-4 py-2 text-sm font-semibold text-card-foreground shadow-lg sm:bottom-6',
+                          caseStudy.data.liveSite ? 'left-3 sm:left-6' : 'right-3 sm:right-6',
+                        ]}>
                         View case study
                         <Icon name="ArrowUpRight" size={16} aria-hidden="true" />
                       </span>
@@ -183,7 +188,9 @@ const otherProjects = entries.filter(entry => entry.data.category === 'other-pro
     <Section.Content className="px-5 sm:px-8 md:px-8">
       <div id="about" class="mx-auto w-full max-w-layout scroll-mt-24">
         <h2 class="sr-only">A little about me</h2>
-        <ul data-scroll-reveal class="flex flex-wrap items-center justify-center gap-x-4 gap-y-5 font-display sm:gap-x-6 sm:gap-y-7">
+        <ul
+          data-scroll-reveal
+          class="flex flex-wrap items-center justify-center gap-x-4 gap-y-5 font-display sm:gap-x-6 sm:gap-y-7">
           <li class="-rotate-3 rounded-full bg-secondary px-5 py-2 text-3xl text-secondary-foreground sm:text-5xl">
             singing
           </li>
@@ -226,7 +233,9 @@ const otherProjects = entries.filter(entry => entry.data.category === 'other-pro
             aria-hidden="true"
             class="pointer-events-none absolute inset-3 rounded-lg border border-primary-foreground/20"></span>
           <span aria-hidden="true" class="contact-glow pointer-events-none absolute inset-0"></span>
-          <span class="contact-label relative font-display text-[clamp(3.5rem,9vw,9rem)] leading-none">Let's chat!</span>
+          <span class="contact-label relative font-display text-[clamp(3.5rem,9vw,9rem)] leading-none">
+            Let's chat!
+          </span>
           <span class="contact-arrow relative flex size-12 shrink-0 items-center justify-center rounded-full border border-primary-foreground/40 sm:size-16">
             <Icon size={28} name="ArrowUpRight" aria-hidden="true" />
           </span>
