@@ -1,6 +1,6 @@
 ---
 draft: false
-title: I designed the visual identity and website for Trust Me I'm an Engineer
+title: I designed the visual identity and website for an educational tool for tech & marketing teams
 category: case-studies
 layout: slides
 order: 3

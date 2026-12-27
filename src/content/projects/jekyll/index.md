@@ -4,7 +4,7 @@ title: "I redesigned the brand & landing page of Jekyll"
 category: personal-stuff
 layout: slides
 order: 2
-snippet: "A brand & landing Page redesign project for Jekyll's blogging platform."
+snippet: "A brand & landing Page redesign project for a popular Ruby blogging platform"
 ---
 
 ![Jekyll Homepage Redesign](./jekyll-homepage.png)

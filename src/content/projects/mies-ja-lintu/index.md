@@ -1,6 +1,6 @@
 ---
 draft: false
-title: "Mies ja Lintu / Pekka Astala's Dev Portfolio Website"
+title: "I designed & developed a standout developer portfolio using real bird feathers & textures"
 category: other-projects
 layout: editorial
 order: 0

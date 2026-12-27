@@ -1,7 +1,7 @@
 ---
 draft: false
-title: "Opetellaan Suomea"
-category: other-projects
+title: "I created a finnish language practice app focused on language-specific challenges."
+category: personal-stuff
 layout: editorial
 order: 1
 snippet: "A language learning tool for Finnish learners."
