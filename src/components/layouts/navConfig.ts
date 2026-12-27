@@ -20,11 +20,11 @@ export type NavAction = {
 };
 
 export const navItems: NavItem[] = [
-  { label: "Home", href: "/#home" },
+  // { label: "Home", href: "/#home" },
   { label: "Case studies", href: "/#selected-work" },
   { label: "Other projects", href: "/#other-projects" },
   { label: "Personal projects", href: "/#personal-projects" },
-  { label: "About", href: "/#about" },
+  // { label: "About", href: "/#about" },
   { label: "Contact", href: "/contact" },
 
   // {
