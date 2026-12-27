@@ -1,6 +1,6 @@
 ---
 draft: false
-title: I created a matching brand & for a music sample pack product
+title: I created a matching brand & ads for a music sample pack product
 category: other-projects
 layout: slides
 isFlippable: true
