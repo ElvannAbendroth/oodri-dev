@@ -1,8 +1,9 @@
 ---
 draft: false
-title: I designed a donut quiz website for a game jam even in Helsinki
+title: I designed a donut quiz website for a game jam weekend event in Helsinki
+liveSite: https://donut-disturb-ruby.vercel.app/
 category: personal-stuff
 layout: slides
 order: 0
-snippet: I assisted in creating the branding & slide deck for a workshop about neurodivergence
+snippet: ""
 ---

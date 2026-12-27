@@ -1,0 +1,9 @@
+---
+draft: false
+title: I created a matching brand & for a music sample pack product
+category: other-projects
+layout: slides
+liveSite: https://www.elvann.com/lp/campfire-starlight
+order: 0
+snippet: ""
+---
