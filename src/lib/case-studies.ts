@@ -42,19 +42,22 @@ export function getCaseStudyCover(caseStudy: CollectionEntry<'projects'>) {
 }
 
 export function getCaseStudySlides(caseStudy: CollectionEntry<'projects'>) {
-  if (caseStudy.data.layout !== 'slides') {
-    throw new Error(`Case study "${caseStudy.data.title}" does not have a slide deck`)
-  }
-
   const slides = getProjectImages(caseStudy)
     .sort((a, b) => slideOrder.compare(a.filename, b.filename) || (a.filename < b.filename ? -1 : a.filename > b.filename ? 1 : 0))
 
   if (slides.length === 0) {
-    throw new Error(`Case study "${caseStudy.data.title}" must have at least one slide image in its folder`)
+    throw new Error(`Project "${caseStudy.data.title}" must have at least one slide image in its folder`)
+  }
+
+  if (caseStudy.data.layout === 'editorial') {
+    const cover = getCaseStudyCover(caseStudy).src
+    const coverIndex = slides.findIndex(slide => slide.image.src === cover.src)
+    if (coverIndex === -1) throw new Error(`Project "${caseStudy.data.title}" is missing its cover image`)
+    slides.unshift(...slides.splice(coverIndex, 1))
   }
 
   return slides.map((slide, index) => ({
     ...slide,
-    alt: `${caseStudy.data.title} case study, slide ${index + 1}`,
+    alt: `${caseStudy.data.title}, slide ${index + 1}`,
   }))
 }

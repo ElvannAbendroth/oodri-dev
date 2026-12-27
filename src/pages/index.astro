@@ -105,7 +105,9 @@ const otherProjects = entries.filter(entry => entry.data.category === 'other-pro
         <div class="mt-10 grid gap-12 sm:gap-16">
           {caseStudies.map(caseStudy => (
             <article>
-              {caseStudy.data.layout === 'editorial' ? (
+              {caseStudy.data.isSlideShow ? (
+                <CaseStudyDeck caseStudy={caseStudy} />
+              ) : (
                 <ExpandableMedia label={`${caseStudy.data.title} cover`} liveSite={caseStudy.data.liveSite}>
                   <ProjectFlip title={caseStudy.data.title} snippet={caseStudy.data.snippet} isFlippable={caseStudy.data.isFlippable} hasExpand>
                     <a
@@ -128,8 +130,6 @@ const otherProjects = entries.filter(entry => entry.data.category === 'other-pro
                     </a>
                   </ProjectFlip>
                 </ExpandableMedia>
-              ) : (
-                <CaseStudyDeck caseStudy={caseStudy} />
               )}
               <div class="mt-4 flex flex-wrap items-start justify-between gap-3">
                 <h3 class="typo-h3 text-foreground/80">{caseStudy.data.title}</h3>

@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content'
 import { Image } from 'astro:assets'
 import Layout from '@/components/layouts/Layout.astro'
+import CaseStudyDeck from '@/components/CaseStudyDeck.astro'
 import ExpandableMedia from '@/components/ExpandableMedia.astro'
 import ProjectFlip from '@/components/ProjectFlip.astro'
 import { buttonVariants } from '@/ui/button'
@@ -59,24 +60,28 @@ const categoryLabels = {
           const cover = getCaseStudyCover(entry)
           return (
           <li>
-            <ExpandableMedia label={`${entry.data.title} cover`} liveSite={entry.data.liveSite}>
-              <ProjectFlip title={entry.data.title} snippet={entry.data.snippet} isFlippable={entry.data.isFlippable} hasExpand>
-                <a href={`/projects/${entry.id}`} aria-label={`View ${entry.data.title}`}>
-                  <Image
-                    transition:name={`image-${entry.data.title}`}
-                    src={cover.src}
-                    alt={cover.alt}
-                    sizes="(max-width: 800px) 100vw, 800px"
-                    loading={index <= 2 ? 'eager' : 'lazy'}
-                    decoding={index <= 2 ? 'sync' : 'async'}
-                    class="w-full rounded-md border hover:shadow-lg transition-all duration-500 aspect-video object-cover"
-                    height={1080}
-                    width={1920}
-                    quality={40}
-                  />
-                </a>
-              </ProjectFlip>
-            </ExpandableMedia>
+            {entry.data.isSlideShow ? (
+              <CaseStudyDeck caseStudy={entry} href={`/projects/${entry.id}`} />
+            ) : (
+              <ExpandableMedia label={`${entry.data.title} cover`} liveSite={entry.data.liveSite}>
+                <ProjectFlip title={entry.data.title} snippet={entry.data.snippet} isFlippable={entry.data.isFlippable} hasExpand>
+                  <a href={`/projects/${entry.id}`} aria-label={`View ${entry.data.title}`}>
+                    <Image
+                      transition:name={`image-${entry.data.title}`}
+                      src={cover.src}
+                      alt={cover.alt}
+                      sizes="(max-width: 800px) 100vw, 800px"
+                      loading={index <= 2 ? 'eager' : 'lazy'}
+                      decoding={index <= 2 ? 'sync' : 'async'}
+                      class="w-full rounded-md border hover:shadow-lg transition-all duration-500 aspect-video object-cover"
+                      height={1080}
+                      width={1920}
+                      quality={40}
+                    />
+                  </a>
+                </ProjectFlip>
+              </ExpandableMedia>
+            )}
             <a href={`/projects/${entry.id}`}>
               <span transition:name={entry.data.title + entry.data.category} class="text-blue-400 uppercase tracking-wider text-xs font-medium">
                 {categoryLabels[entry.data.category]}

@@ -8,13 +8,14 @@ import Icon from '@/ui/icon'
 
 interface Props {
   caseStudy: CollectionEntry<'projects'>
+  href?: string
 }
 
-const { caseStudy } = Astro.props
+const { caseStudy, href } = Astro.props
 const slides = getCaseStudySlides(caseStudy)
 ---
 
-<case-study-deck class="relative block" role="region" aria-label={`${caseStudy.data.title} case study slides`}>
+<case-study-deck class="relative block" role="region" aria-label={`${caseStudy.data.title} project slides`}>
   <ExpandableMedia label={`${caseStudy.data.title} slides`} liveSite={caseStudy.data.liveSite}>
     <ProjectFlip title={caseStudy.data.title} snippet={caseStudy.data.snippet} isFlippable={caseStudy.data.isFlippable} hasExpand>
       <div class="grid gap-4">
@@ -26,6 +27,13 @@ const slides = getCaseStudySlides(caseStudy)
               class="h-full w-full object-contain"
               loading={index === 0 ? 'eager' : 'lazy'}
             />
+            {href && (
+              <a
+                href={href}
+                data-slide-link
+                aria-label={`View ${caseStudy.data.title}`}
+                class="absolute inset-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"></a>
+            )}
           </div>
         ))}
       </div>
@@ -94,7 +102,7 @@ const slides = getCaseStudySlides(caseStudy)
 
       showSlide(0)
       dialog.addEventListener('keydown', event => {
-        if (event.target instanceof Element && event.target.closest('a')) return
+        if (event.target instanceof Element && event.target.closest('a:not([data-slide-link])')) return
         if (flip?.dataset.flipped === 'true') return
         if (event.key === 'ArrowLeft' && current > 0) {
           event.preventDefault()

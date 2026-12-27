@@ -3,6 +3,7 @@ draft: false
 title: I designed the visual identity and website for an educational tool for tech & marketing teams
 category: case-studies
 layout: slides
+isSlideShow: true
 isFlippable: false
 order: 3
 snippet: ""

@@ -4,10 +4,11 @@ title: "I designed & developed a standout developer portfolio using real bird fe
 category: other-projects
 layout: editorial
 isFlippable: true
+liveSite: https://miesjalintu.fi/
 order: 0
 snippet: "I designed & coded the portfolio website for a developer's brand (Man & Bird) who wished to differentiate himself by with a bit of humour by including his pet bird as a team mate.  The feathers in the designs used real feathers and scanned paper textures."
 ---
-
+<!-- 
 ## About this Project
 
 **Role:** Web developer and UI/UX designer  
@@ -38,4 +39,4 @@ As I'm writing this (March 9th 2024) the website is not yet finished.  Here are 
 - [ ] Animations/Interactions
 - [ ] Robot.txt & Sitemap
 - [ ] Finishing up modals
-- [ ] Content writing
+- [ ] Content writing -->

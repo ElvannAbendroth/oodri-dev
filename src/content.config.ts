@@ -29,6 +29,7 @@ const projectsCollection = defineCollection({
     category: z.enum(["case-studies", "personal-stuff", "other-projects"]),
     layout: z.enum(["editorial", "slides"]),
     isFlippable: z.boolean().default(false),
+    isSlideShow: z.boolean().default(false),
     liveSite: z.string().url().regex(/^https?:\/\//i, "Live site must use HTTP or HTTPS").optional(),
     order: z.number().int(),
     snippet: z.string().default(""),

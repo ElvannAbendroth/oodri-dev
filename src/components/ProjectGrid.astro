@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets'
 import type { CollectionEntry } from 'astro:content'
+import CaseStudyDeck from '@/components/CaseStudyDeck.astro'
 import ExpandableMedia from '@/components/ExpandableMedia.astro'
 import ProjectFlip from '@/components/ProjectFlip.astro'
 import { getCaseStudyCover } from '@/lib/case-studies'
@@ -17,22 +18,26 @@ const { projects } = Astro.props
     const cover = getCaseStudyCover(project)
     return (
       <li class="relative min-w-0">
-        <ExpandableMedia label={`${project.data.title} cover`} liveSite={project.data.liveSite}>
-          <ProjectFlip title={project.data.title} snippet={project.data.snippet} isFlippable={project.data.isFlippable} hasExpand>
-            <a
-              href={`/projects/${project.id}`}
-              aria-label={`View ${project.data.title}`}
-              class="group block aspect-video overflow-hidden rounded-3xl bg-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
-              <Image
-                src={cover.src}
-                alt={cover.alt}
-                class="h-full w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.02]"
-                sizes="(max-width: 639px) 90vw, (max-width: 1408px) 45vw, 680px"
-                loading="lazy"
-              />
-            </a>
-          </ProjectFlip>
-        </ExpandableMedia>
+        {project.data.isSlideShow ? (
+          <CaseStudyDeck caseStudy={project} href={`/projects/${project.id}`} />
+        ) : (
+          <ExpandableMedia label={`${project.data.title} cover`} liveSite={project.data.liveSite}>
+            <ProjectFlip title={project.data.title} snippet={project.data.snippet} isFlippable={project.data.isFlippable} hasExpand>
+              <a
+                href={`/projects/${project.id}`}
+                aria-label={`View ${project.data.title}`}
+                class="group block aspect-video overflow-hidden rounded-3xl bg-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
+                <Image
+                  src={cover.src}
+                  alt={cover.alt}
+                  class="h-full w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.02]"
+                  sizes="(max-width: 639px) 90vw, (max-width: 1408px) 45vw, 680px"
+                  loading="lazy"
+                />
+              </a>
+            </ProjectFlip>
+          </ExpandableMedia>
+        )}
         <h3 class="typo-h3 mt-4 text-foreground/80">
           <a href={`/projects/${project.id}`} class="transition-colors hover:text-accent">
             {project.data.title}

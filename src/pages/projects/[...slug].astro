@@ -40,8 +40,10 @@ const backLink = backLinks[caseStudy.data.category]
           {backLink.label}
         </a>
         <h1 class="typo-h2 mt-8">{caseStudy.data.title}</h1>
-        {caseStudy.data.layout === 'editorial' ? (
-          <article class="mt-8">
+        <article class="mt-8">
+          {caseStudy.data.isSlideShow ? (
+            <CaseStudyDeck caseStudy={caseStudy} />
+          ) : (
             <ExpandableMedia label={`${caseStudy.data.title} cover`} liveSite={caseStudy.data.liveSite}>
               <Image
                 src={getCaseStudyCover(caseStudy).src}
@@ -50,21 +52,13 @@ const backLink = backLinks[caseStudy.data.category]
                 loading="eager"
               />
             </ExpandableMedia>
-
+          )}
+          {caseStudy.body?.trim() && (
             <div class="prose prose-lg mx-auto mt-12 max-w-content">
               <Content />
             </div>
-          </article>
-        ) : (
-          <div class="mt-8">
-            <CaseStudyDeck caseStudy={caseStudy} />
-            {caseStudy.body?.trim() && (
-              <div class="prose prose-lg mx-auto mt-12 max-w-content">
-                <Content />
-              </div>
-            )}
-          </div>
-        )}
+          )}
+        </article>
       </div>
     </Section.Content>
   </Section.Root>
