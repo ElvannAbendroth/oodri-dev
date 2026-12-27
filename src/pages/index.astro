@@ -32,11 +32,11 @@ const otherProjects = entries.filter(entry => entry.data.category === 'other-pro
     <Section.Content className="relative px-5 sm:px-8 md:px-8">
       <div
         id="home"
-        class="relative mx-auto grid w-full max-w-layout scroll-mt-24 items-center gap-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20">
-        <div class="flex flex-col gap-4 sm:gap-6 max-w-3xl">
-          <p class="typo-p text-muted-foreground sm:text-2xl font-medium -mb-4 sm:mb-none">Hey, I’m Audrey!</p>
+        class="relative mx-auto grid w-full max-w-md scroll-mt-24 items-center gap-14 sm:max-w-layout lg:grid-cols-[1.15fr_0.85fr] lg:gap-20">
+        <div class="relative z-10 col-start-1 row-start-1 flex max-w-3xl flex-col self-end gap-4 px-5 pb-20 sm:col-auto sm:row-auto sm:self-auto sm:gap-6 sm:p-0">
+          <p class="typo-p text-white sm:text-muted-foreground sm:text-2xl font-medium -mb-4 sm:mb-none">Hey, I’m Audrey!</p>
 
-          <h1 class="typo-title max-w-3xl">Digital Designer&nbsp; & Developer</h1>
+          <h1 class="typo-title max-w-3xl text-white max-sm:text-[clamp(2.5rem,10vw,3.75rem)] max-sm:leading-[0.95] sm:text-foreground">Digital Designer&nbsp; & Developer</h1>
 
           <div class="flex-wrap gap-2 hidden sm:flex">
             {['UI/UX & service design', 'Visual design', 'Front-end development'].map((service, index) => {
@@ -58,7 +58,7 @@ const otherProjects = entries.filter(entry => entry.data.category === 'other-pro
         </div>
 
         <!-- Oodri Hero Image -->
-        <div class="hero-portrait relative mx-auto w-full max-w-md">
+        <div class="hero-portrait relative col-start-1 row-start-1 mx-auto w-full max-w-md sm:col-auto sm:row-auto">
           <div
             aria-hidden="true"
             class="absolute -inset-4 rotate-3 rounded-t-full rounded-b-2 border border-accent/40 bg-primary/10"></div>
@@ -74,6 +74,7 @@ const otherProjects = entries.filter(entry => entry.data.category === 'other-pro
               sizes="(max-width: 1024px) 90vw, 400px"
               loading="eager"
             />
+            <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-linear-to-t from-[#11111b]/95 via-[#11111b]/55 to-transparent sm:hidden"></div>
           </div>
           <div class="absolute -bottom-6 -left-5 -rotate-3 rounded-2xl border border-accent/40 bg-card/90 px-5 py-4 shadow-xl shadow-black/30 backdrop-blur-xl sm:-left-12 flex items-center gap-2">
             <Icon name="MapPin" size={17} className="text-accent" />
