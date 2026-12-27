@@ -4,6 +4,7 @@ import { getCollection } from 'astro:content'
 import Layout from '@/components/layouts/Layout.astro'
 import Section from '@/components/layouts/Section'
 import CaseStudyDeck from '@/components/CaseStudyDeck.astro'
+import ProjectInfo from '@/components/ProjectInfo.astro'
 import Icon from '@/components/ui/icon'
 import profileImage from '@/assets/photos/oodri-attitude.jpg'
 import { buttonVariants } from '@/ui/button'
@@ -11,6 +12,9 @@ import { cn } from '@/lib/utils'
 
 const caseStudies = (await getCollection('caseStudies', ({ data }) => !data.draft)).sort(
   (a, b) => a.data.order - b.data.order || a.data.title.localeCompare(b.data.title),
+)
+const projects = (await getCollection('portfolio', ({ data }) => !data.draft && data.publishDate < new Date())).sort(
+  (a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf(),
 )
 ---
 
@@ -133,9 +137,47 @@ const caseStudies = (await getCollection('caseStudies', ({ data }) => !data.draf
     </Section.Content>
   </Section.Root>
 
-  <!-- Word Cloud -->
+  <!-- Personal Projects -->
 
   <Section.Root className="theme-1 min-h-0" nextTheme="theme-2">
+    <Section.Content className="px-5 sm:px-8 md:px-8">
+      <div id="personal-projects" class="mx-auto w-full max-w-layout scroll-mt-20">
+        <header class="flex items-center gap-4">
+          <p class="typo-h3 mt-2 text-foreground/60 font-mono">02/</p>
+          <h2 class="typo-h2">Personal projects</h2>
+        </header>
+
+        <ul class="mt-10 grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2">
+          {projects.map(project => (
+            <li class="relative min-w-0">
+              <a
+                href={`/projects/${project.id}`}
+                aria-label={`View ${project.data.title}`}
+                class="group block aspect-video overflow-hidden rounded-3xl bg-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
+                <Image
+                  src={project.data.image.src}
+                  alt={project.data.image.alt}
+                  class="h-full w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.02]"
+                  sizes="(max-width: 639px) 90vw, (max-width: 1408px) 45vw, 680px"
+                  loading="lazy"
+                />
+              </a>
+              <ProjectInfo title={project.data.title} description={project.data.snippet} />
+              <h3 class="typo-h3 mt-4 text-foreground/80">
+                <a href={`/projects/${project.id}`} class="transition-colors hover:text-accent">
+                  {project.data.title}
+                </a>
+              </h3>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </Section.Content>
+  </Section.Root>
+
+  <!-- Word Cloud -->
+
+  <Section.Root className="theme-2 min-h-0" nextTheme="theme-1">
     <Section.Content className="px-5 sm:px-8 md:px-8">
       <div id="about" class="mx-auto w-full max-w-layout scroll-mt-24">
         <h2 class="sr-only">A little about me</h2>
@@ -165,7 +207,7 @@ const caseStudies = (await getCollection('caseStudies', ({ data }) => !data.draf
   </Section.Root>
 
   <!-- Contact Section -->
-  <Section.Root className="theme-2 min-h-0" hasSeparator={true} nextTheme="theme-3">
+  <Section.Root className="theme-1 min-h-0" hasSeparator={true} nextTheme="theme-3">
     <Section.Content className="px-5 sm:px-8 md:px-8">
       <div id="contact" class="mx-auto w-full max-w-layout scroll-mt-24">
         <h2 class="mb-6 text-sm font-semibold uppercase tracking-[0.2em] text-muted-foreground">

@@ -21,6 +21,7 @@ export default defineConfig({
   redirects: {
     '/portfolio': '/projects',
     '/portfolio/[slug]': '/projects/[slug]',
+    '/projects/trustme': { status: 301, destination: '/case-studies/trust-me-im-an-engineer' },
     '/pdf/trustme':
       'https://www.dropbox.com/scl/fi/z8wscrl90s15g6bief0b6/Trust-Me-I-m-an-Engineer-Branding.pdf?rlkey=7o6fbaq9zt81wkobwxb4tcryo&dl=0',
   },

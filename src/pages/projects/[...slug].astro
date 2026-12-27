@@ -24,17 +24,17 @@ const { Content } = await render(entry);
   title={entry.data.title}
   openGraphImage={entry.data.image.src}
   description={entry.data.snippet}>
-  <div class="max-w-screen-lg mx-auto px-6 sm:px-10">
-    <div class="mx-auto max-w-3xl mt-14">
+  <div class="max-w-screen-lg mx-auto px-6 pt-32 sm:px-10 sm:pt-40">
+    <div class="mx-auto max-w-3xl">
       <a
         href="/projects"
-        class="flex gap-2 items-center text-gray-500 hover:text-gray-600 tracking-wider text-sm mb-10 transition-all">
+        class="flex gap-2 items-center text-muted-foreground hover:text-accent tracking-wider text-sm mb-10 transition-all">
         <span aria-hidden="true">←</span>
         <span class="">back to projects</span>
       </a>
       <p
         transition:name={entry.data.title + entry.data.category}
-        class="text-blue-400 text-sm font-semibold uppercase tracking-wider mb-2">
+        class="text-accent2 text-sm font-semibold uppercase tracking-wider mb-2">
         {entry.data.category}
       </p>
 
@@ -51,7 +51,7 @@ const { Content } = await render(entry);
           entry.data.stack.map((tag, i) => {
             const isLast = i === entry.data.stack.length - 1;
             return (
-              <span class="text-sm text-gray-500">
+              <span class="text-sm text-muted-foreground">
                 {isLast ? tag : `${tag},`}
               </span>
             );
@@ -70,7 +70,7 @@ const { Content } = await render(entry);
       />
 
       <div
-        class="my-8 rounded-md px-6 py-8 w-full border border-gray-200 flex flex-col gap-4">
+        class="my-8 rounded-md px-6 py-8 w-full border border-border flex flex-col gap-4">
         <p class="font-bold text-lg">About this project</p>
 
         <p transition:name={entry.data.snippet} class="text-sm">
@@ -97,7 +97,7 @@ const { Content } = await render(entry);
                 href={entry.data.links.demo}
                 target="_blank"
                 rel="noopener noreferrer"
-                class={buttonVariants({ variant: "outline" })}>
+                class={buttonVariants({ variant: "secondary" })}>
                 Live Site
               </a>
             )
@@ -109,7 +109,7 @@ const { Content } = await render(entry);
                 transition:name={`behance-${entry.data.links.behance}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                class={buttonVariants({ variant: "outline" })}>
+                class={buttonVariants({ variant: "secondary" })}>
                 Behance Project
               </a>
             )
@@ -125,7 +125,7 @@ const { Content } = await render(entry);
       <div class="flex text-center mt-8">
         <a
           href="/projects"
-          class="bg-gray-100 px-5 py-3 rounded-md hover:bg-gray-200 transition"
+          class="bg-secondary text-secondary-foreground px-5 py-3 rounded-md hover:bg-secondary/80 transition"
           >← Back to Portfolio</a
         >
       </div>

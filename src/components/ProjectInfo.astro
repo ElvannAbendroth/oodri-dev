@@ -1,0 +1,71 @@
+---
+import Icon from '@/ui/icon'
+
+interface Props {
+  title: string
+  description: string
+}
+
+const { title, description } = Astro.props
+---
+
+<project-info class="absolute right-3 top-3 z-10 sm:right-4 sm:top-4">
+  <details>
+    <summary
+      aria-label={`Information about ${title}`}
+      class="flex size-11 cursor-pointer list-none items-center justify-center rounded-full border border-border bg-card/95 text-card-foreground shadow-lg transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring [&::-webkit-details-marker]:hidden">
+      <Icon name="Info" size={20} aria-hidden="true" />
+    </summary>
+    <div class="absolute right-0 top-[calc(100%+0.5rem)] max-h-64 w-72 max-w-[calc(100vw-3.5rem)] overflow-y-auto rounded-xl border border-border bg-popover p-5 text-popover-foreground shadow-xl">
+      <p class="font-semibold">{title}</p>
+      <p class="mt-2 text-sm leading-relaxed text-muted-foreground">{description}</p>
+    </div>
+  </details>
+</project-info>
+
+<script>
+  class ProjectInfo extends HTMLElement {
+    connectedCallback() {
+      if (this.dataset.initialized) return
+
+      const details = this.querySelector('details')
+      const summary = this.querySelector('summary')
+      if (!details || !summary) throw new Error('Project information is missing its disclosure control')
+
+      this.dataset.initialized = 'true'
+      let hovered = false
+      let pinned = details.open
+      const update = () => {
+        details.open = hovered || pinned
+      }
+
+      this.addEventListener('pointerenter', event => {
+        if (event.pointerType === 'touch') return
+        hovered = true
+        update()
+      })
+      this.addEventListener('pointerleave', event => {
+        if (event.pointerType === 'touch') return
+        hovered = false
+        update()
+      })
+      summary.addEventListener('click', event => {
+        event.preventDefault()
+        pinned = !pinned
+        update()
+      })
+      this.addEventListener('keydown', event => {
+        if (event.key !== 'Escape' || !details.open) return
+        pinned = false
+        hovered = false
+        update()
+        summary.focus()
+        event.stopPropagation()
+      })
+    }
+  }
+
+  if (!customElements.get('project-info')) {
+    customElements.define('project-info', ProjectInfo)
+  }
+</script>

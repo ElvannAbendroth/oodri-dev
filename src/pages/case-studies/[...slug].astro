@@ -46,6 +46,11 @@ const { Content } = await render(caseStudy)
         ) : (
           <div class="mt-8">
             <CaseStudyDeck caseStudy={caseStudy} />
+            {caseStudy.body?.trim() && (
+              <div class="prose prose-lg mx-auto mt-12 max-w-content">
+                <Content />
+              </div>
+            )}
           </div>
         )}
       </div>
