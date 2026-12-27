@@ -8,7 +8,7 @@ Live Site: https://www.oodri.dev/
 
 ## Projects
 
-The `projects` content collection loads Markdown entries from `src/content/projects`. Set `category` to `case-studies`, `personal-stuff`, or `other-projects` to choose their homepage section. Each entry also needs a `title` and a short `snippet` for its description.
+Collection schemas are defined in `src/content.config.ts`. The `projects` content collection loads Markdown entries from `src/content/projects`. Set `category` to `case-studies`, `personal-stuff`, or `other-projects` to choose their homepage section. Each entry also needs a `title` and a short `snippet` for its description.
 
 Lower `order` values appear first within each category. Drafts and entries with a future `publishDate` are hidden.
 

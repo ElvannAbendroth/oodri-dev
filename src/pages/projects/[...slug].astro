@@ -47,20 +47,7 @@ const backLink = backLinks[caseStudy.data.category]
               class="aspect-video w-full rounded-3xl object-cover"
               loading="eager"
             />
-            {(caseStudy.data.projectType || caseStudy.data.stack.length > 0 || caseStudy.data.role || caseStudy.data.timeline || caseStudy.data.links.demo || caseStudy.data.links.github || caseStudy.data.links.behance) && (
-              <div class="mx-auto mt-8 flex max-w-content flex-col gap-4 rounded-xl border border-border p-6">
-                {caseStudy.data.projectType && <p class="text-sm font-semibold uppercase tracking-wider text-accent2">{caseStudy.data.projectType}</p>}
-                <p>{caseStudy.data.snippet}</p>
-                {caseStudy.data.stack.length > 0 && <p class="text-sm text-muted-foreground">{caseStudy.data.stack.join(', ')}</p>}
-                {caseStudy.data.role && <p class="text-sm"><strong>Role:</strong> {caseStudy.data.role}</p>}
-                {caseStudy.data.timeline && <p class="text-sm"><strong>Timeline:</strong> {caseStudy.data.timeline}</p>}
-                <div class="flex flex-wrap gap-3">
-                  {caseStudy.data.links.github && <a href={caseStudy.data.links.github} target="_blank" rel="noopener noreferrer" class={buttonVariants({ variant: 'primary' })}>GitHub Repo</a>}
-                  {caseStudy.data.links.demo && <a href={caseStudy.data.links.demo} target="_blank" rel="noopener noreferrer" class={buttonVariants({ variant: 'secondary' })}>Live Site</a>}
-                  {caseStudy.data.links.behance && <a href={caseStudy.data.links.behance} target="_blank" rel="noopener noreferrer" class={buttonVariants({ variant: 'secondary' })}>Behance Project</a>}
-                </div>
-              </div>
-            )}
+
             <div class="prose prose-lg mx-auto mt-12 max-w-content">
               <Content />
             </div>

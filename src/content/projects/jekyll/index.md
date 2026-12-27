@@ -1,24 +1,10 @@
 ---
 draft: false
-title: "Brand & Landing Page Redesign for Jekyll Blog"
-category: other-projects
+title: "I redesigned the brand & landing page of Jekyll"
+category: personal-stuff
 layout: editorial
 order: 2
 snippet: "A brand & landing Page redesign project for Jekyll's blogging platform."
-cover: {
-    src: "./jekyll-cover.png",
-    alt: "Jekyll Blog"
-}
-publishDate: "2023-08-03 15:39"
-projectType: "UI/UX Design"
-tags: []
-stack: [Figma]
-links: {
-    behance: 'https://www.behance.net/gallery/174220599/Jekylls-Homepage-Redesign',
-}
-featured: true
-role: 'UI/UX Designer'
-timeline: "August 2023"
 ---
 
 ![Jekyll Homepage Redesign](./jekyll-homepage.png)
