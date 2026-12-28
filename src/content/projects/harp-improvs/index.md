@@ -6,5 +6,5 @@ layout: slides
 isSlideShow: true
 isFlippable: true
 order: 2
-snippet: "I created this mini brand guide for Jekyll blogs (open-source) because I personally love a gothic aesthetic paired with modern design.  Jekyll's website was cluttered and difficult to navigate, and I felt there was so much untapped potential that the brand didn't express via its visual identity."
+snippet: "I needed custom illustrations and designs for my harp improvisation albums.  I took pictures of my 2 harps and use photo-manipulation techniques using pictures from Unsplash to create these beautiful fantasy-like environments.  I then created the cover designs from these pieces."
 ---
