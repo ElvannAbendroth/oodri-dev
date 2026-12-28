@@ -8,6 +8,7 @@ import ExpandableMedia from '@/components/ExpandableMedia.astro'
 import ProjectFlip from '@/components/ProjectFlip.astro'
 import ProjectGrid from '@/components/ProjectGrid.astro'
 import Icon from '@/components/ui/icon'
+import heroBackground from '@/assets/hero-background.png'
 import profileImage from '@/assets/photos/oodri-attitude.jpg'
 import { buttonVariants } from '@/ui/button'
 import { getCaseStudyCover, isPublishedCaseStudy } from '@/lib/case-studies'
@@ -24,8 +25,14 @@ const otherProjects = entries.filter(entry => entry.data.category === 'other-pro
 <Layout title="Home" description="Audrey Downey is a Helsinki-based designer and full-stack developer.">
   <!-- Hero Section -->
   <Section.Root className="theme-1 min-h-0 overflow-hidden pt-22 sm:pt-24 md:pt-40" nextTheme="theme-2">
-    <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
-      <div class="absolute inset-0 bg-linear-to-br from-primary/15 via-background to-background"></div>
+    <div aria-hidden="true" data-hero-background class="pointer-events-none absolute inset-0 overflow-hidden">
+      <Image
+        src={heroBackground}
+        alt=""
+        class="absolute -top-[8%] -left-[3%] h-[116%] w-[106%] object-cover opacity-35 motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out"
+        loading="eager"
+      />
+      <div class="absolute inset-0 bg-linear-to-br from-background/55 via-background/50 to-background"></div>
       <div class="hero-glow absolute -right-24 top-0 size-96 rounded-full bg-primary/15 blur-3xl"></div>
     </div>
 
@@ -34,12 +41,16 @@ const otherProjects = entries.filter(entry => entry.data.category === 'other-pro
         id="home"
         class="relative mx-auto grid w-full max-w-md scroll-mt-24 items-center gap-14 sm:max-w-layout lg:grid-cols-[1.15fr_0.85fr] lg:gap-20">
         <div class="relative z-10 col-start-1 row-start-1 flex max-w-3xl flex-col self-end gap-4 px-5 pb-20 sm:col-auto sm:row-auto sm:self-auto sm:gap-6 sm:p-0">
-          <p class="typo-p text-white sm:text-muted-foreground sm:text-2xl font-medium -mb-4 sm:mb-none">Hey, I’m Audrey!</p>
+          <p class="typo-p text-white sm:text-muted-foreground sm:text-2xl font-medium -mb-4 sm:mb-none">
+            Hey, I’m Audrey!
+          </p>
 
-          <h1 class="typo-title max-w-3xl text-white max-sm:text-[clamp(2.5rem,10vw,3.75rem)] max-sm:leading-[0.95] sm:text-foreground">Digital Designer&nbsp; & Developer</h1>
+          <h1 class="typo-title max-w-3xl text-white max-sm:text-[clamp(2.5rem,10vw,3.75rem)] max-sm:leading-[0.95] sm:text-foreground">
+            Digital Designer&nbsp; & Developer
+          </h1>
 
           <div class="flex-wrap gap-2 hidden sm:flex">
-            {['UI/UX & service design', 'Visual design', 'Front-end development'].map((service, index) => {
+            {['Web Design', 'Visual Identity', 'Full-stack Dev', 'e-Commerce'].map((service, index) => {
               const colors = ['bg-muted/80', 'bg-muted/80', 'bg-muted/80']
               return (
                 <span class:list={['rounded-full px-4 py-2 text-sm font-medium text-foreground', colors[index]]}>
@@ -74,7 +85,9 @@ const otherProjects = entries.filter(entry => entry.data.category === 'other-pro
               sizes="(max-width: 1024px) 90vw, 400px"
               loading="eager"
             />
-            <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-linear-to-t from-[#11111b]/95 via-[#11111b]/55 to-transparent sm:hidden"></div>
+            <div
+              aria-hidden="true"
+              class="pointer-events-none absolute inset-0 bg-linear-to-t from-[#11111b]/95 via-[#11111b]/55 to-transparent sm:hidden"></div>
           </div>
           <div class="absolute -bottom-6 -left-5 -rotate-3 rounded-2xl border border-accent/40 bg-card/90 px-5 py-4 shadow-xl shadow-black/30 backdrop-blur-xl sm:-left-12 flex items-center gap-2">
             <Icon name="MapPin" size={17} className="text-accent" />
@@ -305,6 +318,71 @@ const otherProjects = entries.filter(entry => entry.data.category === 'other-pro
 <script>
   let observer: IntersectionObserver | undefined
 
+  function initHeroBackground() {
+    const background = document.querySelector<HTMLElement>('[data-hero-background]')
+    const image = background?.querySelector<HTMLImageElement>('img')
+    const hero = background?.parentElement
+    if (!background || !image || !hero) return
+
+    const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const controller = new AbortController()
+    let animationFrame = 0
+    let pointerX = 0
+    let pointerY = 0
+
+    const updateBackground = () => {
+      animationFrame = 0
+      if (motionPreference.matches) {
+        image.style.removeProperty('transform')
+        return
+      }
+
+      const bounds = background.getBoundingClientRect()
+      const progress = Math.min(Math.max(-bounds.top / bounds.height, 0), 1)
+      const offset = Math.min(Math.max(-bounds.top * 0.12, 0), bounds.height * 0.06)
+      const moveX = -pointerX * Math.min(bounds.width * 0.03, 24)
+      const moveY = -pointerY * Math.min(bounds.height * 0.03, 16)
+      image.style.transform = `translate3d(${moveX}px, ${offset + moveY}px, 0) scale(${1 + progress * 0.08})`
+    }
+
+    const scheduleUpdate = () => {
+      if (!animationFrame) animationFrame = window.requestAnimationFrame(updateBackground)
+    }
+
+    window.addEventListener('scroll', scheduleUpdate, { passive: true, signal: controller.signal })
+    window.addEventListener('resize', scheduleUpdate, { passive: true, signal: controller.signal })
+    hero.addEventListener(
+      'pointermove',
+      event => {
+        if (event.pointerType !== 'mouse' || motionPreference.matches) return
+        const bounds = hero.getBoundingClientRect()
+        pointerX = (event.clientX - bounds.left) / bounds.width - 0.5
+        pointerY = (event.clientY - bounds.top) / bounds.height - 0.5
+        scheduleUpdate()
+      },
+      { passive: true, signal: controller.signal },
+    )
+    hero.addEventListener(
+      'pointerleave',
+      () => {
+        pointerX = 0
+        pointerY = 0
+        scheduleUpdate()
+      },
+      { signal: controller.signal },
+    )
+    motionPreference.addEventListener('change', scheduleUpdate, { signal: controller.signal })
+    document.addEventListener(
+      'astro:before-swap',
+      () => {
+        controller.abort()
+        if (animationFrame) window.cancelAnimationFrame(animationFrame)
+      },
+      { once: true, signal: controller.signal },
+    )
+    scheduleUpdate()
+  }
+
   function initScrollReveals() {
     observer?.disconnect()
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return
@@ -348,6 +426,7 @@ const otherProjects = entries.filter(entry => entry.data.category === 'other-pro
   }
 
   document.addEventListener('astro:page-load', () => {
+    initHeroBackground()
     initScrollReveals()
     initContactInteraction()
   })
