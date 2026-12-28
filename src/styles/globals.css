@@ -34,6 +34,76 @@
 .prose img:hover {
   filter: brightness(1.05);
 }
+/* custom cursors */
+
+@media (hover: hover) and (pointer: fine) and (forced-colors: none) {
+  html {
+    cursor:
+      url("/cursors/celestial-arrow.svg") 3 2,
+      auto;
+  }
+
+  :is(
+      a[href],
+      button,
+      summary,
+      select,
+      input[type="button"],
+      input[type="submit"],
+      input[type="reset"],
+      input[type="checkbox"],
+      input[type="radio"],
+      label[for],
+      [role="button"],
+      [role="link"],
+      [role="tab"],
+      [role="menuitem"],
+      .cursor-pointer
+    ):not(:disabled):not([aria-disabled="true"]) {
+    cursor:
+      url("/cursors/magic-wand.svg") 11 11,
+      pointer;
+  }
+
+  :is(
+    p,
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    blockquote,
+    pre,
+    code,
+    li,
+    dt,
+    dd,
+    figcaption,
+    td,
+    th
+  ):not(:is(a, button, [role="button"], [role="link"]) *),
+  textarea,
+  input:not([type]),
+  input:is(
+    [type="text"],
+    [type="email"],
+    [type="password"],
+    [type="search"],
+    [type="tel"],
+    [type="url"],
+    [type="number"]
+  ),
+  [contenteditable="true"],
+  [contenteditable="plaintext-only"],
+  .cursor-text {
+    cursor:
+      url("/cursors/celestial-text.svg") 16 20,
+      text;
+  }
+}
+
+/* end of custom cursors */
 
 :root {
   --radius: 0.9rem;
